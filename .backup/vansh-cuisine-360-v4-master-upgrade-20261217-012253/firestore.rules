@@ -1,0 +1,672 @@
+rules_version = '2';
+
+// VANSH CUISINE 360 — Remediated Production Firestore Security Rules
+// Firebase Project: vansh-cuisine-360
+// Role-Based Access Control (RBAC) verified strictly via Firebase Auth Custom Claims
+// on non-anonymous accounts:
+//   request.auth.token.role in ['owner', 'manager', 'kitchen', 'waiter', 'delivery']
+//
+// SECURITY LIMITATION NOTE (Cart Items & Price Authoritativeness):
+//   Firestore Security Rules CEL lacks loops over lists and enforces a strict 1,000-expression
+//   evaluation budget per request. Direct client order creation therefore caps `items` at <= 4
+//   distinct entries and explicitly validates every index 0..3 (including lineTotal == price * qty).
+//   Carts exceeding 4 distinct items or requiring authoritative menu-catalog unit price lookup
+//   MUST be validated and written through a trusted Firebase Cloud Function (Admin SDK).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==================== CORE IDENTITY & ROLE HELPERS ====================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Distinguishes Firebase Anonymous Auth from permanent accounts
+    function isAnonymousAuth() {
+      return request.auth != null
+        && request.auth.token.get(['firebase', 'sign_in_provider'], '') == 'anonymous';
+    }
+
+    // Permanent registered user (Email/Password, Google Sign-In, etc.)
+    function isPermanentUser() {
+      return request.auth != null
+        && request.auth.token.get(['firebase', 'sign_in_provider'], '') != 'anonymous';
+    }
+
+    function isValidId(val) {
+      return val is string
+        && val.size() >= 1
+        && val.size() <= 128
+        && val.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Verified Firebase Auth Custom Claim role; anonymous accounts can NEVER hold staff roles
+    function authRole() {
+      return isPermanentUser()
+        && request.auth.token.get('role', '') in ['owner', 'manager', 'kitchen', 'waiter', 'delivery']
+        ? request.auth.token.role
+        : '';
+    }
+
+    function isStaffRole(allowedRoles) {
+      return isPermanentUser()
+        && request.auth.token.get('role', '') in allowedRoles;
+    }
+
+    function isOwner() {
+      return isStaffRole(['owner']);
+    }
+
+    function isOwnerOrManager() {
+      return isStaffRole(['owner', 'manager']);
+    }
+
+    function validOrderType(t) {
+      return t in ['Home Delivery', 'Takeaway / Pickup', 'Dine-in / Table Service'];
+    }
+
+    function validOrderStatus(s) {
+      return s in ['received', 'preparing', 'ready', 'served', 'completed'];
+    }
+
+    function validPaymentStatus(p) {
+      return p in ['Pending', 'Cash Received', 'UPI Recorded (Manual)', 'Other Settled'];
+    }
+
+    function validPaymentMethod(m) {
+      return m in ['Pending', 'Cash', 'UPI', 'Other'];
+    }
+
+    function validTableStatus(s) {
+      return s in ['available', 'occupied', 'received', 'preparing', 'ready', 'served', 'bill_pending', 'completed'];
+    }
+
+    function validPartyStatus(s) {
+      return s in ['new', 'contacted', 'confirmed', 'completed', 'cancelled'];
+    }
+
+    // ==================== STATE MACHINE TRANSITION HELPERS ====================
+
+    function isValidOrderTransition(oldStatus, newStatus, role) {
+      return (
+        (role == 'kitchen' && (
+          (oldStatus == 'received' && newStatus == 'preparing')
+          || (oldStatus == 'preparing' && newStatus == 'ready')
+        ))
+        || (role in ['waiter', 'delivery'] && (
+          (oldStatus == 'ready' && newStatus == 'served')
+          || (oldStatus in ['ready', 'served'] && newStatus == 'completed')
+        ))
+        || (role in ['owner', 'manager'] && (
+          (oldStatus == 'received' && newStatus in ['preparing', 'ready', 'served', 'completed'])
+          || (oldStatus == 'preparing' && newStatus in ['ready', 'served', 'completed'])
+          || (oldStatus == 'ready' && newStatus in ['served', 'completed'])
+          || (oldStatus == 'served' && newStatus == 'completed')
+        ))
+      );
+    }
+
+    function isValidPartyTransition(oldStatus, newStatus, role) {
+      return validPartyStatus(newStatus) && (
+        (role == 'owner')
+        || (role == 'manager' && (
+          (oldStatus == 'new' && newStatus in ['contacted', 'confirmed', 'completed', 'cancelled'])
+          || (oldStatus == 'contacted' && newStatus in ['confirmed', 'completed', 'cancelled'])
+          || (oldStatus == 'confirmed' && newStatus in ['completed', 'cancelled'])
+        ))
+      );
+    }
+
+    // ==================== ITEM & FINANCIAL VALIDATION HELPERS ====================
+
+    function isValidOrderItem(it) {
+      return it is map
+        && it.keys().hasOnly(['id', 'name', 'category', 'qty', 'price', 'priceType', 'lineTotal'])
+        && it.get('id', '') is string && it.id != ''
+        && it.get('name', '') is string && it.name != ''
+        && it.get('qty', 0) is int && it.qty >= 1 && it.qty <= 100
+        && (
+          it.get('priceType', '') == 'fixed'
+            ? (it.get('price', 0) is number && it.price > 0 && it.get('lineTotal', 0) == it.price * it.qty)
+            : (it.get('priceType', '') == 'MRP' && it.get('price', null) == null && it.get('lineTotal', null) == null)
+        );
+    }
+
+    // Validates EVERY element (indices 0..3) within Firestore's 1,000-expression rule limit.
+    // Larger carts (>4 items) or server-side catalog price lookups require a trusted Cloud Function.
+    function isValidOrderItems(items) {
+      return items is list
+        && items.size() >= 1
+        && items.size() <= 4
+        && isValidOrderItem(items[0])
+        && (items.size() <= 1 || isValidOrderItem(items[1]))
+        && (items.size() <= 2 || isValidOrderItem(items[2]))
+        && (items.size() <= 3 || isValidOrderItem(items[3]));
+    }
+
+    function isValidBillMath(data) {
+      return data.discount >= 0
+        && data.discount <= data.subtotal
+        && data.taxPercent >= 0
+        && data.taxPercent <= 28
+        && data.grandTotal == (data.subtotal - data.discount + data.taxAmount)
+        && (
+          (data.taxPercent == 0 && data.taxAmount == 0)
+          || (
+            data.taxPercent > 0
+            && (data.taxAmount - ((data.subtotal - data.discount) * data.taxPercent / 100.0)) >= -0.51
+            && (data.taxAmount - ((data.subtotal - data.discount) * data.taxPercent / 100.0)) <= 0.51
+          )
+        );
+    }
+
+    function matchesPublicTaxPercent(taxPct) {
+      return (
+        !exists(/databases/$(database)/documents/settings/publicConfig)
+        && taxPct == 0
+      ) || (
+        exists(/databases/$(database)/documents/settings/publicConfig)
+        && taxPct == get(/databases/$(database)/documents/settings/publicConfig).data.taxPercent
+      );
+    }
+
+    // ==================== ENTITY SCHEMA VALIDATION HELPERS ====================
+
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'name', 'phone', 'email', 'createdAt', 'updatedAt'])
+        && data.uid == uid
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && (!('phone' in data) || data.phone == null || (data.phone is string && data.phone.size() <= 20))
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160;
+    }
+
+    function isValidOrderCreate(data, orderId) {
+      return orderId is string
+        && orderId.size() >= 4
+        && orderId.size() <= 40
+        && orderId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.keys().hasAll([
+          'id', 'clientRequestId', 'isGuest', 'orderType', 'guest',
+          'items', 'units', 'subtotal', 'status', 'paymentStatus', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'clientRequestId', 'customerUid', 'isGuest', 'orderType',
+          'tableNumber', 'tableLabel', 'guest', 'phone', 'address', 'landmark',
+          'notes', 'items', 'units', 'subtotal', 'mrpUnits', 'estimatedMinutes',
+          'status', 'paymentStatus', 'paymentMethod', 'source', 'createdAt', 'updatedAt'
+        ])
+        && data.id == orderId
+        && data.clientRequestId is string && data.clientRequestId.size() >= 6 && data.clientRequestId.size() <= 80
+        && data.isGuest is bool
+        && (
+          (isPermanentUser() && data.isGuest == false && data.get('customerUid', null) == request.auth.uid)
+          || (isAnonymousAuth() && data.isGuest == true && data.get('customerUid', null) in [null, request.auth.uid])
+          || (!isSignedIn() && data.isGuest == true && data.get('customerUid', null) == null)
+        )
+        && (
+          (data.orderType == 'Dine-in / Table Service'
+            && data.get('tableNumber', 0) is int && data.tableNumber >= 1 && data.tableNumber <= 12
+            && (data.get('phone', null) == null || data.phone is string))
+          || (data.orderType == 'Takeaway / Pickup'
+            && data.get('tableNumber', null) == null
+            && data.get('phone', '') is string && data.phone.size() >= 10 && data.phone.size() <= 20)
+          || (data.orderType == 'Home Delivery'
+            && data.get('tableNumber', null) == null
+            && data.get('phone', '') is string && data.phone.size() >= 10 && data.phone.size() <= 20
+            && data.get('address', '') is string && data.address.size() >= 3 && data.address.size() <= 300)
+        )
+        && data.guest is string && data.guest.size() >= 2 && data.guest.size() <= 80
+        && (data.get('address', null) == null || data.address is string)
+        && (data.get('landmark', null) == null || data.landmark is string)
+        && (data.get('notes', null) == null || data.notes is string)
+        && (data.get('tableLabel', null) == null || data.tableLabel is string)
+        && (data.get('source', null) == null || data.source is string)
+        && isValidOrderItems(data.items)
+        && data.units is int && data.units >= 1 && data.units <= 200
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 250000
+        && (!('mrpUnits' in data) || (data.mrpUnits is int && data.mrpUnits >= 0 && data.mrpUnits <= 100))
+        && (!('estimatedMinutes' in data) || (data.estimatedMinutes is int && data.estimatedMinutes >= 5 && data.estimatedMinutes <= 120))
+        && data.status == 'received'
+        && data.paymentStatus == 'Pending'
+        && data.get('paymentMethod', 'Pending') == 'Pending'
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidKitchenOrder(data, ticketId) {
+      return isValidId(ticketId)
+        && data.keys().hasAll([
+          'id', 'orderType', 'guest', 'items', 'units', 'subtotal', 'status', 'paymentStatus', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'orderId', 'billNumber', 'clientRequestId', 'customerUid', 'isGuest',
+          'orderType', 'tableNumber', 'tableLabel', 'guest', 'phone', 'address', 'landmark',
+          'notes', 'items', 'units', 'subtotal', 'discount', 'taxPercent', 'taxAmount', 'grandTotal',
+          'mrpUnits', 'estimatedMinutes', 'status', 'paymentStatus', 'paymentMethod',
+          'assignedStaffUid', 'source', 'whatsappText', 'tableReleased', 'completedAt',
+          'paidAt', 'createdAt', 'updatedAt'
+        ])
+        && data.id == ticketId
+        && data.id is string && data.id.size() >= 4 && data.id.size() <= 40
+        && validOrderType(data.orderType)
+        && (data.get('tableNumber', null) == null || (data.tableNumber is int && data.tableNumber >= 1 && data.tableNumber <= 12))
+        && data.guest is string && data.guest.size() >= 2 && data.guest.size() <= 80
+        && (data.get('phone', null) == null || data.phone is string)
+        && (data.get('address', null) == null || data.address is string)
+        && (data.get('landmark', null) == null || data.landmark is string)
+        && (data.get('notes', null) == null || data.notes is string)
+        && (data.get('tableLabel', null) == null || data.tableLabel is string)
+        && (data.get('source', null) == null || data.source is string)
+        && (data.get('whatsappText', null) == null || data.whatsappText is string)
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 4
+        && data.units is int && data.units >= 1 && data.units <= 200
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 250000
+        && validOrderStatus(data.status)
+        && validPaymentStatus(data.paymentStatus)
+        && (!('paymentMethod' in data) || validPaymentMethod(data.paymentMethod))
+        && (!('createdAt' in data) || data.createdAt is timestamp || (data.createdAt is int && data.createdAt > 0))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidTableDoc(data, tableId) {
+      return tableId.matches('^table-([1-9]|1[0-2])$')
+        && data.keys().hasAll(['tableNumber', 'status', 'updatedAt'])
+        && data.keys().hasOnly(['tableNumber', 'status', 'activeOrderId', 'updatedAt'])
+        && data.tableNumber is int && data.tableNumber >= 1 && data.tableNumber <= 12
+        && tableId == ('table-' + string(data.tableNumber))
+        && validTableStatus(data.status)
+        && (!('activeOrderId' in data) || data.activeOrderId == null || (data.activeOrderId is string && data.activeOrderId.size() >= 4 && data.activeOrderId.size() <= 40))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidBillRecord(data, billId) {
+      return billId is string
+        && billId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.keys().hasAll([
+          'billNumber', 'id', 'orderId', 'orderType', 'guest', 'items', 'units',
+          'subtotal', 'discount', 'taxPercent', 'taxAmount', 'grandTotal',
+          'status', 'paymentMethod', 'paymentStatus', 'tableReleased', 'completedAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'billNumber', 'id', 'orderId', 'clientRequestId', 'customerUid', 'isGuest',
+          'orderType', 'tableNumber', 'tableLabel', 'guest', 'phone', 'address', 'landmark',
+          'notes', 'items', 'units', 'subtotal', 'discount', 'taxPercent', 'taxAmount', 'grandTotal',
+          'mrpUnits', 'estimatedMinutes', 'status', 'paymentMethod', 'paymentStatus',
+          'assignedStaffUid', 'source', 'whatsappText', 'tableReleased', 'completedAt',
+          'paidAt', 'createdAt', 'updatedAt'
+        ])
+        && data.billNumber == billId
+        && data.id is string && data.id != ''
+        && data.orderId is string && data.orderId != ''
+        && validOrderType(data.orderType)
+        && (data.get('tableNumber', null) == null || (data.tableNumber is int && data.tableNumber >= 1 && data.tableNumber <= 12))
+        && data.guest is string && data.guest.size() >= 2
+        && (data.get('phone', null) == null || data.phone is string)
+        && (data.get('address', null) == null || data.address is string)
+        && (data.get('landmark', null) == null || data.landmark is string)
+        && (data.get('notes', null) == null || data.notes is string)
+        && (data.get('whatsappText', null) == null || data.whatsappText is string)
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 4
+        && data.units is int && data.units >= 1
+        && data.subtotal is number && data.subtotal >= 0
+        && data.discount is number
+        && data.taxPercent is number
+        && data.taxAmount is number && data.taxAmount >= 0
+        && data.grandTotal is number && data.grandTotal >= 0
+        && data.status == 'completed'
+        && validPaymentMethod(data.paymentMethod)
+        && validPaymentStatus(data.paymentStatus)
+        && data.tableReleased is bool
+        && (data.completedAt is timestamp || data.completedAt is int)
+        && (data.get('paidAt', null) == null || data.paidAt is timestamp || data.paidAt is int)
+        && (data.get('createdAt', null) == null || data.createdAt is timestamp || data.createdAt is int)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidDailyLedger(data, dateKey) {
+      return dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.keys().hasAll(['dateKey', 'settledCount', 'pendingCount', 'revenue', 'pendingAmount', 'updatedAt'])
+        && data.keys().hasOnly([
+          'dateKey', 'completedCount', 'billCount', 'settledCount', 'pendingCount', 'revenue', 'pendingAmount', 'updatedAt'
+        ])
+        && data.dateKey == dateKey
+        && (!('completedCount' in data) || (data.completedCount is int && data.completedCount >= 0 && data.completedCount <= 10000))
+        && (!('billCount' in data) || (data.billCount is int && data.billCount >= 0 && data.billCount <= 10000))
+        && data.settledCount is int && data.settledCount >= 0 && data.settledCount <= 10000
+        && data.pendingCount is int && data.pendingCount >= 0 && data.pendingCount <= 10000
+        && data.revenue is number && data.revenue >= 0 && data.revenue <= 10000000
+        && data.pendingAmount is number && data.pendingAmount >= 0 && data.pendingAmount <= 10000000
+        && data.updatedAt == request.time;
+    }
+
+    function isValidPublicPartyCreate(data, enquiryId) {
+      return isValidId(enquiryId)
+        && data.keys().hasAll([
+          'id', 'clientRequestId', 'customerName', 'phone', 'partyType', 'eventDate', 'guestCount', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'clientRequestId', 'customerUid', 'customerName', 'phone', 'partyType', 'eventDate',
+          'guestCount', 'foodPreferences', 'specialRequirements', 'message', 'status', 'source', 'createdAt', 'updatedAt'
+        ])
+        && data.id == enquiryId
+        && data.id is string && data.id.size() >= 4 && data.id.size() <= 40
+        && data.clientRequestId is string && data.clientRequestId.size() >= 6 && data.clientRequestId.size() <= 80
+        && (
+          (isPermanentUser() && (!('customerUid' in data) || data.customerUid == null || data.customerUid == request.auth.uid))
+          || (!isPermanentUser() && (!('customerUid' in data) || data.customerUid == null))
+        )
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80
+        && data.phone is string && data.phone.size() >= 10 && data.phone.size() <= 15
+        && data.partyType is string && data.partyType.size() >= 2 && data.partyType.size() <= 60
+        && data.eventDate is string && data.eventDate.size() >= 8 && data.eventDate.size() <= 20
+        && data.guestCount is int && data.guestCount >= 5 && data.guestCount <= 1000
+        && (!('foodPreferences' in data) || data.foodPreferences == null || (data.foodPreferences is string && data.foodPreferences.size() <= 300))
+        && (!('specialRequirements' in data) || data.specialRequirements == null || (data.specialRequirements is string && data.specialRequirements.size() <= 500))
+        && (!('message' in data) || data.message == null || (data.message is string && data.message.size() <= 1200))
+        && (!('source' in data) || data.source == null || (data.source is string && data.source.size() <= 40))
+        && data.status == 'new'
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidPublicConfig(data) {
+      return data.keys().hasAll(['taxPercent', 'autoFlowDefault', 'soundDefault', 'updatedAt'])
+        && data.keys().hasOnly(['taxPercent', 'autoFlowDefault', 'soundDefault', 'updatedAt'])
+        && data.taxPercent is number && data.taxPercent >= 0 && data.taxPercent <= 28
+        && data.autoFlowDefault is bool
+        && data.soundDefault is bool
+        && data.updatedAt == request.time;
+    }
+
+    // ==================== COLLECTION SECURITY RULES ====================
+
+    // Default deny safety net for any unspecified path
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Private User Profiles (/users/{userId})
+    match /users/{userId} {
+      allow get: if isValidId(userId) && ((isPermanentUser() && request.auth.uid == userId) || isOwnerOrManager());
+      allow list: if isOwnerOrManager();
+      allow create: if isValidId(userId)
+        && isPermanentUser()
+        && request.auth.uid == userId
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isPermanentUser()
+        && request.auth.uid == userId
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone', 'updatedAt'])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isValidId(userId) && isOwner();
+    }
+
+    // 2. Customer & Guest Order Requests (/orderRequests/{orderId})
+    match /orderRequests/{orderId} {
+      allow create: if isValidOrderCreate(request.resource.data, orderId);
+
+      allow get: if isValidId(orderId) && (
+        isStaffRole(['owner', 'manager', 'kitchen', 'waiter'])
+        || (isStaffRole(['delivery']) && resource.data.orderType == 'Home Delivery')
+        || (isPermanentUser() && resource.data.customerUid == request.auth.uid && resource.data.isGuest == false)
+        || (isAnonymousAuth() && resource.data.customerUid == request.auth.uid && resource.data.isGuest == true)
+      );
+
+      allow list: if isStaffRole(['owner', 'manager', 'kitchen', 'waiter'])
+        || (isStaffRole(['delivery']) && resource.data.orderType == 'Home Delivery')
+        || (isPermanentUser() && resource.data.customerUid == request.auth.uid && resource.data.isGuest == false)
+        || (isAnonymousAuth() && resource.data.customerUid == request.auth.uid && resource.data.isGuest == true);
+
+      allow update: if isValidId(orderId)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.clientRequestId == resource.data.clientRequestId
+        && request.resource.data.orderType == resource.data.orderType
+        && request.resource.data.isGuest == resource.data.isGuest
+        && request.resource.data.customerUid == resource.data.customerUid
+        && request.resource.data.guest == resource.data.guest
+        && request.resource.data.phone == resource.data.phone
+        && request.resource.data.address == resource.data.address
+        && request.resource.data.items == resource.data.items
+        && request.resource.data.units == resource.data.units
+        && request.resource.data.subtotal == resource.data.subtotal
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && isValidOrderTransition(resource.data.status, request.resource.data.status, authRole())
+        && (
+          (authRole() == 'kitchen'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'assignedStaffUid', 'updatedAt'])
+            && request.resource.data.assignedStaffUid == request.auth.uid)
+          || (authRole() == 'waiter'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'paymentStatus', 'paymentMethod', 'assignedStaffUid', 'updatedAt'])
+            && validPaymentStatus(request.resource.data.paymentStatus)
+            && (!('paymentMethod' in request.resource.data) || validPaymentMethod(request.resource.data.paymentMethod))
+            && request.resource.data.assignedStaffUid == request.auth.uid)
+          || (authRole() == 'delivery'
+            && resource.data.orderType == 'Home Delivery'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'paymentStatus', 'paymentMethod', 'assignedStaffUid', 'updatedAt'])
+            && validPaymentStatus(request.resource.data.paymentStatus)
+            && (!('paymentMethod' in request.resource.data) || validPaymentMethod(request.resource.data.paymentMethod))
+            && request.resource.data.assignedStaffUid == request.auth.uid)
+          || (authRole() in ['owner', 'manager']
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'paymentStatus', 'paymentMethod', 'assignedStaffUid', 'tableNumber', 'tableLabel', 'notes', 'updatedAt'])
+            && validPaymentStatus(request.resource.data.paymentStatus)
+            && (!('paymentMethod' in request.resource.data) || validPaymentMethod(request.resource.data.paymentMethod))
+            && (!('tableNumber' in request.resource.data) || request.resource.data.tableNumber == null || (request.resource.data.tableNumber is int && request.resource.data.tableNumber >= 1 && request.resource.data.tableNumber <= 12))
+            && (!('notes' in request.resource.data) || request.resource.data.notes == null || (request.resource.data.notes is string && request.resource.data.notes.size() <= 300))
+            && (!('tableLabel' in request.resource.data) || request.resource.data.tableLabel == null || (request.resource.data.tableLabel is string && request.resource.data.tableLabel.size() <= 40)))
+        );
+
+      allow delete: if isValidId(orderId) && isOwnerOrManager();
+    }
+
+    // 3. Kitchen Order Tickets (/kitchenOrders/{ticketId})
+    match /kitchenOrders/{ticketId} {
+      allow get: if isValidId(ticketId) && (
+        isStaffRole(['owner', 'manager', 'kitchen', 'waiter'])
+        || (isStaffRole(['delivery']) && resource.data.orderType == 'Home Delivery')
+      );
+
+      allow list: if isStaffRole(['owner', 'manager', 'kitchen', 'waiter'])
+        || (isStaffRole(['delivery']) && resource.data.orderType == 'Home Delivery');
+
+      allow create: if isValidKitchenOrder(request.resource.data, ticketId)
+        && request.resource.data.createdAt == request.time
+        && (
+          (isOwnerOrManager() && isValidOrderItems(request.resource.data.items))
+          || (
+            exists(/databases/$(database)/documents/orderRequests/$(ticketId))
+            && request.resource.data.assignedStaffUid == request.auth.uid
+            && request.resource.data.orderType == get(/databases/$(database)/documents/orderRequests/$(ticketId)).data.orderType
+            && request.resource.data.guest == get(/databases/$(database)/documents/orderRequests/$(ticketId)).data.guest
+            && request.resource.data.phone == get(/databases/$(database)/documents/orderRequests/$(ticketId)).data.phone
+            && request.resource.data.address == get(/databases/$(database)/documents/orderRequests/$(ticketId)).data.address
+            && request.resource.data.items == get(/databases/$(database)/documents/orderRequests/$(ticketId)).data.items
+            && request.resource.data.units == get(/databases/$(database)/documents/orderRequests/$(ticketId)).data.units
+            && request.resource.data.subtotal == get(/databases/$(database)/documents/orderRequests/$(ticketId)).data.subtotal
+            && request.resource.data.paymentStatus == get(/databases/$(database)/documents/orderRequests/$(ticketId)).data.paymentStatus
+            && (!('discount' in request.resource.data) || request.resource.data.discount == 0)
+            && (
+              (authRole() == 'kitchen' && request.resource.data.status in ['received', 'preparing', 'ready'])
+              || (authRole() == 'waiter' && request.resource.data.status in ['ready', 'served', 'completed'])
+              || (authRole() == 'delivery' && request.resource.data.orderType == 'Home Delivery' && request.resource.data.status in ['ready', 'served', 'completed'])
+            )
+          )
+        );
+
+      allow update: if resource != null
+        && isValidKitchenOrder(request.resource.data, ticketId)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.orderType == resource.data.orderType
+        && request.resource.data.guest == resource.data.guest
+        && request.resource.data.items == resource.data.items
+        && request.resource.data.units == resource.data.units
+        && request.resource.data.subtotal == resource.data.subtotal
+        && (!('customerUid' in resource.data) || request.resource.data.customerUid == resource.data.customerUid)
+        && (!('isGuest' in resource.data) || request.resource.data.isGuest == resource.data.isGuest)
+        && (!('phone' in resource.data) || request.resource.data.phone == resource.data.phone)
+        && (!('address' in resource.data) || request.resource.data.address == resource.data.address)
+        && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+        && isValidOrderTransition(resource.data.status, request.resource.data.status, authRole())
+        && (
+          (isStaffRole(['kitchen'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'assignedStaffUid', 'updatedAt'])
+            && request.resource.data.assignedStaffUid == request.auth.uid)
+          || (isStaffRole(['waiter'])
+            && request.resource.data.assignedStaffUid == request.auth.uid
+            && (
+              request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'assignedStaffUid', 'updatedAt'])
+              || (request.resource.data.status == 'completed'
+                && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                  'status', 'assignedStaffUid', 'billNumber', 'orderId', 'completedAt', 'tableReleased', 'updatedAt'
+                ]))
+            ))
+          || (isStaffRole(['delivery'])
+            && resource.data.orderType == 'Home Delivery'
+            && request.resource.data.assignedStaffUid == request.auth.uid
+            && (
+              request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'assignedStaffUid', 'updatedAt'])
+              || (request.resource.data.status == 'completed'
+                && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                  'status', 'assignedStaffUid', 'billNumber', 'orderId', 'completedAt', 'tableReleased', 'updatedAt'
+                ]))
+            ))
+          || (isStaffRole(['owner', 'manager'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'status', 'assignedStaffUid', 'billNumber', 'orderId', 'completedAt', 'tableReleased',
+              'paymentStatus', 'paymentMethod', 'discount', 'taxPercent', 'taxAmount', 'grandTotal',
+              'tableNumber', 'tableLabel', 'notes', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isValidId(ticketId) && isOwnerOrManager();
+    }
+
+    // 4. 12-Table Live Floor Map (/tables/{tableId})
+    match /tables/{tableId} {
+      allow get, list: if isStaffRole(['owner', 'manager', 'kitchen', 'waiter']);
+
+      allow create, update: if isValidTableDoc(request.resource.data, tableId) && (
+        isStaffRole(['owner', 'manager', 'waiter'])
+        || (isStaffRole(['kitchen']) && request.resource.data.status in ['received', 'preparing', 'ready'])
+      );
+
+      allow delete: if isValidId(tableId) && isOwnerOrManager();
+    }
+
+    // 5. Bills & Receipts (/bills/{billId})
+    match /bills/{billId} {
+      allow get: if isValidId(billId) && (
+        isStaffRole(['owner', 'manager', 'waiter'])
+        || (isStaffRole(['delivery']) && resource.data.orderType == 'Home Delivery')
+      );
+
+      allow list: if isStaffRole(['owner', 'manager', 'waiter'])
+        || (isStaffRole(['delivery']) && resource.data.orderType == 'Home Delivery');
+
+      allow create: if isValidBillRecord(request.resource.data, billId)
+        && isValidBillMath(request.resource.data)
+        && (
+          (isOwnerOrManager() && isValidOrderItems(request.resource.data.items))
+          || (
+            isStaffRole(['waiter', 'delivery'])
+            && request.resource.data.discount == 0
+            && request.resource.data.id == request.resource.data.orderId
+            && billId == ('BILL-' + request.resource.data.orderId)
+            && matchesPublicTaxPercent(request.resource.data.taxPercent)
+            && exists(/databases/$(database)/documents/orderRequests/$(request.resource.data.orderId))
+            && request.resource.data.orderType == get(/databases/$(database)/documents/orderRequests/$(request.resource.data.orderId)).data.orderType
+            && request.resource.data.subtotal == get(/databases/$(database)/documents/orderRequests/$(request.resource.data.orderId)).data.subtotal
+            && request.resource.data.items == get(/databases/$(database)/documents/orderRequests/$(request.resource.data.orderId)).data.items
+            && (isStaffRole(['waiter']) || (isStaffRole(['delivery']) && request.resource.data.orderType == 'Home Delivery'))
+          )
+        );
+
+      allow update: if resource != null
+        && isValidBillRecord(request.resource.data, billId)
+        && isValidBillMath(request.resource.data)
+        && request.resource.data.billNumber == resource.data.billNumber
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.orderId == resource.data.orderId
+        && request.resource.data.orderType == resource.data.orderType
+        && request.resource.data.items == resource.data.items
+        && request.resource.data.subtotal == resource.data.subtotal
+        && request.resource.data.taxPercent == resource.data.taxPercent
+        && request.resource.data.completedAt == resource.data.completedAt
+        && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+        && (
+          (isStaffRole(['owner', 'manager'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'discount', 'taxAmount', 'grandTotal', 'paymentStatus', 'paymentMethod', 'paidAt', 'tableReleased', 'updatedAt'
+            ]))
+          || (isStaffRole(['waiter'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'paymentStatus', 'paymentMethod', 'paidAt', 'tableReleased', 'updatedAt'
+            ]))
+          || (isStaffRole(['delivery'])
+            && resource.data.orderType == 'Home Delivery'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'paymentStatus', 'paymentMethod', 'paidAt', 'tableReleased', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isValidId(billId) && isOwner();
+    }
+
+    // 6. Daily Sales Ledger (/dailyLedger/{dateKey})
+    match /dailyLedger/{dateKey} {
+      allow get, list: if isOwnerOrManager();
+      allow create, update: if isOwnerOrManager() && isValidDailyLedger(request.resource.data, dateKey);
+      allow delete: if isOwner();
+    }
+
+    // 7. Party & Function Enquiries (/partyEnquiries/{enquiryId})
+    match /partyEnquiries/{enquiryId} {
+      allow create: if isValidPublicPartyCreate(request.resource.data, enquiryId);
+
+      allow get: if isValidId(enquiryId) && (
+        isOwnerOrManager()
+        || (isPermanentUser() && resource.data.customerUid == request.auth.uid)
+      );
+
+      allow list: if isOwnerOrManager()
+        || (isPermanentUser() && resource.data.customerUid == request.auth.uid);
+
+      allow update: if isValidId(enquiryId)
+        && isOwnerOrManager()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.clientRequestId == resource.data.clientRequestId
+        && request.resource.data.customerName == resource.data.customerName
+        && request.resource.data.phone == resource.data.phone
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && isValidPartyTransition(resource.data.status, request.resource.data.status, authRole());
+
+      allow delete: if isValidId(enquiryId) && isOwner();
+    }
+
+    // 8. Restaurant Settings (/settings/{docId})
+    match /settings/{docId} {
+      allow get: if docId == 'publicConfig' || isOwnerOrManager();
+      allow list: if isOwnerOrManager();
+      allow create, update: if docId == 'publicConfig'
+        && isOwner()
+        && isValidPublicConfig(request.resource.data);
+      allow delete: if false;
+    }
+
+    // 9. Public SDK connectivity test doc (zero PII, read-only)
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+  }
+}

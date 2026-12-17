@@ -1,0 +1,17 @@
+{
+  "name": "vansh-cuisine-360-functions",
+  "description": "Cloud Functions for VANSH CUISINE 360 server-side order validation and staff custom claim management",
+  "version": "1.0.0",
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "scripts": {
+    "lint": "node --check index.js && node --check order-validator.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0"
+  },
+  "private": true
+}

@@ -1,0 +1,47 @@
+rules_version = '2';
+
+// VANSH CUISINE 360 — Firebase Cloud Storage Security Rules
+// Strictly validates image uploads, restricts write operations to Owner/Manager custom claims,
+// and denies all unspecified paths by default.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isStaffWriteRole() {
+      return isSignedIn()
+        && ('role' in request.auth.token)
+        && request.auth.token.role in ['owner', 'manager'];
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType != null
+        && request.resource.contentType.matches('image/(webp|jpeg|png|avif)');
+    }
+
+    // Public dish photography and restaurant promotional imagery
+    match /public/menu-images/{fileName} {
+      allow read: if true;
+      allow write: if isStaffWriteRole()
+        && fileName.size() <= 120
+        && isValidImageUpload();
+    }
+
+    match /public/brand/{fileName} {
+      allow read: if true;
+      allow write: if isStaffWriteRole()
+        && fileName.size() <= 120
+        && isValidImageUpload();
+    }
+
+    // Default deny all other storage paths
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
