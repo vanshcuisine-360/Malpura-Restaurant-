@@ -1,0 +1,2116 @@
+<!doctype html>
+<html lang="en" data-theme="royal-gold">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0A0908">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VANSH 360">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://lh3.googleusercontent.com https://firebasestorage.googleapis.com https://storage.googleapis.com; frame-src 'self' https://vansh-cuisine-360.firebaseapp.com https://accounts.google.com; connect-src 'self' https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebasestorage.googleapis.com https://*.googleapis.com https://*.cloudfunctions.net https://*.a.run.app; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="description" content="VANSH CUISINE 360 — Pure vegetarian family restaurant, digital menu, table QR &amp; online ordering, eggless cakes, and party booking in Malpura, Agra.">
+  <link rel="canonical" href="https://vansh-cuisine-360.ai.studio/">
+  <meta property="og:title" content="VANSH CUISINE 360 | Royal Taste. Timeless Experience.">
+  <meta property="og:description" content="Explore 181 pure-vegetarian dishes, 12-table live QR ordering, home delivery, eggless cakes, and family party booking in Malpura, Agra.">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:url" content="https://vansh-cuisine-360.ai.studio/">
+  <meta property="og:site_name" content="VANSH CUISINE 360">
+  <meta property="og:image" content="https://vansh-cuisine-360.ai.studio/assets/images/hero-feast.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VANSH CUISINE 360 | Royal Taste. Timeless Experience.">
+  <meta name="twitter:description" content="100% Pure Vegetarian family restaurant &amp; digital ordering platform in Malpura, Agra.">
+  <title>VANSH CUISINE 360 | Royal Taste. Timeless Experience.</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="./assets/images/hero-feast.webp" imagesrcset="./assets/images/hero-feast-sm.webp 768w, ./assets/images/hero-feast.webp 1440w" imagesizes="100vw">
+  <link rel="stylesheet" href="./style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "VANSH CUISINE 360",
+    "description": "100% Pure Vegetarian family restaurant, live table QR ordering, home delivery, eggless bakery cakes, and family celebration hall in Malpura, Agra.",
+    "url": "https://vansh-cuisine-360.ai.studio/",
+    "telephone": "+91-8104689152",
+    "email": "vanshcuisine360@gmail.com",
+    "servesCuisine": ["Pure Vegetarian Indian", "North Indian", "South Indian", "Indo-Chinese", "Pizza", "Bakery"],
+    "priceRange": "₹50–₹800",
+    "acceptsReservations": "True",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Near Badi Nahar, Katara Market, Village & Post Malpura",
+      "addressLocality": "Agra",
+      "addressRegion": "Uttar Pradesh",
+      "postalCode": "283102",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="netbar" id="netbar" role="status" aria-live="polite">
+    <div class="wrap netbar-inner">
+      <span class="net-status">
+        <span id="netdot" aria-hidden="true"></span>
+        <span id="nettext">Checking connection…</span>
+      </span>
+      <button id="refreshBtn" class="linkbtn" type="button" data-i18n="refreshApp">Refresh app</button>
+      <span class="top-location" data-i18n="topLocation">Pure Veg · Malpura, Agra</span>
+    </div>
+  </div>
+
+  <header class="sitehead">
+    <div class="wrap headrow">
+      <a class="brand" href="#home" data-view="home" aria-label="VANSH CUISINE 360 Home">
+        <span class="monogram" aria-hidden="true">VC<small>360°</small></span>
+        <span class="brand-name">VANSH CUISINE 360</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button type="button" class="nav-link active" data-view="home" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-view="menu" data-nav="menu">Menu</button>
+        <button type="button" class="nav-link" data-view="party" data-nav="party">Party</button>
+        <button type="button" class="nav-link" data-view="cart" data-nav="cart">Cart <span id="cartCount" class="count-num">0</span></button>
+        <button type="button" class="nav-link" data-view="kitchen" data-nav="kitchen">Kitchen <span id="kitchenCount" class="count-num">0</span></button>
+        <button type="button" class="nav-link" data-view="owner" data-nav="owner" data-i18n="navOwner">Owner</button>
+      </nav>
+
+      <div class="headtools">
+        <select id="themeSelect" aria-label="Choose theme">
+          <option value="royal-gold">Royal Black &amp; Gold</option>
+          <option value="obsidian-ember">Obsidian &amp; Saffron</option>
+          <option value="emerald-darbar">Emerald Darbar</option>
+          <option value="burgundy-velvet">Velvet Maroon</option>
+          <option value="ivory-palace">Ivory Palace</option>
+        </select>
+        <button id="langBtn" class="outline tool-btn" type="button" aria-label="Switch language">हिंदी</button>
+        <button id="installBtn" class="gold tool-btn hidden" type="button" data-i18n="installApp">Install App</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-shell">
+    <!-- Automatic Context Strips (only visible when table QR or live order is active) -->
+    <div id="activeTableBar" class="context-strip hidden" role="region" aria-label="Active table session">
+      <div class="wrap context-strip-inner">
+        <span id="activeTableText">Dine-in Auto-Ordering · Table 1</span>
+        <div class="context-strip-actions">
+          <button type="button" class="linkbtn" data-view="cart" data-i18n="ctxOrderNow">Order for Table</button>
+          <button type="button" class="linkbtn" id="clearTableSessionBtn" data-i18n="ctxChangeTable">Exit Table</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="liveOrderBar" class="context-strip context-strip-live hidden" role="status" aria-live="polite">
+      <div class="wrap context-strip-inner">
+        <span id="liveOrderBarText">Active Order</span>
+        <div class="context-strip-actions">
+          <button type="button" class="linkbtn" id="openLiveTrackerBtn" data-i18n="ctxTrackOrder">Track Live Status →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="livePromoBanner" class="context-strip context-strip-promo hidden" role="region" aria-label="Restaurant announcement">
+      <div class="wrap context-strip-inner">
+        <span id="livePromoText">Special dining highlight</span>
+        <div class="context-strip-actions">
+          <button type="button" class="linkbtn" data-view="menu">Order Now →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active" aria-label="Homepage">
+
+      <!-- 1. Large Photographic Hero Banner -->
+      <div class="hero-stage">
+        <picture class="hero-picture">
+          <source media="(max-width: 720px)" srcset="./assets/images/hero-feast-sm.webp" type="image/webp">
+          <img
+            class="hero-photo"
+            src="./assets/images/hero-feast.webp"
+            srcset="./assets/images/hero-feast-sm.webp 768w, ./assets/images/hero-feast.webp 1440w"
+            sizes="100vw"
+            width="1440"
+            height="810"
+            fetchpriority="high"
+            decoding="async"
+            alt="Pure vegetarian fine-dining spread featuring artisan cheese pizza, paneer butter masala, garlic naan, and royal Indian thali"
+          >
+        </picture>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="kicker" data-i18n="heroKicker">Pure Vegetarian Family Restaurant · Malpura, Agra</p>
+            <h1 class="hero-title">VANSH <em>CUISINE 360</em></h1>
+            <p class="tagline" data-i18n="tagline">Royal Taste. Timeless Experience.</p>
+            <p class="hero-lead" data-i18n="heroLead">Handcrafted pure-vegetarian cuisine, warm family hospitality, eggless celebration cakes, and memorable gatherings near Badi Nahar, Malpura.</p>
+            <div class="hero-actions">
+              <button type="button" class="gold cta-lg" data-view="menu" data-i18n="exploreMenu">Explore Menu &amp; Order →</button>
+              <button type="button" class="outline cta-lg" data-view="party" data-i18n="bookParty">Book Party / Function</button>
+              <a class="green cta-lg" href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer" data-i18n="waRestaurant">WhatsApp Restaurant</a>
+              <a class="outline cta-lg" href="tel:+918104689152">Call Now</a>
+            </div>
+            <div class="hero-meta" aria-label="Restaurant highlights">
+              <span data-i18n="proofVeg">100% Pure Vegetarian</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="proofMenu">27 Categories &amp; 181 Dishes</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="proofEvents">Family Dining &amp; Functions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <!-- 2. Restaurant Services -->
+        <section class="services-band" aria-label="Restaurant Services">
+          <article class="service-item">
+            <span class="service-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M7 17a2 2 0 1 0 4 0m6 0a2 2 0 1 0 4 0M3 11h11l3-4h3l1 4v6h-2M3 7h7"/></svg>
+            </span>
+            <div>
+              <h2 class="service-title" data-i18n="srvDeliveryTitle">Home Delivery</h2>
+              <p class="service-desc" data-i18n="srvDeliveryDesc">Availability &amp; timing confirmed by restaurant</p>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <span class="service-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v9m14-9v9M8 10V6a4 4 0 0 1 8 0v4M2 19h20"/></svg>
+            </span>
+            <div>
+              <h2 class="service-title" data-i18n="srvDineTitle">Family Dining</h2>
+              <p class="service-desc" data-i18n="srvDineDesc">Pure vegetarian comfort for every occasion</p>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <span class="service-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m6.36-.36-2.12 2.12M21 12h-3M5.64 5.64l2.12 2.12M3 12h3M7 21h10l-1.5-8h-7L7 21Z"/></svg>
+            </span>
+            <div>
+              <h2 class="service-title" data-i18n="srvPartyTitle">Party &amp; Functions</h2>
+              <p class="service-desc" data-i18n="srvPartyDesc">Birthday · Kitty Party · Ring Ceremony</p>
+            </div>
+          </article>
+
+          <article class="service-item">
+            <span class="service-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c1 1.5 1 2.8 0 4-1-1.2-1-2.5 0-4ZM4 12h16v8H4v-8Zm0 4c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 6-2"/></svg>
+            </span>
+            <div>
+              <h2 class="service-title" data-i18n="srvCakeTitle">Eggless Cakes</h2>
+              <p class="service-desc" data-i18n="srvCakeDesc">Fresh celebration cakes crafted without egg</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 3. Daily Offers Showcase (Active & non-expired offers only) -->
+        <section id="dailyOffersSection" class="home-section hidden" aria-labelledby="daily-offers-heading">
+          <div class="section-header daily-offers-header">
+            <div>
+              <p class="kicker" data-i18n="dailyOffersKicker">Limited-Time Royal Privileges</p>
+              <h2 id="daily-offers-heading" data-i18n="dailyOffersHeading">Daily Offers &amp; Chef Specials</h2>
+              <p class="section-sub" data-i18n="dailyOffersSub">Live restaurant deals synced directly with our kitchen. Only currently valid, in-stock offers are shown.</p>
+            </div>
+            <div id="dailyOffersTypeChips" class="daily-offers-chips" role="tablist" aria-label="Filter active offers"></div>
+          </div>
+          <div id="dailyOffersGrid" class="daily-offers-grid"></div>
+        </section>
+
+        <!-- 4. Today's Special Recommendations (Synced with live prices & custom photography) -->
+        <section id="specialsSection" class="home-section" aria-labelledby="specials-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="specKicker">Chef's Curated Highlights</p>
+            <h2 id="specials-heading" data-i18n="specHeading">Today's Special Recommendations</h2>
+            <p class="section-sub" data-i18n="specSub">Direct picks from our official menu — prices match our live menu catalog with zero markup.</p>
+          </div>
+
+          <div class="specials-grid" id="specialsGrid">
+            <article class="special-card" data-dish-id="dish-151">
+              <div class="special-media">
+                <img src="./assets/images/cat-main-course.webp" srcset="./assets/images/cat-main-course-sm.webp 480w, ./assets/images/cat-main-course.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Paneer Butter Masala">
+              </div>
+              <div class="special-body">
+                <span class="special-cat">Indian Food</span>
+                <h3>Paneer Butter Masala</h3>
+                <div class="special-foot">
+                  <strong class="price-tag">₹170</strong>
+                  <button type="button" class="gold sm-btn" data-add-dish="dish-151">Add +</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="special-card" data-dish-id="dish-18">
+              <div class="special-media">
+                <img src="./assets/images/cat-pizza.webp" srcset="./assets/images/cat-pizza-sm.webp 480w, ./assets/images/cat-pizza.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Indo Masala Paneer Pizza (8 inches)">
+              </div>
+              <div class="special-body">
+                <span class="special-cat">Pizza</span>
+                <h3>Indo Masala Paneer Pizza (8 inches)</h3>
+                <div class="special-foot">
+                  <strong class="price-tag">₹190</strong>
+                  <button type="button" class="gold sm-btn" data-add-dish="dish-18">Add +</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="special-card" data-dish-id="dish-127">
+              <div class="special-media">
+                <img src="./assets/images/cat-thali.webp" srcset="./assets/images/cat-thali-sm.webp 480w, ./assets/images/cat-thali.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Deluxe Thali">
+              </div>
+              <div class="special-body">
+                <span class="special-cat">Thali</span>
+                <h3>Deluxe Thali (3 roti, 2 sabzi, dal, rice, raita, salad, papad, sweet)</h3>
+                <div class="special-foot">
+                  <strong class="price-tag">₹200</strong>
+                  <button type="button" class="gold sm-btn" data-add-dish="dish-127">Add +</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="special-card" data-dish-id="dish-175">
+              <div class="special-media">
+                <img src="./assets/images/cat-rice-biryani.webp" srcset="./assets/images/cat-rice-biryani-sm.webp 480w, ./assets/images/cat-rice-biryani.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Paneer Biryani">
+              </div>
+              <div class="special-body">
+                <span class="special-cat">Rice &amp; Biryani</span>
+                <h3>Paneer Biryani</h3>
+                <div class="special-foot">
+                  <strong class="price-tag">₹160</strong>
+                  <button type="button" class="gold sm-btn" data-add-dish="dish-175">Add +</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. Popular Dishes -->
+        <section id="popularDishesSection" class="home-section" aria-labelledby="popular-dishes-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="popularKicker">Guest Favorites</p>
+            <h2 id="popular-dishes-heading" data-i18n="popularHeading">Popular Dishes</h2>
+            <p class="section-sub" data-i18n="popularSub">Most ordered pure-vegetarian plates across family dining and home delivery.</p>
+          </div>
+          <div id="popularDishesGrid" class="specials-grid"></div>
+        </section>
+
+        <!-- 6. Complete Menu Showcase (12 Photographic Food Categories + 15 Extra Categories) -->
+        <section class="home-section" aria-labelledby="categories-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="catKicker">Signature Kitchen Selections</p>
+            <h2 id="categories-heading" data-i18n="catHeading">Explore Our 12 Culinary Categories</h2>
+            <p class="section-sub" data-i18n="catSub">Tap any category card to open its complete dish list and live menu pricing.</p>
+          </div>
+
+          <div class="category-photo-grid" id="homeCategoryGrid">
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Burger">
+              <div class="media-frame">
+                <img src="./assets/images/cat-burger.webp" srcset="./assets/images/cat-burger-sm.webp 480w, ./assets/images/cat-burger.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Crispy vegetarian cheese burger with golden french fries">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Burger">Burger</strong>
+                <span class="cat-meta" data-cat-count="Burger">15 dishes · From ₹60</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Pizza">
+              <div class="media-frame">
+                <img src="./assets/images/cat-pizza.webp" srcset="./assets/images/cat-pizza-sm.webp 480w, ./assets/images/cat-pizza.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Freshly baked vegetarian paneer pizza">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Pizza">Pizza</strong>
+                <span class="cat-meta" data-cat-count="Pizza">9 dishes · From ₹149</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Pasta">
+              <div class="media-frame">
+                <img src="./assets/images/cat-pasta.webp" srcset="./assets/images/cat-pasta-sm.webp 480w, ./assets/images/cat-pasta.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Creamy vegetarian penne pasta with garlic bread">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Pasta">Pasta</strong>
+                <span class="cat-meta" data-cat-count="Pasta">3 dishes · From ₹150</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Sandwich">
+              <div class="media-frame">
+                <img src="./assets/images/cat-sandwich.webp" srcset="./assets/images/cat-sandwich-sm.webp 480w, ./assets/images/cat-sandwich.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Double-decker grilled paneer cheese sandwich">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Sandwich">Sandwich</strong>
+                <span class="cat-meta" data-cat-count="Sandwich">6 dishes · From ₹90</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Momos">
+              <div class="media-frame">
+                <img src="./assets/images/cat-momos.webp" srcset="./assets/images/cat-momos-sm.webp 480w, ./assets/images/cat-momos.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Steamed and tandoori vegetarian momos with chutney">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Momos">Momos</strong>
+                <span class="cat-meta" data-cat-count="Momos">7 dishes · From ₹80</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Milk Shakes">
+              <div class="media-frame">
+                <img src="./assets/images/cat-milkshakes.webp" srcset="./assets/images/cat-milkshakes-sm.webp 480w, ./assets/images/cat-milkshakes.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Thick chocolate Oreo and KitKat milk shakes">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Milk Shakes">Milk Shakes</strong>
+                <span class="cat-meta" data-cat-count="Milk Shakes">10 dishes · From ₹60</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Dosa">
+              <div class="media-frame">
+                <img src="./assets/images/cat-dosa.webp" srcset="./assets/images/cat-dosa-sm.webp 480w, ./assets/images/cat-dosa.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Crispy South Indian masala dosa with sambar and chutneys">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Dosa">Dosa</strong>
+                <span class="cat-meta" data-cat-count="Dosa">4 dishes · From ₹50</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Main Course">
+              <div class="media-frame">
+                <img src="./assets/images/cat-main-course.webp" srcset="./assets/images/cat-main-course-sm.webp 480w, ./assets/images/cat-main-course.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Vegetarian main course curries and chilli paneer">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Main Course">Main Course</strong>
+                <span class="cat-meta" data-cat-count="Main Course">11 dishes · From ₹99</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Thali">
+              <div class="media-frame">
+                <img src="./assets/images/cat-thali.webp" srcset="./assets/images/cat-thali-sm.webp 480w, ./assets/images/cat-thali.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Royal North Indian vegetarian thali platter">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Thali">Thali</strong>
+                <span class="cat-meta" data-cat-count="Thali">3 dishes · From ₹120</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Rice & Biryani">
+              <div class="media-frame">
+                <img src="./assets/images/cat-rice-biryani.webp" srcset="./assets/images/cat-rice-biryani-sm.webp 480w, ./assets/images/cat-rice-biryani.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Aromatic saffron paneer dum biryani with raita">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Rice & Biryani">Rice &amp; Biryani</strong>
+                <span class="cat-meta" data-cat-count="Rice & Biryani">5 dishes · From ₹50</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Cakes Without Egg">
+              <div class="media-frame">
+                <img src="./assets/images/cat-eggless-cakes.webp" srcset="./assets/images/cat-eggless-cakes-sm.webp 480w, ./assets/images/cat-eggless-cakes.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Rich eggless chocolate black forest celebration cake">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Eggless Cakes">Eggless Cakes</strong>
+                <span class="cat-meta" data-cat-count="Cakes Without Egg">10 dishes · From ₹160</span>
+              </div>
+            </button>
+
+            <button type="button" class="cat-photo-card" data-view="menu" data-category="Mocktails">
+              <div class="media-frame">
+                <img src="./assets/images/cat-mocktails.webp" srcset="./assets/images/cat-mocktails-sm.webp 480w, ./assets/images/cat-mocktails.webp 800w" sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Mint mojito and blue curacao mocktails with lime">
+              </div>
+              <div class="cat-overlay">
+                <strong data-cat-label="Mocktails">Mocktails</strong>
+                <span class="cat-meta" data-cat-count="Mocktails">4 dishes · From ₹80</span>
+              </div>
+            </button>
+          </div>
+
+          <div id="extraCategoriesStrip" class="extra-cats-strip" aria-label="Additional menu categories"></div>
+
+          <div class="section-cta-row">
+            <button type="button" class="gold cta-lg" data-view="menu" data-category="All" data-i18n="viewFullMenu">View Complete Menu (27 Categories · 181 Dishes) →</button>
+          </div>
+        </section>
+
+        <!-- 7. New Arrivals -->
+        <section id="newArrivalsSection" class="home-section" aria-labelledby="new-arrivals-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="newArrivalsKicker">Fresh from Our Kitchen</p>
+            <h2 id="new-arrivals-heading" data-i18n="newArrivalsHeading">New Arrivals &amp; Bakery Highlights</h2>
+            <p class="section-sub" data-i18n="newArrivalsSub">Newly highlighted chef creations and freshly frosted eggless cakes.</p>
+          </div>
+          <div id="newArrivalsGrid" class="specials-grid"></div>
+        </section>
+
+        <!-- 8. Family Combos -->
+        <section id="familyCombosSection" class="home-section" aria-labelledby="family-combos-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="familyCombosKicker">Complete Wholesome Platters</p>
+            <h2 id="family-combos-heading" data-i18n="familyCombosHeading">Family Combos &amp; Royal Thalis</h2>
+            <p class="section-sub" data-i18n="familyCombosSub">Generous pure-vegetarian thalis, biryani feasts, and group platters made for sharing.</p>
+          </div>
+          <div id="familyCombosGrid" class="specials-grid"></div>
+        </section>
+
+        <!-- 4B. Signature Dining Experiences & Royal Value Highlights -->
+        <section id="offersSection" class="home-section" aria-labelledby="offers-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="offersKicker">Curated Dining Privileges</p>
+            <h2 id="offers-heading" data-i18n="offersHeading">Signature Experiences &amp; Family Highlights</h2>
+            <p class="section-sub" data-i18n="offersSub">Handcrafted North Indian platters, buttery street classics, fresh eggless celebration cakes, and 12-table live QR ordering.</p>
+          </div>
+
+          <div class="offers-grid">
+            <article class="offer-card">
+              <div class="offer-media">
+                <img src="./assets/images/cat-indian-feast.webp" srcset="./assets/images/cat-indian-feast-sm.webp 480w, ./assets/images/cat-indian-feast.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Shahi Paneer and Dal Makhani feast">
+              </div>
+              <div class="offer-body">
+                <span class="offer-label" data-i18n="offerTag1">NORTH INDIAN CRAFT</span>
+                <h3 data-i18n="offerTitle1">Slow-Simmered Paneer &amp; Dal Classics</h3>
+                <p class="muted small-note" data-i18n="offerDesc1">Rich Dal Makhani, Shahi Paneer, and hand-stretched Garlic Naan prepared fresh to order.</p>
+                <button type="button" class="outline sm-btn" data-view="menu" data-category="Indian Food">Explore Indian Food →</button>
+              </div>
+            </article>
+
+            <article class="offer-card">
+              <div class="offer-media">
+                <img src="./assets/images/cat-pav-bhaji.webp" srcset="./assets/images/cat-pav-bhaji-sm.webp 480w, ./assets/images/cat-pav-bhaji.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Buttered Mumbai Pav Bhaji">
+              </div>
+              <div class="offer-body">
+                <span class="offer-label" data-i18n="offerTag2">TAWA SPECIALS</span>
+                <h3 data-i18n="offerTitle2">Buttered Pav Bhaji &amp; Hot Snacks</h3>
+                <p class="muted small-note" data-i18n="offerDesc2">Amul butter-toasted pav buns with spiced vegetable bhaji, golden starters, and crispy chaat.</p>
+                <button type="button" class="outline sm-btn" data-view="menu" data-category="Pav Bhaji">Order Pav Bhaji →</button>
+              </div>
+            </article>
+
+            <article class="offer-card">
+              <div class="offer-media">
+                <img src="./assets/images/cat-breads.webp" srcset="./assets/images/cat-breads-sm.webp 480w, ./assets/images/cat-breads.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Tandoori Naan, Lachha Paratha and Stuffed Paratha">
+              </div>
+              <div class="offer-body">
+                <span class="offer-label" data-i18n="offerTag3">LIVE TANDOOR</span>
+                <h3 data-i18n="offerTitle3">Tandoori Breads &amp; Stuffed Parathas</h3>
+                <p class="muted small-note" data-i18n="offerDesc3">Flaky Lachha Parathas, stuffed Aloo &amp; Paneer parathas, butter rotis, and garlic naan.</p>
+                <button type="button" class="outline sm-btn" data-view="menu" data-category="Breads">Browse Breads →</button>
+              </div>
+            </article>
+
+            <article class="offer-card">
+              <div class="offer-media">
+                <img src="./assets/images/cat-kulhad-lassi.webp" srcset="./assets/images/cat-kulhad-lassi-sm.webp 480w, ./assets/images/cat-kulhad-lassi.webp 800w" sizes="(max-width:720px) 100vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Saffron pistachio kulhad lassi">
+              </div>
+              <div class="offer-body">
+                <span class="offer-label" data-i18n="offerTag4">ARTISAN BEVERAGES</span>
+                <h3 data-i18n="offerTitle4">Special Kulhad Lassi &amp; Mocktails</h3>
+                <p class="muted small-note" data-i18n="offerDesc4">Earthen kulhad lassi, cold coffees, thick Oreo milkshakes, and refreshing seasonal mocktails.</p>
+                <button type="button" class="outline sm-btn" data-view="menu" data-category="Special Kulhad Lassi">View Beverages →</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4C. Royal Culinary Heritage Story -->
+        <section id="storySection" class="home-section" aria-labelledby="story-heading">
+          <div class="panel story-grid">
+            <div class="story-copy">
+              <p class="kicker" data-i18n="storyKicker">100% Pure Vegetarian Kitchen</p>
+              <h2 id="story-heading" data-i18n="storyHeading">Malpura's Family Table — Crafted with Warmth &amp; Purity</h2>
+              <p class="muted" data-i18n="storyBody1">Located near Badi Nahar at Katara Market, VANSH CUISINE 360 brings together North Indian shahi gravies, sizzling tandoor breads, South Indian dosas, wood-fired style pizzas, Indo-Chinese starters, and custom eggless bakery cakes under one welcoming roof.</p>
+              <p class="muted" data-i18n="storyBody2">Whether ordering via our 12-table live QR menu, booking a birthday or kitty party, or ordering home delivery to your doorstep, every dish is prepared hygienically in our strictly pure-vegetarian kitchen.</p>
+              <div class="story-stats" aria-label="Kitchen standards">
+                <div><strong class="num">27</strong><span data-i18n="storyStatCats">Cuisine Categories</span></div>
+                <div><strong class="num">181</strong><span data-i18n="storyStatDishes">Pure Veg Dishes</span></div>
+                <div><strong class="num">12</strong><span data-i18n="storyStatTables">Smart QR Tables</span></div>
+              </div>
+              <div class="contact-actions">
+                <button type="button" class="gold sm-btn" data-view="menu" data-category="All" data-i18n="storyMenuBtn">Browse Digital Menu →</button>
+                <button type="button" class="outline sm-btn" data-view="cart" data-i18n="storyOrderBtn">Open Full-Screen Ordering</button>
+              </div>
+            </div>
+            <div class="story-media-stack">
+              <figure class="story-photo-main">
+                <img src="./assets/images/cat-coffee-chai.webp" srcset="./assets/images/cat-coffee-chai-sm.webp 480w, ./assets/images/cat-coffee-chai.webp 800w" sizes="(max-width:768px) 100vw, 45vw" width="800" height="600" loading="lazy" decoding="async" alt="Freshly brewed earthen kulhad masala chai and cold coffee with ice cream">
+                <figcaption data-i18n="storyCap1">Freshly Brewed Kulhad Chai &amp; Artisan Cold Coffee</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Restaurant Gallery -->
+        <section class="home-section" aria-labelledby="gallery-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="galKicker">The Vansh Experience</p>
+            <h2 id="gallery-heading" data-i18n="galHeading">Culinary &amp; Dining Showcase</h2>
+            <p class="section-sub" data-i18n="galSub">Handcrafted vegetarian specialties, steaming bowls, freshly frosted eggless cakes, and serene family hospitality.</p>
+          </div>
+
+          <div class="gallery-grid">
+            <figure class="gallery-tile gallery-wide">
+              <img src="./assets/images/dining-ambience.webp" srcset="./assets/images/dining-ambience-sm.webp 640w, ./assets/images/dining-ambience.webp 1200w" sizes="(max-width:768px) 100vw, 50vw" width="1200" height="675" loading="lazy" decoding="async" alt="Warm inviting contemporary family dining space at VANSH CUISINE 360">
+              <figcaption data-i18n="galCap1">Warm Family Hospitality</figcaption>
+            </figure>
+
+            <figure class="gallery-tile">
+              <img src="./assets/images/cat-chole-feast.webp" srcset="./assets/images/cat-chole-feast-sm.webp 480w, ./assets/images/cat-chole-feast.webp 800w" sizes="(max-width:768px) 50vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Puffy golden Chole Bhature with spiced chickpea curry and mint chutney">
+              <figcaption data-i18n="galCap2">Chole Bhature &amp; Punjabi Comfort</figcaption>
+            </figure>
+
+            <figure class="gallery-tile">
+              <img src="./assets/images/cat-eggless-cakes.webp" srcset="./assets/images/cat-eggless-cakes-sm.webp 480w, ./assets/images/cat-eggless-cakes.webp 800w" sizes="(max-width:768px) 50vw, 25vw" width="800" height="600" loading="lazy" decoding="async" alt="Freshly crafted eggless chocolate celebration cake">
+              <figcaption data-i18n="galCap3">Eggless Celebration Cakes</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 5B. Guest Testimonials -->
+        <section id="testimonialsSection" class="home-section" aria-labelledby="testimonials-heading">
+          <div class="section-header">
+            <p class="kicker" data-i18n="testiKicker">Guest Voices · Malpura &amp; Agra</p>
+            <h2 id="testimonials-heading" data-i18n="testiHeading">Celebrations &amp; Family Dinners Guests Love</h2>
+            <p class="section-sub" data-i18n="testiSub">Memorable pure-vegetarian meals, attentive table service, and freshly baked eggless cakes.</p>
+          </div>
+
+          <div class="testimonials-grid">
+            <blockquote class="testimonial-card">
+              <p class="testimonial-quote" data-i18n="testiQuote1">"Booked our daughter's birthday dinner with a fresh Eggless Truffle Cake and Deluxe Thalis for 35 guests. Warm service, hot rotis straight to the table, and completely pure-veg."</p>
+              <footer class="testimonial-author">
+                <strong>R. Sharma</strong>
+                <span>Malpura, Agra · Birthday Celebration</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="testimonial-card">
+              <p class="testimonial-quote" data-i18n="testiQuote2">"Scanning the table QR made ordering Paneer Butter Masala, Garlic Naan, and Special Kulhad Lassi effortless for our entire family without waiting."</p>
+              <footer class="testimonial-author">
+                <strong>A. Upadhyay</strong>
+                <span>Katara Market · Family Dine-In</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="testimonial-card">
+              <p class="testimonial-quote" data-i18n="testiQuote3">"Consistent taste on home delivery — the Indo Masala Paneer Pizza and Crispy Spring Rolls arrive piping hot and neatly packed."</p>
+              <footer class="testimonial-author">
+                <strong>P. Verma</strong>
+                <span>Agra Road · Regular Takeaway &amp; Delivery</span>
+              </footer>
+            </blockquote>
+          </div>
+        </section>
+
+        <!-- 6. WhatsApp Direct Order CTA -->
+        <section class="wa-banner panel" aria-label="Direct WhatsApp Ordering">
+          <div class="wa-banner-copy">
+            <p class="kicker" data-i18n="waKicker">Instant Table, Order &amp; Party Assistance</p>
+            <h2 data-i18n="waHeading">Ready to Order or Plan a Family Celebration?</h2>
+            <p class="muted" data-i18n="waSub">Build your cart in our digital menu or message VANSH CUISINE 360 directly on WhatsApp for quick assistance.</p>
+          </div>
+          <div class="wa-banner-actions">
+            <a class="green cta-lg" href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer" data-i18n="waChatBtn">Chat on WhatsApp ↗</a>
+            <button type="button" class="outline cta-lg" data-view="party" data-i18n="waPartyBtn">Enquire for Party</button>
+          </div>
+        </section>
+
+        <!-- 7. Contact & Google Maps -->
+        <section class="contact panel" aria-labelledby="contact-heading">
+          <div class="contact-info">
+            <p class="kicker" data-i18n="contactKicker">Visit Us · Malpura, Agra</p>
+            <h2 id="contact-heading">VANSH CUISINE 360</h2>
+            <p class="contact-address">Near Badi Nahar, Katara Market, Village &amp; Post Malpura, Agra 283102, Uttar Pradesh, India.</p>
+            <div class="contact-links">
+              <a href="tel:+918104689152">Call: +91 81046 89152</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer">WhatsApp: +91 93685 76483</a>
+              <span aria-hidden="true">·</span>
+              <a href="mailto:vanshcuisine360@gmail.com">vanshcuisine360@gmail.com</a>
+            </div>
+            <div class="contact-actions">
+              <a class="outline" href="tel:+918104689152">Call Now</a>
+              <a class="green" target="_blank" rel="noopener noreferrer" href="https://wa.me/919368576483" data-i18n="waRestaurant">WhatsApp Restaurant</a>
+              <a class="outline" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=VANSH+CUISINE+360+Near+Badi+Nahar+Katara+Market+Malpura+Agra+283102" data-i18n="openMaps">Open in Google Maps ↗</a>
+              <button type="button" id="shareQrBtn" class="gold" data-i18n="shareQrBtn">Share via QR Code</button>
+            </div>
+          </div>
+          <div class="contact-media">
+            <img src="./assets/images/dining-ambience.webp" srcset="./assets/images/dining-ambience-sm.webp 640w, ./assets/images/dining-ambience.webp 1200w" sizes="(max-width:768px) 100vw, 40vw" width="1200" height="675" loading="lazy" decoding="async" alt="Warm luxury dining ambience at VANSH CUISINE 360">
+          </div>
+        </section>
+
+        <!-- 8. Bilingual Order Policy -->
+        <section class="policy panel" aria-labelledby="policy-heading">
+          <h2 id="policy-heading" class="policy-title">Order Policy / ऑर्डर नीति</h2>
+          <p lang="hi" class="policy-hi">ध्यान दें: ऑर्डर देने के बाद उसे रद्द नहीं किया जा सकता। रद्द होने पर बिल की पूरी राशि देय होगी।</p>
+          <p class="policy-en">Orders cannot be cancelled once placed. If an order is cancelled, the full bill amount must be paid.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== MENU VIEW ==================== -->
+    <section id="view-menu" class="view" aria-label="Complete Digital Menu">
+      <div class="wrap menu-fullscreen-wrap">
+        <div class="sectionhead ordering-topbar">
+          <div>
+            <p class="kicker" data-i18n="menuKicker">Explore the Menu</p>
+            <h1 data-i18n="menuTitle">Complete Digital Menu</h1>
+            <p class="muted" id="menuStats">Loading menu…</p>
+          </div>
+          <div class="ordering-top-actions">
+            <button type="button" id="menuFullscreenBtn" class="outline sm-btn" aria-pressed="false" data-i18n="fullscreenEnter">Full Screen</button>
+            <a id="menuWaOrderBtn" class="green sm-btn" href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer" data-i18n="waOrderBtn">Order on WhatsApp ↗</a>
+            <button type="button" class="gold" data-view="cart" data-i18n="viewCartBtn">Ordering Panel</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search 181 vegetarian dishes…" aria-label="Search menu">
+          <select id="sortSelect" aria-label="Sort menu">
+            <option value="default">Menu order</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="az">Name: A to Z</option>
+          </select>
+        </div>
+
+        <div id="categoryChips" class="categorychips" role="tablist" aria-label="Menu categories"></div>
+        <div id="menuGrid" class="menugrid" aria-live="polite"></div>
+
+        <div id="emptyMenu" class="empty-state hidden">
+          <p class="muted" data-i18n="emptyMenuText">No matching dishes found.</p>
+          <button type="button" id="resetFiltersBtn" class="outline" data-i18n="resetFilters">Show All Dishes</button>
+        </div>
+
+        <div class="notice" data-i18n="mrpNotice">Items marked MRP are billed at the actual printed-pack MRP confirmed by the restaurant. Some Burger entries are marked for owner verification because the printed layout has ambiguous line wrapping. Please confirm before final ordering.</div>
+      </div>
+
+      <!-- Quick Cart Floating Bar on Menu View -->
+      <div id="menuCartBar" class="menu-cart-bar hidden" role="region" aria-label="Quick cart summary">
+        <div class="menu-cart-bar-inner">
+          <div class="menu-cart-summary">
+            <strong id="menuCartBarCount" class="num">0 items</strong>
+            <span aria-hidden="true">·</span>
+            <span id="menuCartBarTotal" class="num">₹0</span>
+          </div>
+          <div class="menu-cart-bar-actions">
+            <a id="menuBarWaBtn" class="green sm-btn" href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer" data-i18n="waQuickOrderBtn">WhatsApp Order ↗</a>
+            <button type="button" class="gold sm-btn" data-view="cart" data-i18n="quickCheckoutBtn">Checkout →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TABLE & ONLINE ORDERING PANEL (FULL SCREEN) ==================== -->
+    <section id="view-cart" class="view" aria-label="Table and Online Ordering Panel">
+      <div class="wrap ordering-wrap">
+        <div class="sectionhead ordering-topbar">
+          <div>
+            <p class="kicker" data-i18n="cartKicker">Full-Screen Ordering Workspace</p>
+            <h1 data-i18n="cartTitle">Table &amp; Online Ordering Panel</h1>
+          </div>
+          <div class="ordering-top-actions">
+            <button type="button" id="orderingFullscreenBtn" class="outline sm-btn" aria-pressed="false" data-i18n="fullscreenEnter">Full Screen</button>
+            <button type="button" class="outline sm-btn" data-view="menu" data-i18n="addMoreBtn">Full Menu</button>
+            <button type="button" class="outline sm-btn" data-view="kitchen" data-i18n="openKitchenBtn">Kitchen View</button>
+          </div>
+        </div>
+
+        <!-- Unified Online Ordering vs Table Ordering Mode Switcher -->
+        <div class="panel ordering-mode-panel" aria-label="Ordering mode switcher">
+          <div class="ordering-mode-head">
+            <div class="ordering-mode-tabs" role="tablist" aria-label="Select ordering mode">
+              <button type="button" id="modeOnlineBtn" class="catbtn active" role="tab" aria-selected="true" data-order-mode="online" data-i18n="modeOnlineLabel">Online Ordering</button>
+              <button type="button" id="modeTableBtn" class="catbtn" role="tab" aria-selected="false" data-order-mode="table" data-i18n="modeTableLabel">Table Ordering (1–12)</button>
+            </div>
+
+            <div id="onlineSubModeStrip" class="ordering-submode-strip" role="group" aria-label="Online fulfillment options">
+              <button type="button" id="onlineDeliveryBtn" class="catbtn active" aria-pressed="true" data-fulfillment="Home Delivery" data-i18n="onlineDeliveryLabel">Home Delivery</button>
+              <button type="button" id="onlineTakeawayBtn" class="catbtn" aria-pressed="false" data-fulfillment="Takeaway / Pickup" data-i18n="onlineTakeawayLabel">Takeaway / Pickup</button>
+            </div>
+          </div>
+
+          <div id="tableQuickStripWrap" class="table-quick-strip-wrap hidden">
+            <div class="table-quick-head">
+              <strong data-i18n="tableQuickTitle">Tap a Table (1–12) for Dine-in Ordering</strong>
+              <span id="orderingActiveTableBadge" class="muted small-note">No table selected</span>
+            </div>
+            <div id="orderingTableStrip" class="ordering-table-strip" aria-label="Quick 12-table selector"></div>
+          </div>
+        </div>
+
+        <!-- Customer Account & Guest Checkout Bar -->
+        <section id="customerAccountBar" class="panel customer-auth-bar" aria-label="Customer account options">
+          <div class="customer-auth-summary">
+            <div>
+              <strong id="customerAuthBadge">Ordering as Guest</strong>
+              <span id="customerAuthSub" class="muted small-note">Checkout without an account, or sign in to track your live cloud orders.</span>
+            </div>
+            <div class="customer-auth-actions">
+              <button type="button" id="toggleCustomerAuthBtn" class="outline sm-btn">Sign In / Register</button>
+              <button type="button" id="custGoogleSignInBtn" class="gold sm-btn">Google Sign-In</button>
+              <button type="button" id="custSignOutBtn" class="outline sm-btn hidden">Sign Out</button>
+            </div>
+          </div>
+
+          <div id="customerAuthPanel" class="customer-auth-panel hidden">
+            <div class="customer-auth-tabs" role="tablist" aria-label="Customer authentication mode">
+              <button type="button" id="custTabLogin" role="tab" class="catbtn active" aria-selected="true">Customer Login</button>
+              <button type="button" id="custTabRegister" role="tab" class="catbtn" aria-selected="false">Create Account</button>
+              <button type="button" id="custContinueGuestBtn" class="outline sm-btn">Continue as Guest</button>
+            </div>
+            <form id="customerAuthForm" class="customer-auth-form" novalidate>
+              <div id="custRegisterFields" class="customer-auth-grid hidden">
+                <div>
+                  <label for="custAuthName">Full name *</label>
+                  <input id="custAuthName" name="custAuthName" minlength="2" maxlength="80" autocomplete="name" placeholder="Your full name">
+                </div>
+                <div>
+                  <label for="custAuthPhone">Mobile number</label>
+                  <input id="custAuthPhone" name="custAuthPhone" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile">
+                </div>
+              </div>
+              <div class="customer-auth-grid">
+                <div>
+                  <label for="custAuthEmail">Email *</label>
+                  <input id="custAuthEmail" name="custAuthEmail" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com">
+                </div>
+                <div>
+                  <label for="custAuthPassword">Password *</label>
+                  <input id="custAuthPassword" name="custAuthPassword" type="password" required minlength="6" maxlength="128" autocomplete="current-password" placeholder="Min 6 characters">
+                </div>
+              </div>
+              <div class="customer-auth-submit-row">
+                <div class="auth-action-inline">
+                  <button type="submit" id="custAuthSubmitBtn" class="gold sm-btn">Sign In</button>
+                  <button type="button" id="custForgotPwdBtn" class="linkbtn">Forgot password?</button>
+                </div>
+                <div id="custAuthMessage" class="status hidden" role="status" aria-live="polite"></div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Authenticated Customer Live Orders (strictly scoped to customerUid == auth.uid) -->
+        <section id="customerOrdersPanel" class="panel customer-orders-panel hidden" aria-label="My cloud orders">
+          <div class="kds-section-head">
+            <div>
+              <h2>My Live Cloud Orders</h2>
+              <p class="muted small-note">Real-time status synced from Firebase Firestore (visible only to your account).</p>
+            </div>
+          </div>
+          <div id="customerOrdersList" class="customer-orders-list" aria-live="polite"></div>
+        </section>
+
+        <!-- Live Automated Customer Order Tracker -->
+        <section id="liveOrderTracker" class="panel tracker-panel hidden" aria-label="Live order status tracker">
+          <div class="tracker-head">
+            <div>
+              <p class="kicker" data-i18n="trackerKicker">Live Order Status</p>
+              <h2 id="trackerTitle">Order #VC-1001</h2>
+              <p id="trackerMeta" class="muted small-note"></p>
+            </div>
+            <div class="tracker-eta">
+              <span class="tracker-eta-label" data-i18n="trackerEtaLabel">Est. Ready</span>
+              <strong id="trackerEtaValue" class="num">15 min</strong>
+            </div>
+          </div>
+          <ol class="tracker-steps" id="trackerSteps" aria-label="Order progress stages">
+            <li data-stage="received"><span class="step-idx">1</span><span class="step-label" data-i18n="stageReceived">Received</span></li>
+            <li data-stage="confirmed"><span class="step-idx">2</span><span class="step-label" data-i18n="stageConfirmed">Confirmed</span></li>
+            <li data-stage="preparing"><span class="step-idx">3</span><span class="step-label" data-i18n="stagePreparing">Preparing</span></li>
+            <li data-stage="ready"><span class="step-idx">4</span><span class="step-label" data-i18n="stageReady">Ready</span></li>
+            <li data-stage="served"><span class="step-idx">5</span><span class="step-label" data-i18n="stageServed">Served</span></li>
+            <li data-stage="completed"><span class="step-idx">6</span><span class="step-label" data-i18n="stageCompleted">Completed</span></li>
+          </ol>
+          <div id="trackerInvoiceStage" class="tracker-invoice-strip hidden" aria-label="Digital bill and WhatsApp delivery stages">
+            <div class="tracker-invoice-head">
+              <strong id="trackerInvoiceTitle" data-i18n="invoicePipelineTitle">Digital PDF Bill &amp; WhatsApp Delivery</strong>
+              <span id="trackerInvoiceStatusBadge" class="kds-status-label">Pending</span>
+            </div>
+            <ol class="tracker-steps tracker-invoice-steps" id="trackerInvoiceSteps">
+              <li data-inv-stage="bill_finalized"><span class="step-idx">1</span><span class="step-label" data-i18n="invStageBill">Bill Finalized</span></li>
+              <li data-inv-stage="invoice_generated"><span class="step-idx">2</span><span class="step-label" data-i18n="invStageGenerated">Invoice Generated</span></li>
+              <li data-inv-stage="whatsapp_sent"><span class="step-idx">3</span><span class="step-label" data-i18n="invStageWaSent">WhatsApp Sent</span></li>
+              <li data-inv-stage="delivery_confirmed"><span class="step-idx">4</span><span class="step-label" data-i18n="invStageDelivered">Delivery Confirmed</span></li>
+            </ol>
+            <p id="trackerInvoiceNote" class="muted small-note"></p>
+          </div>
+          <p id="trackerConfirmationNote" class="muted small-note tracker-confirm-note" data-i18n="orderReceivedUnconfirmed">Order received and queued for restaurant review. Confirmation happens when the kitchen accepts your order.</p>
+          <div id="trackerItemsList" class="tracker-items"></div>
+          <div class="tracker-actions">
+            <button type="button" id="trackerViewBillBtn" class="gold sm-btn" data-i18n="viewReceiptBtn">View / Print Bill</button>
+            <button type="button" id="trackerDownloadPdfBtn" class="outline sm-btn hidden" data-i18n="downloadPdfBtn">Download PDF Bill</button>
+            <a id="trackerWaLink" class="green sm-btn" href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer" data-i18n="openOrderWa">Open Order in WhatsApp ↗</a>
+            <button type="button" id="trackerReorderBtn" class="outline sm-btn" data-i18n="reorderBtn">Reorder Items</button>
+            <button type="button" id="trackerKitchenBtn" class="outline sm-btn" data-view="kitchen" data-i18n="openKitchenBtn">Kitchen View</button>
+          </div>
+        </section>
+
+        <div class="ordering-workspace">
+          <!-- Pane 1: Quick Dish Picker inside Full-Screen Ordering Panel -->
+          <section id="orderingCatalogPane" class="panel ordering-catalog-pane" aria-label="Quick Menu Dish Picker">
+            <div class="ordering-pane-head">
+              <div>
+                <h2 data-i18n="quickMenuHeading">Quick Menu Picker</h2>
+                <p id="orderingCatalogCount" class="muted small-note">181 vegetarian dishes</p>
+              </div>
+              <input id="orderingSearchInput" type="search" placeholder="Search dishes…" aria-label="Search dishes in ordering panel">
+            </div>
+            <div id="orderingCategoryChips" class="categorychips ordering-chips" role="tablist" aria-label="Quick menu categories"></div>
+            <div id="orderingMenuGrid" class="ordering-menu-grid" aria-live="polite"></div>
+            <p id="orderingCatalogEmpty" class="muted small-note hidden" data-i18n="emptyMenuText">No matching dishes found.</p>
+          </section>
+
+          <!-- Pane 2: Selected Items & Bill Summary -->
+          <div class="panel ordering-cart-pane">
+            <h2><span data-i18n="selectedItems">Selected Items</span> <span id="cartUnits" class="muted"></span></h2>
+            <div id="cartItems" class="ordering-cart-items"></div>
+            <div class="billrow"><span data-i18n="subtotalLabel">Items subtotal (priced items)</span><b id="subtotal" class="num">₹0</b></div>
+            <div class="billrow hidden" id="cartTaxRow"><span id="cartTaxLabel">Tax</span><b id="cartTaxAmt" class="num">₹0</b></div>
+            <div class="billrow"><span data-i18n="mrpLabel">MRP items</span><b id="mrpCount">None</b></div>
+            <div class="billrow total"><span data-i18n="estimatedLabel">Estimated subtotal</span><b id="estimatedTotal" class="num">₹0</b></div>
+            <p class="muted small-note" data-i18n="billDisclaimer">MRP products are excluded from the numeric estimate until actual MRP is confirmed. Tax is only added when configured by the restaurant.</p>
+
+            <div id="smartPairingsBox" class="pairings-box hidden" aria-label="Recommended pairings">
+              <p class="pairings-title" data-i18n="pairingsTitle">Complete Your Meal</p>
+              <div id="smartPairingsList" class="pairings-list"></div>
+            </div>
+
+            <div class="clear-wrap cart-cta-stack">
+              <a id="cartWaOrderBtn" class="green full" href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer" data-i18n="cartWaOrderBtn">Order Cart via WhatsApp ↗</a>
+              <button type="button" id="clearCart" class="danger outline" data-i18n="clearCartBtn">Clear Cart</button>
+            </div>
+          </div>
+
+          <!-- Pane 3: Customer / Table Checkout Form -->
+          <form id="checkoutForm" class="panel ordering-checkout-pane" novalidate>
+            <h2 data-i18n="customerDetails">Customer &amp; Table Details</h2>
+            <label for="custName">Name *</label>
+            <input id="custName" name="custName" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your full name">
+
+            <label for="custPhone">Mobile number *</label>
+            <input id="custPhone" name="custPhone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number">
+
+            <div class="wa-checkout-box">
+              <label class="checkbox-row" for="custWhatsappSame">
+                <input id="custWhatsappSame" name="custWhatsappSame" type="checkbox" checked>
+                <span data-i18n="custWhatsappSameLabel">WhatsApp bill number is same as mobile number</span>
+              </label>
+              <div id="custWhatsappPhoneWrap" class="hidden">
+                <label for="custWhatsappPhone">WhatsApp mobile number (for PDF bill) *</label>
+                <input id="custWhatsappPhone" name="custWhatsappPhone" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" placeholder="10-digit WhatsApp number">
+              </div>
+              <label class="checkbox-row" for="custWhatsappOptIn">
+                <input id="custWhatsappOptIn" name="custWhatsappOptIn" type="checkbox" checked>
+                <span data-i18n="custWhatsappOptInLabel">Send automatic PDF invoice &amp; live updates on WhatsApp</span>
+              </label>
+            </div>
+
+            <label for="orderType">Order type *</label>
+            <select id="orderType" name="orderType">
+              <option value="Home Delivery">Home Delivery</option>
+              <option value="Takeaway / Pickup">Takeaway / Pickup</option>
+              <option value="Dine-in / Table Service">Dine-in / Table Service</option>
+            </select>
+
+            <div id="tableFields" class="hidden">
+              <label for="tableNumber">Select Table *</label>
+              <select id="tableNumber" name="tableNumber">
+                <option value="">Choose your table (1–12)</option>
+                <option value="1">Table 1</option>
+                <option value="2">Table 2</option>
+                <option value="3">Table 3</option>
+                <option value="4">Table 4</option>
+                <option value="5">Table 5</option>
+                <option value="6">Table 6</option>
+                <option value="7">Table 7</option>
+                <option value="8">Table 8</option>
+                <option value="9">Table 9</option>
+                <option value="10">Table 10</option>
+                <option value="11">Table 11</option>
+                <option value="12">Table 12</option>
+              </select>
+              <p class="muted small-note" data-i18n="tableScanHint">Scanning a table QR code selects your table automatically.</p>
+            </div>
+
+            <div id="addressFields">
+              <label for="custAddress">Complete delivery address *</label>
+              <textarea id="custAddress" name="custAddress" required maxlength="300" placeholder="House / street / village / sector"></textarea>
+
+              <label for="landmark">Landmark</label>
+              <input id="landmark" name="landmark" maxlength="120" placeholder="Nearby landmark (optional)">
+            </div>
+
+            <label for="instructions">Special instructions (optional)</label>
+            <textarea id="instructions" name="instructions" maxlength="300" placeholder="Spice level, delivery note, cake message…"></textarea>
+
+            <div id="checkoutOrderSummary" class="checkout-summary-box hidden" aria-live="polite">
+              <strong data-i18n="preSubmitSummaryTitle">Order Summary Before Submission</strong>
+              <p id="checkoutSummaryText" class="muted small-note"></p>
+            </div>
+
+            <div class="notice" data-i18n="upiNotice">Pay at counter (Cash / UPI) or on delivery. No online payment gateway is processed inside this app.</div>
+
+            <button class="gold full" type="submit" id="autoPlaceOrderBtn" data-i18n="placeAutoOrder">Submit Order Request &amp; Send to Kitchen</button>
+            <p class="muted small-note" data-i18n="waDisclaimer">Your order is submitted as "Received" for kitchen review, saved with a unique order ID, and ready to share via WhatsApp.</p>
+            <div id="orderStatus" class="status hidden" role="status" aria-live="polite"></div>
+            <button type="button" id="copyOrder" class="outline full" data-i18n="copySummary">Copy Order Summary</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PARTY / FUNCTION VIEW ==================== -->
+    <section id="view-party" class="view" aria-label="Party and Function Booking">
+      <div class="wrap">
+        <div class="sectionhead">
+          <div>
+            <p class="kicker" data-i18n="partyKicker">Celebrations &amp; Events</p>
+            <h1 data-i18n="partyTitle">Party &amp; Function Booking</h1>
+            <p class="muted" data-i18n="partySub">Birthday Party · Kitty Party · Ring Ceremony · Family Functions</p>
+          </div>
+        </div>
+
+        <div class="twocol">
+          <form id="partyForm" class="panel" novalidate>
+            <label for="partyName">Full name *</label>
+            <input id="partyName" name="partyName" required minlength="2" maxlength="80" placeholder="Your full name">
+
+            <label for="partyPhone">Mobile number *</label>
+            <input id="partyPhone" name="partyPhone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number">
+
+            <label for="partyType">Function type *</label>
+            <select id="partyType" name="partyType">
+              <option value="Birthday Party">Birthday Party</option>
+              <option value="Kitty Party">Kitty Party</option>
+              <option value="Ring Ceremony">Ring Ceremony</option>
+              <option value="Family Function">Family Function</option>
+              <option value="Other Event">Other Event</option>
+            </select>
+
+            <label for="partyDate">Event date *</label>
+            <input id="partyDate" name="partyDate" type="date" required>
+
+            <label for="partyGuests">Estimated guests *</label>
+            <input id="partyGuests" name="partyGuests" type="number" min="5" max="1000" required placeholder="e.g. 40">
+
+            <label for="partyFoodPref" data-i18n="partyFoodPrefLabel">Food preferences</label>
+            <input id="partyFoodPref" name="partyFoodPref" maxlength="300" placeholder="e.g. Pure Veg Thali, Starters, Paneer Main Course, Eggless Cake">
+
+            <label for="partyNeeds" data-i18n="partyNeedsLabel">Special requirements / Message</label>
+            <textarea id="partyNeeds" name="partyNeeds" maxlength="500" placeholder="Preferred timing, seating arrangement, cake weight, budget notes…"></textarea>
+
+            <button class="green full" type="submit" id="partySubmitBtn" data-i18n="sendPartyWa">Submit Party Enquiry &amp; Open WhatsApp</button>
+            <p class="muted small-note" data-i18n="partyUnconfirmedNote">Enquiries are recorded as "New" until confirmed directly by VANSH CUISINE 360.</p>
+            <div id="partyStatus" class="status hidden" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="panel party-info-panel">
+            <h2 data-i18n="planCelebration">Plan Your Celebration</h2>
+            <p data-i18n="partyBody1">Birthday Party, Kitty Party, Ring Ceremony, and all types of family function booking enquiries are welcome at VANSH CUISINE 360.</p>
+            <p class="muted" data-i18n="partyBody2">Final date availability, custom pure-vegetarian menus, eggless celebration cakes, and package pricing will be confirmed directly by the restaurant.</p>
+            <div class="party-photo-wrap">
+              <img src="./assets/images/cat-eggless-cakes.webp" srcset="./assets/images/cat-eggless-cakes-sm.webp 480w, ./assets/images/cat-eggless-cakes.webp 800w" sizes="(max-width:768px) 100vw, 40vw" width="800" height="600" loading="lazy" decoding="async" alt="Freshly crafted eggless celebration cake for parties and family functions">
+            </div>
+            <p class="muted small-note">Call: <strong>+91 81046 89152</strong> · WhatsApp Ordering: <strong>+91 93685 76483</strong></p>
+            <div class="contact-actions">
+              <a class="outline" href="tel:+918104689152">Call Now (+91 81046 89152)</a>
+              <a class="green" href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer" data-i18n="waRestaurant">WhatsApp Restaurant</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KITCHEN DISPLAY & CLOUD OPERATIONS VIEW ==================== -->
+    <section id="view-kitchen" class="view" aria-label="Kitchen Display and Automated Operations">
+      <div class="wrap">
+        <div class="sectionhead">
+          <div>
+            <p class="kicker" data-i18n="kdsKicker">Automated Restaurant Operations</p>
+            <h1 data-i18n="kdsTitle">Kitchen Display &amp; Auto-Billing</h1>
+            <p class="muted" data-i18n="kdsSub">Live 12-table floor map, cloud kitchen ticket progression, instant receipts, and offline-ready Table QR codes.</p>
+            <p class="muted small-note">Voice Call Helpline: <a href="tel:+918104689152">+91 81046 89152</a> · WhatsApp Ordering: <a href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer">+91 93685 76483</a></p>
+          </div>
+          <div class="kds-head-actions">
+            <span id="kitchenRoleBadge" class="owner-sync-text">Staff Sign-In Required</span>
+            <button type="button" id="autoFlowToggle" class="outline sm-btn hidden" aria-pressed="false" data-i18n="autoFlowOff">Auto-Flow: Off</button>
+            <button type="button" id="soundAlertToggle" class="outline sm-btn hidden" aria-pressed="true" data-i18n="soundOn">Sound: On</button>
+            <button type="button" id="kitchenRefreshBtn" class="gold sm-btn hidden" data-i18n="refreshOrdersBtn">Refresh</button>
+          </div>
+        </div>
+
+        <!-- Staff Custom-Claim Role Gate for Cloud Kitchen -->
+        <div id="kitchenAuthGate" class="panel owner-auth-card">
+          <p class="kicker">Role-Based Access Control (Firebase Custom Claims)</p>
+          <h2 id="kitchenGateTitle">Staff Sign-In Required for Cloud Kitchen Dashboard</h2>
+          <p id="kitchenGateDesc" class="muted">Real-time Kitchen Order Tickets (KOT), table controls, and customer details are protected by Firestore Security Rules and restricted to verified staff roles: Owner, Manager, Kitchen, Waiter, or Delivery.</p>
+          <div id="kitchenGateAlert" class="status status-error hidden" role="alert" aria-live="polite"></div>
+          <div class="contact-actions">
+            <button type="button" id="kitchenGoLoginBtn" class="gold sm-btn" data-view="owner">Open Staff / Owner Login</button>
+            <button type="button" id="kitchenRefreshClaimsBtn" class="outline sm-btn hidden">Refresh Staff Claims</button>
+            <button type="button" id="kitchenGateSignOutBtn" class="outline sm-btn hidden">Sign Out</button>
+          </div>
+        </div>
+
+        <div id="kitchenAppShell" class="hidden">
+          <!-- Live Operations KPI Strip -->
+          <div class="kds-kpi-grid" aria-label="Daily operations metrics">
+            <div class="kds-kpi">
+              <span class="kds-kpi-label" data-i18n="kpiActive">Active Tickets</span>
+              <strong id="kpiActiveCount" class="kds-kpi-val num">0</strong>
+              <small id="kpiStatusBreakdown" class="muted">0 Received · 0 Prep · 0 Ready · 0 Served</small>
+            </div>
+            <div class="kds-kpi">
+              <span class="kds-kpi-label" data-i18n="kpiTables">Tables Occupied</span>
+              <strong id="kpiTablesVal" class="kds-kpi-val num">0 / 12</strong>
+              <small class="muted" data-i18n="kpiTablesHint">Tap any table to order or filter</small>
+            </div>
+            <div class="kds-kpi" id="kpiBillsCard">
+              <span class="kds-kpi-label" data-i18n="kpiCompleted">Completed Bills</span>
+              <strong id="kpiBillsCount" class="kds-kpi-val num">0</strong>
+              <small id="kpiPaidCount" class="muted">0 Settled · 0 Pending</small>
+            </div>
+            <div class="kds-kpi" id="kpiRevenueCard">
+              <span class="kds-kpi-label" data-i18n="kpiRevenue">Daily Revenue</span>
+              <strong id="kpiRevenueVal" class="kds-kpi-val num">₹0</strong>
+              <small id="kpiPendingAmt" class="muted">Pending: ₹0</small>
+            </div>
+          </div>
+
+          <!-- 12-Table Interactive Floor Map -->
+          <section class="kds-section" id="kitchenFloorSection" aria-labelledby="floor-heading">
+            <div class="kds-section-head">
+              <div>
+                <h2 id="floor-heading" data-i18n="floorHeading">12-Table Live Floor Map</h2>
+                <p class="muted small-note" data-i18n="floorSub">Tap an available table to start dine-in ordering, or tap an active table to manage its ticket, bill, and release.</p>
+              </div>
+              <button type="button" id="clearTableFilterBtn" class="outline sm-btn hidden" data-i18n="showAllTables">Show All Tickets</button>
+            </div>
+            <div class="table-map" id="vcTableMap"></div>
+          </section>
+
+          <!-- Active Kitchen Tickets -->
+          <section class="kds-section" aria-labelledby="tickets-heading">
+            <div class="kds-section-head">
+              <div>
+                <h2 id="tickets-heading" data-i18n="ticketsHeading">Live Kitchen Order Tickets (KOT)</h2>
+                <p class="muted small-note" data-i18n="ticketsSub">Workflow: Received → Confirmed → Preparing → Ready → Served → Completed. Syncs in real time with Firebase for verified staff.</p>
+              </div>
+              <div class="kds-filter-tabs" role="tablist" aria-label="Filter kitchen tickets">
+                <button type="button" role="tab" class="catbtn active" data-kds-filter="all" aria-selected="true" data-i18n="filterAll">All</button>
+                <button type="button" role="tab" class="catbtn" data-kds-filter="received" aria-selected="false" data-i18n="stageReceived">Received</button>
+                <button type="button" role="tab" class="catbtn" data-kds-filter="confirmed" aria-selected="false" data-i18n="stageConfirmed">Confirmed</button>
+                <button type="button" role="tab" class="catbtn" data-kds-filter="preparing" aria-selected="false" data-i18n="stagePreparing">Preparing</button>
+                <button type="button" role="tab" class="catbtn" data-kds-filter="ready" aria-selected="false" data-i18n="stageReady">Ready</button>
+                <button type="button" role="tab" class="catbtn" data-kds-filter="served" aria-selected="false" data-i18n="stageServed">Served</button>
+                <button type="button" role="tab" class="catbtn" data-kds-filter="completed" aria-selected="false" data-i18n="stageCompleted">Completed</button>
+              </div>
+            </div>
+            <div class="kds-grid" id="vcKdsGrid" aria-live="polite"></div>
+          </section>
+
+          <!-- Completed Bills & Sales Ledger -->
+          <section class="kds-section" id="kitchenBillsSection" aria-labelledby="bills-heading">
+            <div class="kds-section-head">
+              <div>
+                <h2 id="bills-heading" data-i18n="billsHeading">Completed Bills &amp; Daily Ledger</h2>
+                <p class="muted small-note" data-i18n="billsSub">Unique bill numbers, date filtering, counter payment settlement, printable receipts, and CSV ledger export.</p>
+              </div>
+              <div class="ledger-controls">
+                <label class="sr-only" for="ledgerDateFilter">Filter bills by date</label>
+                <input type="date" id="ledgerDateFilter" class="ledger-date-input" aria-label="Filter bills by date">
+                <button type="button" id="clearLedgerDateBtn" class="outline sm-btn hidden" data-i18n="allDatesBtn">All Dates</button>
+                <button type="button" id="exportBillsCsvBtn" class="outline sm-btn" data-i18n="exportCsvBtn">Export CSV Ledger</button>
+              </div>
+            </div>
+            <div class="panel">
+              <div id="vcCompletedBills"></div>
+            </div>
+          </section>
+
+          <!-- 100% Offline Built-in Printable Table QR Studio (1–12) -->
+          <section class="panel qr-admin-panel" id="kitchenQrSection" aria-labelledby="table-qr-heading">
+            <div class="sectionhead">
+              <div>
+                <p class="kicker" data-i18n="tableQrKicker">Automated Table Ordering Setup</p>
+                <h2 id="table-qr-heading" data-i18n="tableQrHeading">Table QR Codes (Tables 1–12)</h2>
+                <p class="muted small-note" data-i18n="tableQrSub">Generated locally offline as crisp vector QR codes linked directly to each table's live URL.</p>
+              </div>
+              <button type="button" class="outline sm-btn" id="printTableQRBtn" data-i18n="printQrBtn">Print All 12 Table QRs</button>
+            </div>
+            <div class="qr-grid" id="vcTableQrGrid"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAFF & OWNER OPERATIONS DASHBOARD (FIREBASE CUSTOM CLAIMS RBAC) ==================== -->
+    <section id="view-owner" class="view" aria-label="Owner and Staff Operations Dashboard">
+      <div class="wrap">
+        <div class="sectionhead">
+          <div>
+            <p class="kicker" data-i18n="ownerKicker">Firebase Authenticated Management</p>
+            <h1 data-i18n="ownerTitle">Staff &amp; Owner Operations Portal</h1>
+            <p class="muted" data-i18n="ownerSub">Role-based Firebase Authentication (Owner, Manager, Kitchen, Waiter, Delivery) verified via server-side custom claims.</p>
+            <p class="muted small-note">Voice Call Helpline: <a href="tel:+918104689152">+91 81046 89152</a> · WhatsApp Ordering: <a href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer">+91 93685 76483</a></p>
+          </div>
+          <div class="kds-head-actions">
+            <span id="ownerSyncStatus" class="owner-sync-text" data-i18n="ownerSignedOutBadge">Staff Sign-In Required</span>
+            <button type="button" id="ownerLogoutBtn" class="outline sm-btn hidden" data-i18n="ownerLogoutBtn">Secure Logout</button>
+          </div>
+        </div>
+
+        <!-- Staff / Owner Firebase Sign-In Card (shown when signed out) -->
+        <div id="ownerAuthCard" class="panel owner-auth-card">
+          <div class="owner-auth-grid">
+            <div id="ownerLoginBox" class="owner-google-login">
+              <p class="kicker" data-i18n="ownerLoginKicker">Verified Staff &amp; Owner Sign-In</p>
+              <h2 data-i18n="ownerLoginHeading">Sign In with Firebase Auth</h2>
+              <p class="muted small-note" data-i18n="ownerLoginSub">Sign in with your staff Google account or Firebase email/password. Role permissions (Owner, Manager, Kitchen, Waiter, Delivery) are verified strictly from Firebase custom claims.</p>
+
+              <button type="button" id="ownerGoogleSignInBtn" class="gold full google-signin-btn">
+                <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M21.35 11.1h-9.17v2.98h5.27c-.23 1.24-.93 2.29-1.98 3l3.2 2.48c1.87-1.72 2.95-4.26 2.95-7.26 0-.7-.06-1.37-.17-2.02-.03-.11-.06-.18-.1-.18Z"/>
+                  <path fill="currentColor" d="M12.18 22c2.68 0 4.93-.89 6.57-2.42l-3.2-2.48c-.89.6-2.02.95-3.37.95-2.59 0-4.78-1.75-5.56-4.1H3.31v2.56C4.95 19.77 8.3 22 12.18 22Z"/>
+                  <path fill="currentColor" d="M6.62 13.95a6.06 6.06 0 0 1 0-3.9V7.49H3.31a9.98 9.98 0 0 0 0 9.02l3.31-2.56Z"/>
+                  <path fill="currentColor" d="M12.18 5.95c1.46 0 2.77.5 3.8 1.49l2.85-2.85C17.1 2.99 14.85 2 12.18 2 8.3 2 4.95 4.23 3.31 7.49l3.31 2.56c.78-2.35 2.97-4.1 5.56-4.1Z"/>
+                </svg>
+                <span data-i18n="ownerGoogleSignInBtn">Sign in with Google</span>
+              </button>
+              <a id="ownerOpenTabLink" class="outline full hidden owner-open-tab-link" href="#owner" target="_blank" rel="noopener noreferrer">Open in Browser Tab for Google Sign-In ↗</a>
+
+              <form id="staffEmailLoginForm" class="staff-email-form" novalidate>
+                <p class="muted small-note staff-divider">Or sign in with assigned staff Email &amp; Password:</p>
+                <label for="staffLoginEmail">Staff Email</label>
+                <input id="staffLoginEmail" name="staffLoginEmail" type="email" required maxlength="160" autocomplete="username" placeholder="staff@vanshcuisine360.com">
+                <label for="staffLoginPassword">Password</label>
+                <input id="staffLoginPassword" name="staffLoginPassword" type="password" required minlength="6" maxlength="128" autocomplete="current-password" placeholder="Enter password">
+                <button type="submit" id="staffEmailSignInBtn" class="outline full">Sign In with Email &amp; Password</button>
+                <button type="button" id="staffForgotPwdBtn" class="linkbtn staff-forgot-btn">Reset Staff Password via Email</button>
+              </form>
+
+              <div id="ownerAuthMessage" class="status hidden" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="owner-security-box">
+              <h3 data-i18n="ownerSecTitle">Verified Cloud Safeguards</h3>
+              <ul class="owner-sec-list">
+                <li data-i18n="ownerSecItem1">Firebase Project: vansh-cuisine-360</li>
+                <li data-i18n="ownerSecItem2">RBAC Roles: Owner, Manager, Kitchen, Waiter &amp; Delivery via Firebase Custom Claims.</li>
+                <li data-i18n="ownerSecItem3">Customers can only read and track their own orders (customerUid match).</li>
+                <li data-i18n="ownerSecItem4">Zero hardcoded passwords, private keys, or service-account secrets in frontend code.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signed-In Account Missing Staff Custom Claim Card -->
+        <div id="ownerVerifyCard" class="panel owner-auth-card hidden">
+          <p class="kicker" data-i18n="verifyKicker">Staff Custom Claim Required</p>
+          <h2 id="ownerVerifyHeading" data-i18n="verifyHeading">Signed In as Customer Account — Staff Role Required</h2>
+          <p class="muted" id="ownerVerifyText">Your Firebase account is authenticated, but it does not carry a verified staff custom claim (owner, manager, kitchen, waiter, or delivery) in its ID token. Customers can track their own orders in the Cart tab.</p>
+          <div class="contact-actions">
+            <button type="button" id="ownerRecheckVerifyBtn" class="gold sm-btn" data-i18n="recheckVerifyBtn">Refresh Token Claims</button>
+            <button type="button" id="ownerResendVerifyBtn" class="outline sm-btn" data-i18n="resendVerifyBtn">Send Verification Email</button>
+            <button type="button" id="ownerVerifyLogoutBtn" class="outline sm-btn" data-i18n="ownerLogoutBtn">Secure Logout</button>
+          </div>
+        </div>
+
+        <!-- Authenticated Staff / Owner Operations Console -->
+        <div id="ownerAppShell" class="hidden">
+          <!-- Actionable Firestore Rules / Token Claim Banner (shown on permission-denied) -->
+          <div id="ownerRulesBanner" class="owner-rules-banner hidden" role="alert" aria-live="assertive">
+            <div class="owner-rules-banner-head">
+              <div>
+                <strong id="ownerRulesBannerTitle">Firestore Permission Required</strong>
+                <p id="ownerRulesBannerText" class="small-note">Firestore rules may not be deployed yet or your ID token claims need refreshing.</p>
+              </div>
+              <button type="button" id="ownerBannerDismissBtn" class="outline sm-btn" aria-label="Dismiss permission banner">Dismiss</button>
+            </div>
+            <ol class="owner-rules-steps small-note">
+              <li>Verify owner claim: <code id="ownerRulesCheckCmd">node scripts/set-staff-claim.mjs --check &lt;owner-email&gt;</code></li>
+              <li>Deploy rules: <code>firebase deploy --only firestore:rules,storage:rules --project vansh-cuisine-360</code></li>
+              <li>Force token refresh: click <strong>Refresh Token Claims</strong> below or sign out &amp; sign back in.</li>
+            </ol>
+            <div class="owner-rules-actions">
+              <button type="button" id="ownerBannerRefreshClaimsBtn" class="gold sm-btn">Refresh Token Claims</button>
+            </div>
+          </div>
+
+          <!-- Compact Top Live-Tracking Bar (Sync / Sound / Auto-Flow / Refresh) -->
+          <div id="ownerLiveBar" class="owner-live-bar" aria-label="Live tracking controls">
+            <div class="owner-live-status">
+              <span class="owner-live-dot" aria-hidden="true"></span>
+              <span id="ownerLiveSyncText">Real-time sync active</span>
+            </div>
+            <div class="owner-live-controls">
+              <button type="button" id="ownerSoundToggle" class="outline sm-btn" aria-pressed="true">Sound: On</button>
+              <button type="button" id="ownerAutoFlowToggle" class="outline sm-btn" aria-pressed="false">Auto-Flow: Off</button>
+              <button type="button" id="ownerLiveRefreshBtn" class="outline sm-btn">Sync Now</button>
+            </div>
+          </div>
+
+          <div class="kds-kpi-grid owner-kpi-grid" aria-label="Owner live-tracking summary">
+            <div class="kds-kpi">
+              <span class="kds-kpi-label" data-i18n="kpiActive">Active Tickets</span>
+              <strong id="ownerKpiOrdersVal" class="kds-kpi-val num">0</strong>
+              <small id="ownerKpiOrdersSub" class="muted">0 Rec · 0 Conf · 0 Prep · 0 Ready</small>
+            </div>
+            <div class="kds-kpi" id="ownerKpiTablesCard">
+              <span class="kds-kpi-label" data-i18n="kpiTables">Tables Occupied</span>
+              <strong id="ownerKpiTablesVal" class="kds-kpi-val num">0 / 12</strong>
+              <small id="ownerKpiTablesSub" class="muted">Live dine-in floor</small>
+            </div>
+            <div class="kds-kpi" id="ownerKpiBillsCard">
+              <span class="kds-kpi-label" data-i18n="kpiBills">Completed Bills</span>
+              <strong id="ownerKpiBillsVal" class="kds-kpi-val num">0</strong>
+              <small id="ownerKpiSettledSub" class="muted">0 Settled · 0 Pending</small>
+            </div>
+            <div class="kds-kpi" id="ownerKpiRevCard">
+              <span class="kds-kpi-label" data-i18n="kpiRevenue">Daily Revenue</span>
+              <strong id="ownerKpiRevVal" class="kds-kpi-val num">₹0</strong>
+              <small id="ownerKpiPendingCount" class="muted">Pending: ₹0</small>
+            </div>
+          </div>
+
+          <div class="owner-tabs" role="tablist" aria-label="Staff and owner management sections">
+            <button type="button" role="tab" class="catbtn active" data-owner-tab="orders" aria-selected="true" data-i18n="ownerTabOrders">Live Orders</button>
+            <button type="button" role="tab" class="catbtn" data-owner-tab="parties" aria-selected="false" data-i18n="ownerTabParties">Party Enquiries</button>
+            <button type="button" role="tab" class="catbtn" data-owner-tab="ledger" aria-selected="false" data-i18n="ownerTabLedger">Bills &amp; Ledger</button>
+            <button type="button" role="tab" class="catbtn" data-owner-tab="invoices" aria-selected="false" data-i18n="ownerTabInvoices">WhatsApp &amp; Invoices</button>
+            <button type="button" role="tab" class="catbtn hidden" data-owner-tab="menu" id="ownerTabMenuBtn" aria-selected="false" data-i18n="ownerTabMenu">Master Menu (181)</button>
+            <button type="button" role="tab" class="catbtn hidden" data-owner-tab="offers" id="ownerTabOffersBtn" aria-selected="false" data-i18n="ownerTabOffers">Daily Offers</button>
+            <button type="button" role="tab" class="catbtn" data-owner-tab="roles" aria-selected="false" data-i18n="ownerTabRoles">Staff Roles</button>
+            <button type="button" role="tab" class="catbtn" data-owner-tab="settings" aria-selected="false" data-i18n="ownerTabSettings">Settings</button>
+          </div>
+
+          <div id="ownerPaneOrders" class="owner-pane">
+            <!-- 12-Table Live Floor Map -->
+            <section class="kds-section owner-floor-section" id="ownerFloorSection" aria-labelledby="owner-floor-heading">
+              <div class="kds-section-head">
+                <div>
+                  <h2 id="owner-floor-heading" data-i18n="floorHeading">12-Table Live Floor Map</h2>
+                  <p class="muted small-note">Live table states sync automatically from Firestore. Tap an active table to filter its tickets.</p>
+                </div>
+                <button type="button" id="ownerClearTableFilterBtn" class="outline sm-btn hidden" data-i18n="showAllTables">Show All Tickets</button>
+              </div>
+              <div class="table-map" id="ownerTableMap"></div>
+            </section>
+
+            <!-- Live KOT Tickets & Stage Filter Tabs -->
+            <div class="kds-section-head owner-kot-head">
+              <div>
+                <h2 data-i18n="ownerOrdersHeading">Live Kitchen Order Tickets (KOT)</h2>
+                <p class="muted small-note" data-i18n="ownerOrdersSub">Review customer contact details, advance order stages, generate bills, and jump to Kitchen Display.</p>
+              </div>
+              <button type="button" class="outline sm-btn" data-view="kitchen" data-i18n="openKitchenBtn">Kitchen View</button>
+            </div>
+            <div class="kds-filter-tabs owner-kds-filter-tabs" role="tablist" aria-label="Filter owner live tickets">
+              <button type="button" role="tab" class="catbtn active" data-owner-kds-filter="all" aria-selected="true" data-i18n="filterAll">All</button>
+              <button type="button" role="tab" class="catbtn" data-owner-kds-filter="received" aria-selected="false" data-i18n="stageReceived">Received</button>
+              <button type="button" role="tab" class="catbtn" data-owner-kds-filter="confirmed" aria-selected="false" data-i18n="stageConfirmed">Confirmed</button>
+              <button type="button" role="tab" class="catbtn" data-owner-kds-filter="preparing" aria-selected="false" data-i18n="stagePreparing">Preparing</button>
+              <button type="button" role="tab" class="catbtn" data-owner-kds-filter="ready" aria-selected="false" data-i18n="stageReady">Ready</button>
+              <button type="button" role="tab" class="catbtn" data-owner-kds-filter="served" aria-selected="false" data-i18n="stageServed">Served</button>
+              <button type="button" role="tab" class="catbtn" data-owner-kds-filter="completed" aria-selected="false" data-i18n="stageCompleted">Completed</button>
+            </div>
+            <div id="ownerOrdersList" class="kds-grid" aria-live="polite"></div>
+          </div>
+
+          <div id="ownerPaneParties" class="owner-pane hidden">
+            <div class="kds-section-head">
+              <div>
+                <h2 data-i18n="ownerPartiesHeading">Live Party &amp; Function Enquiries</h2>
+                <p class="muted small-note" data-i18n="ownerPartiesSub">Track every celebration enquiry through New → Contacted → Confirmed → Completed → Cancelled.</p>
+              </div>
+            </div>
+            <div id="ownerPartiesList" class="kds-grid"></div>
+          </div>
+
+          <div id="ownerPaneLedger" class="owner-pane hidden">
+            <div class="kds-section-head">
+              <div>
+                <h2 data-i18n="ownerLedgerHeading">Cloud Bills &amp; Daily Sales Ledger</h2>
+                <p class="muted small-note" data-i18n="ownerLedgerSub">Filter bills by date, verify settlements, print receipts, and export CSV.</p>
+              </div>
+              <div class="ledger-controls">
+                <label class="sr-only" for="ownerLedgerDate">Filter owner bills by date</label>
+                <input type="date" id="ownerLedgerDate" class="ledger-date-input" aria-label="Filter owner bills by date">
+                <button type="button" id="ownerExportCsvBtn" class="outline sm-btn" data-i18n="exportCsvBtn">Export CSV Ledger</button>
+              </div>
+            </div>
+            <div class="panel">
+              <div id="ownerBillsList"></div>
+            </div>
+          </div>
+
+          <div id="ownerPaneRoles" class="owner-pane hidden">
+            <div class="panel">
+              <h2>Firebase Custom-Claim Staff Roles Matrix</h2>
+              <p class="muted small-note">All staff permissions are enforced server-side in Firestore Security Rules via verified Firebase Auth custom claims (<code>role</code>). Never assign roles from client state or browser storage.</p>
+              <div class="roles-matrix-grid">
+                <div class="role-card"><strong>Owner (<code>role: "owner"</code>)</strong><p class="muted small-note">Full access: Orders, Kitchen KOT, 12 Tables, Bills &amp; Discounts, Daily Ledger, Party Enquiries, Tax Settings, and Staff Claims management.</p></div>
+                <div class="role-card"><strong>Manager (<code>role: "manager"</code>)</strong><p class="muted small-note">Full floor &amp; counter ops: Orders, Kitchen KOT, 12 Tables, Bills &amp; Discounts, Daily Ledger CSV, and Party Enquiries.</p></div>
+                <div class="role-card"><strong>Kitchen (<code>role: "kitchen"</code>)</strong><p class="muted small-note">Cloud Kitchen KOT queue: View incoming orders &amp; advance preparation stages (Received → Preparing → Ready).</p></div>
+                <div class="role-card"><strong>Waiter (<code>role: "waiter"</code>)</strong><p class="muted small-note">Dine-in floor service: 12-Table map, mark tickets Served, place Table QR orders, and collect counter bill settlements.</p></div>
+                <div class="role-card"><strong>Delivery (<code>role: "delivery"</code>)</strong><p class="muted small-note">Home Delivery queue: View delivery orders &amp; mark doorstep handoff Completed with payment confirmation.</p></div>
+              </div>
+
+              <form id="assignRoleForm" class="assign-role-form" novalidate>
+                <h3>Assign or Update Staff Role Claim</h3>
+                <p class="muted small-note">Calls the deployed <code>setStaffRole</code> Cloud Function (Owner claim required). If Cloud Functions are not deployed on your project yet, run the trusted CLI command below.</p>
+                <div class="assign-role-grid">
+                  <div>
+                    <label for="roleAssignEmail">Staff Account Email *</label>
+                    <input id="roleAssignEmail" type="email" required maxlength="160" placeholder="staff@example.com">
+                  </div>
+                  <div>
+                    <label for="roleAssignSelect">Assigned Role *</label>
+                    <select id="roleAssignSelect">
+                      <option value="kitchen">Kitchen</option>
+                      <option value="waiter">Waiter</option>
+                      <option value="delivery">Delivery</option>
+                      <option value="manager">Manager</option>
+                      <option value="owner">Owner</option>
+                      <option value="customer">Customer (Revoke Staff)</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" id="roleAssignBtn" class="gold sm-btn">Update Custom Claim</button>
+                <div id="roleAssignStatus" class="status hidden" role="status" aria-live="polite"></div>
+              </form>
+              <p class="muted small-note">CLI fallback (using your Admin Service Account): <code>node scripts/set-staff-claim.mjs &lt;email&gt; &lt;owner|manager|kitchen|waiter|delivery&gt;</code></p>
+            </div>
+          </div>
+
+          <div id="ownerPaneInvoices" class="owner-pane hidden">
+            <div class="kds-section-head">
+              <div>
+                <h2 data-i18n="ownerInvoicesHeading">Digital PDF Invoices &amp; WhatsApp Delivery</h2>
+                <p class="muted small-note" data-i18n="ownerInvoicesSub">Track generated PDF bills, Meta WhatsApp Cloud API dispatch status, delivery receipts, manual sends, and retries.</p>
+              </div>
+              <button type="button" id="ownerRefreshWaStatusBtn" class="outline sm-btn">Check WhatsApp API Status</button>
+            </div>
+
+            <div id="ownerWaConfigBanner" class="notice wa-config-banner" role="status" aria-live="polite">
+              Checking WhatsApp Business Cloud API configuration…
+            </div>
+
+            <section id="ownerCoexistenceCard" class="panel wa-coex-card" aria-label="Meta WhatsApp Business App Coexistence">
+              <div class="wa-coex-head">
+                <div>
+                  <p class="kicker">Official Meta Embedded Signup</p>
+                  <h3>Meta WhatsApp Business App Coexistence</h3>
+                  <p class="muted small-note">Keep using the WhatsApp Business mobile app on <strong>+91 93685 76483</strong> while sending automatic Cloud API PDF invoices from this web app.</p>
+                </div>
+                <span id="ownerCoexBadge" class="wa-coex-badge">Not Connected</span>
+              </div>
+
+              <div id="ownerCoexMetaSummary" class="wa-coex-grid">
+                <div class="wa-coex-stat">
+                  <small class="muted">Official WhatsApp Number</small>
+                  <strong>+91 93685 76483</strong>
+                </div>
+                <div class="wa-coex-stat">
+                  <small class="muted">Meta App ID</small>
+                  <strong id="ownerCoexMetaAppId">Not Configured</strong>
+                </div>
+                <div class="wa-coex-stat">
+                  <small class="muted">WABA / Phone ID</small>
+                  <strong id="ownerCoexWabaPhone">Not Linked</strong>
+                </div>
+                <div class="wa-coex-stat">
+                  <small class="muted">Coexistence Mode</small>
+                  <strong id="ownerCoexModeVal">Unverified</strong>
+                </div>
+              </div>
+
+              <p id="ownerCoexSyncStats" class="muted small-note wa-coex-sync-line">Coexistence messages: 0 inbound · 0 mobile app echoes · History sync pending</p>
+
+              <div class="wa-coex-endpoints">
+                <div class="wa-coex-url-row">
+                  <div>
+                    <small class="muted">Valid OAuth Redirect URI (Callback URL)</small>
+                    <code id="coexOAuthCallbackUrl">https://us-central1-vansh-cuisine-360.cloudfunctions.net/whatsappOAuthCallback</code>
+                  </div>
+                  <button type="button" id="copyCoexCallbackBtn" class="outline sm-btn">Copy Callback URL</button>
+                </div>
+                <div class="wa-coex-url-row">
+                  <div>
+                    <small class="muted">Meta Webhook Callback URL</small>
+                    <code id="coexWebhookUrl">https://us-central1-vansh-cuisine-360.cloudfunctions.net/whatsappWebhook</code>
+                  </div>
+                  <button type="button" id="copyCoexWebhookBtn" class="outline sm-btn">Copy Webhook URL</button>
+                </div>
+                <p class="muted small-note wa-coex-perms">
+                  <strong>Required Permissions:</strong> <code>whatsapp_business_management</code>, <code>whatsapp_business_messaging</code> ·
+                  <strong>Webhook Subscriptions:</strong> <code>messages</code>, <code>smb_message_echoes</code>, <code>smb_app_state_sync</code>, <code>history</code>, <code>account_update</code>
+                </p>
+              </div>
+
+              <div class="wa-coex-actions">
+                <button type="button" id="connectWhatsAppCoexBtn" class="gold">Connect WhatsApp Business</button>
+                <button type="button" id="resetCoexBridgeBtn" class="outline sm-btn hidden">Reset App Bridge Only</button>
+              </div>
+              <div id="ownerCoexActionStatus" class="status hidden" role="status" aria-live="polite"></div>
+
+              <details id="ownerCoexSetupGuide" class="wa-coex-guide">
+                <summary>Meta App Coexistence Setup &amp; Manual Requirements (for +91 93685 76483)</summary>
+                <ol>
+                  <li>Verify your Meta Business Portfolio and ensure your Meta App is enrolled as a <strong>Meta Tech Provider / Solution Partner</strong> with Approved Advanced Access to <code>whatsapp_business_management</code> and <code>whatsapp_business_messaging</code>.</li>
+                  <li>Create a <strong>Facebook Login for Business</strong> Configuration ID enabling WhatsApp Business App Coexistence onboarding (<code>whatsapp_business_app_onboarding</code>).</li>
+                  <li>Add the Callback URL above to Valid OAuth Redirect URIs and configure Webhook subscriptions (<code>messages</code>, <code>smb_message_echoes</code>, <code>smb_app_state_sync</code>, <code>history</code>, <code>account_update</code>).</li>
+                  <li>Set Firebase Functions environment variables (<code>META_APP_ID</code>, <code>META_APP_SECRET</code>, <code>META_EMBEDDED_SIGNUP_CONFIG_ID</code>, <code>WHATSAPP_VERIFY_TOKEN</code>) and deploy Cloud Functions after review.</li>
+                  <li>Click <strong>Connect WhatsApp Business</strong>, scan the Embedded Signup QR code from the WhatsApp Business mobile app on <strong>+91 93685 76483</strong>, approve chat history sync within 24 hours, and open the mobile app at least once every 13–14 days. Disconnecting or resetting this web bridge never deletes your WhatsApp account.</li>
+                </ol>
+              </details>
+            </section>
+
+            <div class="kds-kpi-grid wa-kpi-grid" aria-label="Invoice and WhatsApp delivery metrics">
+              <div class="kds-kpi">
+                <span class="kds-kpi-label">Invoices Generated</span>
+                <strong id="invKpiTotal" class="kds-kpi-val num">0</strong>
+                <small class="muted">Unique IDs per finalized bill</small>
+              </div>
+              <div class="kds-kpi">
+                <span class="kds-kpi-label">WhatsApp Sent / Delivered</span>
+                <strong id="invKpiDelivered" class="kds-kpi-val num">0</strong>
+                <small class="muted">Cloud API &amp; verified receipts</small>
+              </div>
+              <div class="kds-kpi">
+                <span class="kds-kpi-label">Pending / Fallback</span>
+                <strong id="invKpiPending" class="kds-kpi-val num">0</strong>
+                <small class="muted">Ready for PDF or manual share</small>
+              </div>
+              <div class="kds-kpi">
+                <span class="kds-kpi-label">Failed Dispatches</span>
+                <strong id="invKpiFailed" class="kds-kpi-val num">0</strong>
+                <small class="muted">Retry or send via wa.me</small>
+              </div>
+            </div>
+
+            <div class="kds-filter-tabs wa-filter-tabs" role="tablist" aria-label="Filter invoices">
+              <button type="button" role="tab" class="catbtn active" data-inv-filter="all" aria-selected="true">All Invoices</button>
+              <button type="button" role="tab" class="catbtn" data-inv-filter="sent" aria-selected="false">Sent / Delivered</button>
+              <button type="button" role="tab" class="catbtn" data-inv-filter="fallback_manual" aria-selected="false">Manual Fallback</button>
+              <button type="button" role="tab" class="catbtn" data-inv-filter="failed" aria-selected="false">Failed / Pending</button>
+            </div>
+
+            <div class="panel">
+              <div id="ownerInvoicesList"></div>
+            </div>
+
+            <div class="panel wa-logs-panel">
+              <h3>WhatsApp Delivery Audit Logs</h3>
+              <p class="muted small-note">Server Cloud API dispatch attempts, Meta webhook receipts, and manual staff sends.</p>
+              <div id="ownerWhatsappLogsList"></div>
+            </div>
+
+            <div class="panel wa-logs-panel wa-coex-messages-panel">
+              <h3>Coexistence Inbox &amp; Business App Echoes</h3>
+              <p class="muted small-note">Incoming customer WhatsApp messages, mobile WhatsApp Business App echoes (<code>smb_message_echoes</code>), and synced history.</p>
+              <div id="ownerCoexMessagesList"></div>
+            </div>
+          </div>
+
+          <div id="ownerPaneSettings" class="owner-pane hidden">
+            <div class="panel owner-settings-panel">
+              <h2 data-i18n="ownerSettingsHeading">Restaurant Operations &amp; Tax Settings</h2>
+              <p class="muted small-note" data-i18n="ownerSettingsSub">Tax is only applied to bills when set above 0%. Changes sync to Firestore settings/publicConfig (Owner claim required).</p>
+              <form id="ownerSettingsForm" class="owner-settings-form" novalidate>
+                <label for="settingTaxPercent" data-i18n="settingTaxLabel">Configured Tax Rate (% — keep 0 if tax is not charged)</label>
+                <input id="settingTaxPercent" type="number" min="0" max="28" step="0.5" value="0">
+
+                <label for="settingGstNumber">GSTIN (optional — displayed on PDF invoices when configured)</label>
+                <input id="settingGstNumber" type="text" maxlength="20" placeholder="e.g. 09ABCDE1234F1Z5">
+
+                <label for="settingPromoHeadline">Live Storefront Announcement / Special Offer Note (optional)</label>
+                <input id="settingPromoHeadline" type="text" maxlength="140" placeholder="e.g. Fresh Eggless Celebration Cakes available to pre-order for Weekend Functions">
+
+                <label class="checkbox-row" for="settingPromoActive">
+                  <input id="settingPromoActive" type="checkbox">
+                  <span>Show live storefront announcement banner to customers</span>
+                </label>
+
+                <label class="checkbox-row" for="settingWaAutoInvoice">
+                  <input id="settingWaAutoInvoice" type="checkbox" checked>
+                  <span>Auto-generate digital PDF invoice &amp; dispatch WhatsApp on bill completion (requires Cloud API secrets for automatic send)</span>
+                </label>
+
+                <label class="checkbox-row" for="settingAutoFlow">
+                  <input id="settingAutoFlow" type="checkbox">
+                  <span data-i18n="settingAutoFlowLabel">Enable Kitchen Auto-Flow by default (keep Off for manual staff confirmation)</span>
+                </label>
+
+                <label class="checkbox-row" for="settingSoundAlert">
+                  <input id="settingSoundAlert" type="checkbox" checked>
+                  <span data-i18n="settingSoundLabel">Play kitchen chime alert on new incoming orders</span>
+                </label>
+
+                <button type="submit" class="gold sm-btn" data-i18n="saveSettingsBtn">Save Settings to Cloud</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- ==================== OWNER MASTER MENU MANAGEMENT (OWNER-ONLY) ==================== -->
+          <div id="ownerPaneMenu" class="owner-pane hidden">
+            <div class="kds-section-head">
+              <div>
+                <h2 data-i18n="ownerMenuHeading">Owner Master Menu Control (27 Categories · 181 Dishes)</h2>
+                <p class="muted small-note" data-i18n="ownerMenuSub">Manage live prices, offer prices, stock availability, real dish photographs, Hindi/English details, tags, bulk price updates, JSON backups, and one-click rollbacks.</p>
+              </div>
+              <div class="owner-menu-head-actions">
+                <button type="button" id="ownerToggleBulkPriceBtn" class="gold sm-btn">Bulk Price Update</button>
+                <button type="button" id="ownerToggleBulkImageBtn" class="outline sm-btn">Assign Image to Selected</button>
+                <button type="button" id="ownerExportMenuBtn" class="outline sm-btn">Export JSON</button>
+                <button type="button" id="ownerImportMenuBtn" class="outline sm-btn">Import JSON</button>
+                <button type="button" id="ownerCreateBackupBtn" class="outline sm-btn">Create Snapshot</button>
+                <input type="file" id="ownerMenuImportInput" class="hidden" accept=".json,application/json">
+              </div>
+            </div>
+
+            <div class="kds-kpi-grid master-menu-kpis" aria-label="Master Menu metrics">
+              <div class="kds-kpi">
+                <span class="kds-kpi-label">Total Dishes</span>
+                <strong id="menuKpiTotal" class="kds-kpi-val num">181</strong>
+                <small id="menuKpiCats" class="muted">27 Categories</small>
+              </div>
+              <div class="kds-kpi">
+                <span class="kds-kpi-label">Active / In Stock</span>
+                <strong id="menuKpiActive" class="kds-kpi-val num">181</strong>
+                <small id="menuKpiInactive" class="muted">0 Hidden / Out of stock</small>
+              </div>
+              <div class="kds-kpi">
+                <span class="kds-kpi-label">Discounted Dishes</span>
+                <strong id="menuKpiDiscounted" class="kds-kpi-val num">0</strong>
+                <small class="muted">Menu + Active Daily Offers</small>
+              </div>
+              <div class="kds-kpi">
+                <span class="kds-kpi-label">Unique Dish Photos</span>
+                <strong id="menuKpiCustomImg" class="kds-kpi-val num">58 / 181</strong>
+                <small id="menuKpiCustomImgSub" class="muted">123 pending · Free WebP upload ready</small>
+              </div>
+            </div>
+
+            <div id="ownerBulkPricePanel" class="panel owner-bulk-panel hidden" aria-label="Bulk Price Update Tool">
+              <div class="owner-bulk-head">
+                <div>
+                  <h3>Bulk Price Update (<span id="bulkPriceSelectedCount" class="num">0</span> selected)</h3>
+                  <p class="muted small-note">Automatically saves a rollback snapshot before applying bulk price adjustments to fixed-price dishes.</p>
+                </div>
+                <button type="button" id="ownerCloseBulkPriceBtn" class="outline sm-btn">Close</button>
+              </div>
+              <div class="owner-bulk-grid">
+                <div>
+                  <label for="bulkPriceMode">Adjustment Method</label>
+                  <select id="bulkPriceMode">
+                    <option value="percent_inc">% Increase Selling Price</option>
+                    <option value="percent_dec">% Decrease Selling Price</option>
+                    <option value="fixed_inc">₹ Increase Selling Price</option>
+                    <option value="fixed_dec">₹ Decrease Selling Price</option>
+                    <option value="set_offer_percent">Apply % Dish Offer Price</option>
+                    <option value="clear_offer">Clear Dish Offer Prices</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="bulkPriceValue">Value (% or ₹)</label>
+                  <input id="bulkPriceValue" type="number" min="0" max="90" step="1" value="10" placeholder="e.g. 10">
+                </div>
+                <div class="owner-bulk-cta">
+                  <button type="button" id="bulkPricePreviewBtn" class="outline sm-btn">Preview Changes</button>
+                  <button type="button" id="bulkPriceApplyBtn" class="gold sm-btn" disabled>Apply &amp; Save Backup</button>
+                </div>
+              </div>
+              <div id="bulkPricePreviewBox" class="owner-bulk-preview hidden"></div>
+            </div>
+
+            <div id="ownerBulkImagePanel" class="panel owner-bulk-panel hidden" aria-label="Single-Dish Unique Photo Upload">
+              <div class="owner-bulk-head">
+                <div>
+                  <h3>Upload Unique Dish Photo (1 selected dish: <span id="bulkImgSelectedCount" class="num">0</span>)</h3>
+                  <p class="muted small-note">Free mode (no paid API): upload an original photo (auto-optimized WebP &lt; 900px). Duplicate images across dishes are automatically blocked.</p>
+                </div>
+                <button type="button" id="ownerCloseBulkImgBtn" class="outline sm-btn">Close</button>
+              </div>
+              <div class="owner-bulk-grid">
+                <div>
+                  <label for="bulkImgFileInput">Upload Photo File (PNG/JPG/WEBP)</label>
+                  <input id="bulkImgFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+                </div>
+                <div>
+                  <label for="bulkImgUrlInput">Or Storage / Asset Image URL</label>
+                  <input id="bulkImgUrlInput" type="text" maxlength="500" placeholder="https://firebasestorage.googleapis.com/...">
+                </div>
+                <div class="owner-bulk-cta">
+                  <button type="button" id="bulkImgApplyBtn" class="gold sm-btn">Upload &amp; Assign to Selected</button>
+                </div>
+              </div>
+              <div id="bulkImgPreviewWrap" class="hidden"></div>
+            </div>
+
+            <div class="panel owner-menu-controls">
+              <div class="owner-menu-filters">
+                <div>
+                  <label class="sr-only" for="ownerMenuSearch">Search all 181 dishes</label>
+                  <input id="ownerMenuSearch" type="search" placeholder="Search dish name (English / Hindi), tag or ID…">
+                </div>
+                <div>
+                  <label class="sr-only" for="ownerMenuCategoryFilter">Filter by category</label>
+                  <select id="ownerMenuCategoryFilter">
+                    <option value="All">All 27 Categories</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="sr-only" for="ownerMenuStatusFilter">Filter by status</label>
+                  <select id="ownerMenuStatusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="needs_unique_img">Needs Unique Photo (Pending)</option>
+                    <option value="unique_verified">Unique Photo Verified</option>
+                    <option value="active">Active &amp; In Stock</option>
+                    <option value="inactive">Hidden / Out of Stock</option>
+                    <option value="discounted">Discounted Only</option>
+                    <option value="custom_img">Owner Uploaded Photos</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="sr-only" for="ownerMenuSort">Sort dishes</label>
+                  <select id="ownerMenuSort">
+                    <option value="default">Menu Order</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="az">Name: A to Z</option>
+                  </select>
+                </div>
+              </div>
+              <p id="ownerMenuCountNote" class="muted small-note">Showing 181 dishes across 27 categories</p>
+
+              <div class="owner-table-scroll">
+                <table class="owner-menu-table" aria-label="Bulk Menu Management Table">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <label class="checkbox-inline" for="ownerMenuSelectAll">
+                          <input type="checkbox" id="ownerMenuSelectAll" aria-label="Select all visible dishes">
+                          <span>Dish</span>
+                        </label>
+                      </th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Image</th>
+                      <th scope="col">Regular Price</th>
+                      <th scope="col">Offer Price</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ownerMenuTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="owner-history-grid">
+              <div class="panel">
+                <h3>Versioned Backups &amp; One-Click Rollback</h3>
+                <p class="muted small-note">Every bulk price update or manual snapshot is saved safely for instant restoration.</p>
+                <div id="ownerMenuBackupsList"></div>
+              </div>
+              <div class="panel">
+                <h3>Menu &amp; Offer Audit Trail</h3>
+                <p class="muted small-note">Immutable Owner change history synced to Firestore <code>menuAuditLogs</code>.</p>
+                <div id="ownerMenuAuditList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== OWNER DAILY OFFERS MANAGER (OWNER-ONLY) ==================== -->
+          <div id="ownerPaneOffers" class="owner-pane hidden">
+            <div class="kds-section-head">
+              <div>
+                <h2 data-i18n="ownerOffersHeading">Daily Offers &amp; Homepage Promotion Manager</h2>
+                <p class="muted small-note" data-i18n="ownerOffersSub">Publish time-bound offers that sync live with Homepage Daily Offers, Menu, Cart, Kitchen KOT, and Bills. Expired offers automatically disappear.</p>
+              </div>
+            </div>
+
+            <div class="owner-offers-studio">
+              <form id="ownerOfferForm" class="panel owner-offer-form" novalidate>
+                <input type="hidden" id="offerEditId" value="">
+                <h3 id="offerFormTitle">Create New Daily Offer</h3>
+
+                <div class="owner-form-2col">
+                  <div>
+                    <label for="offerTypeSelect">Offer Type *</label>
+                    <select id="offerTypeSelect" required>
+                      <option value="Today's Special Offer">Today's Special Offer</option>
+                      <option value="Daily Discount Deals">Daily Discount Deals</option>
+                      <option value="Dish of the Day">Dish of the Day</option>
+                      <option value="Combo Offers">Combo Offers</option>
+                      <option value="Family Meal Offers">Family Meal Offers</option>
+                      <option value="Limited Time Offers">Limited Time Offers</option>
+                      <option value="Weekend Specials">Weekend Specials</option>
+                      <option value="Festival Offers">Festival Offers</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="offerDishFilterInput">Find Dish (by name or category)</label>
+                    <input id="offerDishFilterInput" type="search" placeholder="Filter 181 dishes…">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="offerDishSelect">Target Dish *</label>
+                  <select id="offerDishSelect" required></select>
+                </div>
+
+                <div class="owner-form-3col">
+                  <div>
+                    <label for="offerDiscountType">Discount Mode *</label>
+                    <select id="offerDiscountType">
+                      <option value="percent">% Percentage Off</option>
+                      <option value="fixed">₹ Flat Rupees Off</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="offerDiscountValue">Discount Value *</label>
+                    <input id="offerDiscountValue" type="number" min="1" max="5000" step="1" value="15" required>
+                  </div>
+                  <div>
+                    <label for="offerComputedPreview">Calculated Offer Price</label>
+                    <input id="offerComputedPreview" type="text" readonly value="₹0">
+                  </div>
+                </div>
+
+                <div class="owner-form-3col">
+                  <div>
+                    <label for="offerStartAt">Start Date &amp; Time *</label>
+                    <input id="offerStartAt" type="datetime-local" required>
+                  </div>
+                  <div>
+                    <label for="offerExpiresAt">Expiry Date &amp; Time *</label>
+                    <input id="offerExpiresAt" type="datetime-local" required>
+                  </div>
+                  <div>
+                    <label for="offerMaxQty">Offer Quantity Cap *</label>
+                    <input id="offerMaxQty" type="number" min="1" max="10000" step="1" value="50" required>
+                  </div>
+                </div>
+
+                <div class="owner-form-2col">
+                  <div>
+                    <label for="offerPromoNote">Promo Note (English, optional)</label>
+                    <input id="offerPromoNote" type="text" maxlength="180" placeholder="e.g. Fresh evening tandoor special">
+                  </div>
+                  <div>
+                    <label for="offerPromoNoteHi">Promo Note (Hindi, optional)</label>
+                    <input id="offerPromoNoteHi" type="text" maxlength="180" placeholder="जैसे: आज का विशेष ऑफर">
+                  </div>
+                </div>
+
+                <label class="checkbox-row" for="offerActiveToggle">
+                  <input id="offerActiveToggle" type="checkbox" checked>
+                  <span>Offer Active &amp; Visible on Storefront (while within date &amp; stock window)</span>
+                </label>
+
+                <div class="owner-offer-form-actions">
+                  <button type="submit" id="saveDailyOfferBtn" class="gold">Publish Daily Offer</button>
+                  <button type="button" id="resetOfferFormBtn" class="outline">Reset Form</button>
+                </div>
+                <div id="ownerOfferFormStatus" class="status hidden" role="status" aria-live="polite"></div>
+              </form>
+
+              <div class="panel owner-offer-preview-panel">
+                <p class="kicker">Live Customer Card Preview</p>
+                <h3>Royal Black &amp; Gold Preview</h3>
+                <div id="ownerOfferLivePreview" class="owner-offer-preview-host"></div>
+              </div>
+            </div>
+
+            <div class="panel owner-offers-list-panel">
+              <div class="kds-section-head">
+                <h3>All Configured Offers</h3>
+                <div class="kds-filter-tabs" role="tablist" aria-label="Filter configured daily offers">
+                  <button type="button" role="tab" class="catbtn active" data-owner-offer-filter="all" aria-selected="true">All</button>
+                  <button type="button" role="tab" class="catbtn" data-owner-offer-filter="active" aria-selected="false">Active</button>
+                  <button type="button" role="tab" class="catbtn" data-owner-offer-filter="scheduled" aria-selected="false">Scheduled</button>
+                  <button type="button" role="tab" class="catbtn" data-owner-offer-filter="expired" aria-selected="false">Expired / Disabled</button>
+                </div>
+              </div>
+              <div id="ownerOffersList" class="owner-offers-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitefoot">
+    <div class="wrap foot-grid">
+      <div class="foot-col-brand">
+        <strong class="foot-brand">VANSH CUISINE 360</strong>
+        <p class="foot-tag" data-i18n="tagline">Royal Taste. Timeless Experience.</p>
+        <p class="foot-addr">Near Badi Nahar, Katara Market, Village &amp; Post Malpura, Agra 283102, Uttar Pradesh, India.</p>
+      </div>
+
+      <nav class="foot-col-nav" aria-label="Footer navigation">
+        <h3 class="foot-col-heading">Explore</h3>
+        <div class="foot-nav-list">
+          <button type="button" class="linkbtn" data-view="home">Home</button>
+          <button type="button" class="linkbtn" data-view="menu">Digital Menu (181)</button>
+          <button type="button" class="linkbtn" data-view="cart">Table &amp; Online Order</button>
+          <button type="button" class="linkbtn" data-view="party">Party Booking</button>
+          <button type="button" class="linkbtn" data-view="kitchen">Kitchen Display</button>
+          <button type="button" class="linkbtn" data-view="owner">Owner Portal</button>
+        </div>
+      </nav>
+
+      <div class="foot-col-contact">
+        <h3 class="foot-col-heading">Call &amp; WhatsApp</h3>
+        <p class="foot-links">
+          <a href="tel:+918104689152">Call: +91 81046 89152</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer">WhatsApp: +91 93685 76483</a>
+        </p>
+        <p class="foot-email"><a href="mailto:vanshcuisine360@gmail.com">vanshcuisine360@gmail.com</a></p>
+        <small class="foot-note" data-i18n="footNote">VANSH CUISINE 360 · 100% Pure Vegetarian · Pay at counter (Cash / UPI) or on delivery</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobilebar" aria-label="Mobile navigation">
+    <button type="button" class="mob-item active" data-view="home" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+      <small data-i18n="navHome">Home</small>
+    </button>
+    <button type="button" class="mob-item" data-view="menu" data-nav="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <small data-i18n="navMenu">Menu</small>
+    </button>
+    <button type="button" class="mob-item" data-view="party" data-nav="party">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 9 7l8 8-12 4ZM14 4l1 3m4 0-2 2m-1 4 3 1"/></svg>
+      <small data-i18n="navParty">Party</small>
+    </button>
+    <button type="button" class="mob-item" data-view="cart" data-nav="cart">
+      <span class="mob-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 8H6.2"/></svg>
+        <span id="mobileCount" class="mob-badge">0</span>
+      </span>
+      <small data-i18n="navCart">Cart</small>
+    </button>
+    <button type="button" class="mob-item" data-view="kitchen" data-nav="kitchen">
+      <span class="mob-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16M6 11V8a6 6 0 0 1 12 0v3M5 11v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        <span id="mobileKitchenCount" class="mob-badge hidden">0</span>
+      </span>
+      <small data-i18n="navKitchen">Kitchen</small>
+    </button>
+    <button type="button" class="mob-item" data-view="owner" data-nav="owner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4Z"/><path d="M9.5 12.5 11.2 14l3.5-3.5"/></svg>
+      <small data-i18n="navOwner">Owner</small>
+    </button>
+  </nav>
+
+  <!-- iOS Safari PWA Install Helper Dialog -->
+  <div id="iosInstallModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="iosModalTitle">
+    <div class="modal-card panel">
+      <h2 id="iosModalTitle" data-i18n="iosTitle">Install VANSH CUISINE 360</h2>
+      <p class="muted" data-i18n="iosSteps">1. Tap the Share button in Safari.<br>2. Scroll down and select "Add to Home Screen".</p>
+      <button type="button" id="iosModalClose" class="gold full" data-i18n="closeBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Share via QR Code Modal -->
+  <div id="qrShareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card qr-modal-card panel">
+      <p class="kicker" data-i18n="qrKicker">Instant Mobile Menu</p>
+      <h2 id="qrModalTitle" data-i18n="qrTitle">Share via QR Code</h2>
+      <p class="muted qr-sub" data-i18n="qrSubtitle">Scan this QR code with any phone camera to open the VANSH CUISINE 360 digital menu &amp; app.</p>
+      <div class="qr-frame" aria-label="QR code linking to VANSH CUISINE 360 app">
+        <div id="qrCodeContainer" class="qr-svg-host"></div>
+        <span class="qr-caption" data-i18n="qrCaption">VANSH CUISINE 360 · Pure Veg</span>
+      </div>
+      <p id="qrUrlDisplay" class="qr-url"></p>
+      <div class="qr-actions">
+        <button type="button" id="qrCopyUrlBtn" class="outline" data-i18n="qrCopyLink">Copy App Link</button>
+        <button type="button" id="qrModalClose" class="gold" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Automatic Bill / Receipt Modal -->
+  <div id="billReceiptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="billModalTitle">
+    <div class="modal-card bill-modal-card panel">
+      <p class="kicker" data-i18n="billKicker">Automated Restaurant Receipt</p>
+      <h2 id="billModalTitle">VANSH CUISINE 360</h2>
+      <p class="muted small-note">Near Badi Nahar, Katara Market, Malpura, Agra 283102 · Call: +91 81046 89152 · WhatsApp: +91 93685 76483</p>
+      <div id="billReceiptBody" class="receipt-body"></div>
+      <div class="receipt-discount-row">
+        <label for="billDiscountInput" class="muted small-note" data-i18n="discountLabel">Discount (₹):</label>
+        <div class="receipt-discount-controls">
+          <input id="billDiscountInput" type="number" min="0" max="50000" step="1" value="0" aria-label="Bill discount in rupees">
+          <button type="button" id="billApplyDiscountBtn" class="outline sm-btn" data-i18n="applyDiscountBtn">Apply</button>
+        </div>
+      </div>
+      <div class="receipt-payment-row" id="receiptPaymentRow">
+        <span class="muted small-note" data-i18n="paymentStatusLabel">Payment Record:</span>
+        <div class="receipt-payment-btns">
+          <button type="button" class="outline sm-btn" data-set-payment="Pending" data-pay-method="Pending">Pending</button>
+          <button type="button" class="outline sm-btn" data-set-payment="Cash Received" data-pay-method="Cash">Cash</button>
+          <button type="button" class="outline sm-btn" data-set-payment="UPI Recorded (Manual)" data-pay-method="UPI">UPI (Manual)</button>
+          <button type="button" class="outline sm-btn" data-set-payment="Other Settled" data-pay-method="Other">Other</button>
+        </div>
+      </div>
+      <p class="muted small-note receipt-honesty-note" data-i18n="upiManualHonesty">Note: UPI recordings are counter-logged manually and are not automatically verified by a payment gateway.</p>
+      <div class="qr-actions receipt-actions">
+        <button type="button" id="billDownloadPdfBtn" class="gold sm-btn" data-i18n="downloadPdfBtn">Download PDF Bill</button>
+        <button type="button" id="billPrintBtn" class="outline sm-btn" data-i18n="printBillBtn">Print Bill</button>
+        <button type="button" id="billCopyBtn" class="outline sm-btn" data-i18n="copyBillBtn">Copy Bill</button>
+        <a id="billWaBtn" class="green sm-btn" href="https://wa.me/919368576483" target="_blank" rel="noopener noreferrer" data-i18n="shareBillWa">WhatsApp Bill ↗</a>
+        <button type="button" id="billReleaseTableBtn" class="outline sm-btn hidden" data-i18n="releaseTableBtn">Release Table</button>
+        <button type="button" id="billModalClose" class="outline sm-btn" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Single Dish Master Editor Modal -->
+  <div id="dishEditorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dishEditorTitle">
+    <div class="modal-card dish-editor-card panel">
+      <div class="dish-editor-head">
+        <div>
+          <p class="kicker">Owner Master Dish Control</p>
+          <h2 id="dishEditorTitle">Edit Dish</h2>
+        </div>
+        <button type="button" id="dishEditorCloseBtn" class="outline sm-btn" aria-label="Close dish editor">Close</button>
+      </div>
+
+      <form id="dishEditorForm" class="dish-editor-form" novalidate>
+        <input type="hidden" id="dishEditId" value="">
+        <input type="hidden" id="dishEditImageUrl" value="">
+        <input type="hidden" id="dishEditImageSha256" value="">
+
+        <div class="dish-editor-layout">
+          <div class="dish-editor-media-col">
+            <div class="dish-editor-preview-frame">
+              <img id="dishEditPreviewImg" src="./assets/images/cat-main-course.webp" alt="Dish photograph preview" width="480" height="360">
+            </div>
+            <label for="dishEditFileInput" class="dish-upload-label">
+              Upload Real Dish Photo (Auto-optimized WebP)
+              <input id="dishEditFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+            </label>
+            <div class="dish-img-actions">
+              <button type="button" id="dishRemoveCustomImgBtn" class="outline sm-btn">Revert to Category Photo</button>
+            </div>
+            <div class="dish-gallery-section">
+              <label for="dishEditGalleryInput">Additional Dish Gallery Photos (max 6)</label>
+              <input id="dishEditGalleryInput" type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple>
+              <div id="dishEditGalleryThumbs" class="dish-gallery-thumbs"></div>
+            </div>
+          </div>
+
+          <div class="dish-editor-fields-col">
+            <div class="owner-form-2col">
+              <div>
+                <label for="dishEditName">Dish Name (English) *</label>
+                <input id="dishEditName" type="text" required maxlength="120">
+              </div>
+              <div>
+                <label for="dishEditNameHi">Dish Name (Hindi / हिंदी)</label>
+                <input id="dishEditNameHi" type="text" maxlength="120" placeholder="उदा. पनीर बटर मसाला">
+              </div>
+            </div>
+
+            <div class="owner-form-2col">
+              <div>
+                <label for="dishEditCategory">Category *</label>
+                <select id="dishEditCategory" required></select>
+              </div>
+              <div>
+                <label for="dishEditPriceType">Price Mode *</label>
+                <select id="dishEditPriceType">
+                  <option value="fixed">Fixed Restaurant Price (₹)</option>
+                  <option value="MRP">Actual Printed Pack MRP</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="owner-form-3col" id="dishEditPriceRow">
+              <div>
+                <label for="dishEditRegularPrice">Regular / Strike Price (₹)</label>
+                <input id="dishEditRegularPrice" type="number" min="1" max="100000" step="1" placeholder="Optional MRP">
+              </div>
+              <div>
+                <label for="dishEditPrice">Selling Price (₹) *</label>
+                <input id="dishEditPrice" type="number" min="1" max="100000" step="1" required>
+              </div>
+              <div>
+                <label for="dishEditOfferPrice">Direct Offer Price (₹)</label>
+                <input id="dishEditOfferPrice" type="number" min="1" max="100000" step="1" placeholder="Optional sale ₹">
+              </div>
+            </div>
+
+            <div class="owner-form-3col">
+              <div>
+                <label for="dishEditVegLabel">Dietary Label</label>
+                <input id="dishEditVegLabel" type="text" maxlength="40" value="Pure Veg">
+              </div>
+              <div>
+                <label for="dishEditPortion">Portion Size</label>
+                <input id="dishEditPortion" type="text" maxlength="60" placeholder="e.g. Full / 250g">
+              </div>
+              <div>
+                <label for="dishEditPrepMins">Prep Time (mins)</label>
+                <input id="dishEditPrepMins" type="number" min="1" max="240" step="1" value="15">
+              </div>
+            </div>
+
+            <div>
+              <label for="dishEditDesc">Description (English)</label>
+              <textarea id="dishEditDesc" rows="2" maxlength="320"></textarea>
+            </div>
+            <div>
+              <label for="dishEditDescHi">Description (Hindi / हिंदी)</label>
+              <textarea id="dishEditDescHi" rows="2" maxlength="320"></textarea>
+            </div>
+
+            <div class="dish-editor-toggles">
+              <label class="checkbox-inline" for="dishEditActive"><input type="checkbox" id="dishEditActive" checked><span>Dish Active (Visible on Menu)</span></label>
+              <label class="checkbox-inline" for="dishEditInStock"><input type="checkbox" id="dishEditInStock" checked><span>In Stock / Available</span></label>
+              <label class="checkbox-inline" for="dishEditBestseller"><input type="checkbox" id="dishEditBestseller"><span>Bestseller</span></label>
+              <label class="checkbox-inline" for="dishEditFeatured"><input type="checkbox" id="dishEditFeatured"><span>Featured</span></label>
+            </div>
+
+            <fieldset class="dish-tags-fieldset">
+              <legend>Homepage &amp; Merchandising Tags</legend>
+              <div id="dishEditTagsWrap" class="dish-tags-grid">
+                <label class="checkbox-inline"><input type="checkbox" name="dishTag" value="Popular"><span>Popular</span></label>
+                <label class="checkbox-inline"><input type="checkbox" name="dishTag" value="New Arrival"><span>New Arrival</span></label>
+                <label class="checkbox-inline"><input type="checkbox" name="dishTag" value="Family Combo"><span>Family Combo</span></label>
+                <label class="checkbox-inline"><input type="checkbox" name="dishTag" value="Chef Special"><span>Chef Special</span></label>
+                <label class="checkbox-inline"><input type="checkbox" name="dishTag" value="Bestseller"><span>Bestseller</span></label>
+                <label class="checkbox-inline"><input type="checkbox" name="dishTag" value="Featured"><span>Featured</span></label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <div id="dishEditorStatus" class="status hidden" role="status" aria-live="polite"></div>
+        <div class="dish-editor-foot">
+          <button type="button" id="dishEditorCancelBtn" class="outline">Cancel</button>
+          <button type="submit" id="dishEditorSaveBtn" class="gold">Save Dish Changes to Cloud</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./firebase-client.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

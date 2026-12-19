@@ -1,0 +1,1635 @@
+{
+  "createdAt": "2026-12-17T16:45:19.980Z",
+  "totalDishes": 181,
+  "dishes": [
+    {
+      "id": "dish-1",
+      "name": "Veggie Burger",
+      "category": "Burger",
+      "price": 60,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-2",
+      "name": "Veggie Burger with Cheese",
+      "category": "Burger",
+      "price": 80,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-3",
+      "name": "Veggie Burger with Cheese French Fries",
+      "category": "Burger",
+      "price": 90,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-4",
+      "name": "Extra Cheese Burger",
+      "category": "Burger",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-5",
+      "name": "Extra Cheese Burger with French Fries",
+      "category": "Burger",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-6",
+      "name": "Paneer Burger",
+      "category": "Burger",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-7",
+      "name": "Paneer Burger with Cheese",
+      "category": "Burger",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-8",
+      "name": "Paneer Burger with Cheese French Fries",
+      "category": "Burger",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-9",
+      "name": "French Fries",
+      "category": "Burger",
+      "price": null,
+      "priceType": "MRP",
+      "previousSrc": "./assets/images/dish-fries-nachos.webp",
+      "previousSrcSm": "./assets/images/dish-fries-nachos-sm.webp"
+    },
+    {
+      "id": "dish-10",
+      "name": "Potato Cheese Blast Burger",
+      "category": "Burger",
+      "price": 140,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-11",
+      "name": "Potato Cheese Blast Burger with Cheese",
+      "category": "Burger",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-12",
+      "name": "Potato Cheese Blast Burger with Cheese French Fries",
+      "category": "Burger",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-13",
+      "name": "Double Patty Mega Burger",
+      "category": "Burger",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-14",
+      "name": "Double Patty Mega Burger with Cheese",
+      "category": "Burger",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-15",
+      "name": "Double Patty Mega Burger with Cheese French Fries",
+      "category": "Burger",
+      "price": 150,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-burger.webp",
+      "previousSrcSm": "./assets/images/cat-burger-sm.webp"
+    },
+    {
+      "id": "dish-16",
+      "name": "Margarita Pizza (8 inches)",
+      "category": "Pizza",
+      "price": 149,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pizza.webp",
+      "previousSrcSm": "./assets/images/cat-pizza-sm.webp"
+    },
+    {
+      "id": "dish-17",
+      "name": "Veggie Lover Pizza (8 inches)",
+      "category": "Pizza",
+      "price": 179,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pizza.webp",
+      "previousSrcSm": "./assets/images/cat-pizza-sm.webp"
+    },
+    {
+      "id": "dish-18",
+      "name": "Indo Masala Paneer Pizza (8 inches)",
+      "category": "Pizza",
+      "price": 190,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pizza.webp",
+      "previousSrcSm": "./assets/images/cat-pizza-sm.webp"
+    },
+    {
+      "id": "dish-19",
+      "name": "Mammaji Italian Pizza (8 inches)",
+      "category": "Pizza",
+      "price": 180,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pizza.webp",
+      "previousSrcSm": "./assets/images/cat-pizza-sm.webp"
+    },
+    {
+      "id": "dish-20",
+      "name": "Hawaiian Pizza (8 inches)",
+      "category": "Pizza",
+      "price": 190,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pizza.webp",
+      "previousSrcSm": "./assets/images/cat-pizza-sm.webp"
+    },
+    {
+      "id": "dish-21",
+      "name": "Tomato Pizza (8 inches)",
+      "category": "Pizza",
+      "price": 159,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pizza.webp",
+      "previousSrcSm": "./assets/images/cat-pizza-sm.webp"
+    },
+    {
+      "id": "dish-22",
+      "name": "Capsicums Pizza (8 inches)",
+      "category": "Pizza",
+      "price": 159,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pizza.webp",
+      "previousSrcSm": "./assets/images/cat-pizza-sm.webp"
+    },
+    {
+      "id": "dish-23",
+      "name": "Onion Pizza (8 inches)",
+      "category": "Pizza",
+      "price": 159,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pizza.webp",
+      "previousSrcSm": "./assets/images/cat-pizza-sm.webp"
+    },
+    {
+      "id": "dish-24",
+      "name": "Corn Pizza (8 inches)",
+      "category": "Pizza",
+      "price": 175,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pizza.webp",
+      "previousSrcSm": "./assets/images/cat-pizza-sm.webp"
+    },
+    {
+      "id": "dish-25",
+      "name": "Arabita Pasta (Red sauce)",
+      "category": "Pasta",
+      "price": 150,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pasta.webp",
+      "previousSrcSm": "./assets/images/cat-pasta-sm.webp"
+    },
+    {
+      "id": "dish-26",
+      "name": "Tomato Cream Pasta",
+      "category": "Pasta",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pasta.webp",
+      "previousSrcSm": "./assets/images/cat-pasta-sm.webp"
+    },
+    {
+      "id": "dish-27",
+      "name": "Alfredo Pasta (White sauce)",
+      "category": "Pasta",
+      "price": 170,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pasta.webp",
+      "previousSrcSm": "./assets/images/cat-pasta-sm.webp"
+    },
+    {
+      "id": "dish-28",
+      "name": "Garlic Bread",
+      "category": "Sides",
+      "price": 80,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-garlic-sides.webp",
+      "previousSrcSm": "./assets/images/cat-garlic-sides-sm.webp"
+    },
+    {
+      "id": "dish-29",
+      "name": "Garlic Bread with Cheese",
+      "category": "Sides",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-garlic-sides.webp",
+      "previousSrcSm": "./assets/images/cat-garlic-sides-sm.webp"
+    },
+    {
+      "id": "dish-30",
+      "name": "Open Italian Cheese Toast",
+      "category": "Sides",
+      "price": 129,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-garlic-sides.webp",
+      "previousSrcSm": "./assets/images/cat-garlic-sides-sm.webp"
+    },
+    {
+      "id": "dish-31",
+      "name": "Tomato Caper Bruschetta",
+      "category": "Sides",
+      "price": 125,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-garlic-sides.webp",
+      "previousSrcSm": "./assets/images/cat-garlic-sides-sm.webp"
+    },
+    {
+      "id": "dish-32",
+      "name": "Saucy Veg Hot Dog",
+      "category": "Veg. Hot Dog",
+      "price": 90,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-hotdog.webp",
+      "previousSrcSm": "./assets/images/cat-hotdog-sm.webp"
+    },
+    {
+      "id": "dish-33",
+      "name": "Paneer Hot Dog",
+      "category": "Veg. Hot Dog",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-hotdog.webp",
+      "previousSrcSm": "./assets/images/cat-hotdog-sm.webp"
+    },
+    {
+      "id": "dish-34",
+      "name": "Mushroom Hot Dog",
+      "category": "Veg. Hot Dog",
+      "price": 119,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-hotdog.webp",
+      "previousSrcSm": "./assets/images/cat-hotdog-sm.webp"
+    },
+    {
+      "id": "dish-35",
+      "name": "Vegetable Cheese Grilled Sandwich",
+      "category": "Between the Breads",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-sandwich.webp",
+      "previousSrcSm": "./assets/images/cat-sandwich-sm.webp"
+    },
+    {
+      "id": "dish-36",
+      "name": "Mumbai Se Aya Mera Toast",
+      "category": "Between the Breads",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-garlic-sides.webp",
+      "previousSrcSm": "./assets/images/cat-garlic-sides-sm.webp"
+    },
+    {
+      "id": "dish-37",
+      "name": "Cheese and Chilly Toast",
+      "category": "Between the Breads",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-garlic-sides.webp",
+      "previousSrcSm": "./assets/images/cat-garlic-sides-sm.webp"
+    },
+    {
+      "id": "dish-38",
+      "name": "Heaven Nutella Toast",
+      "category": "Between the Breads",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-garlic-sides.webp",
+      "previousSrcSm": "./assets/images/cat-garlic-sides-sm.webp"
+    },
+    {
+      "id": "dish-39",
+      "name": "Spicy BBQ Sandwich",
+      "category": "Between the Breads",
+      "price": 209,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-sandwich.webp",
+      "previousSrcSm": "./assets/images/cat-sandwich-sm.webp"
+    },
+    {
+      "id": "dish-40",
+      "name": "Paneer Toast",
+      "category": "Between the Breads",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-garlic-sides.webp",
+      "previousSrcSm": "./assets/images/cat-garlic-sides-sm.webp"
+    },
+    {
+      "id": "dish-41",
+      "name": "Pizza Sandwich",
+      "category": "Between the Breads",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-sandwich.webp",
+      "previousSrcSm": "./assets/images/cat-sandwich-sm.webp"
+    },
+    {
+      "id": "dish-42",
+      "name": "Vegetable Grilled Sandwich",
+      "category": "Sandwich",
+      "price": 90,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-sandwich.webp",
+      "previousSrcSm": "./assets/images/cat-sandwich-sm.webp"
+    },
+    {
+      "id": "dish-43",
+      "name": "Paneer Cheese Sandwich",
+      "category": "Sandwich",
+      "price": 130,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-sandwich.webp",
+      "previousSrcSm": "./assets/images/cat-sandwich-sm.webp"
+    },
+    {
+      "id": "dish-44",
+      "name": "Tandoori Cheese Sandwich",
+      "category": "Sandwich",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-sandwich.webp",
+      "previousSrcSm": "./assets/images/cat-sandwich-sm.webp"
+    },
+    {
+      "id": "dish-45",
+      "name": "Tandoori Paneer Sandwich",
+      "category": "Sandwich",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-sandwich.webp",
+      "previousSrcSm": "./assets/images/cat-sandwich-sm.webp"
+    },
+    {
+      "id": "dish-46",
+      "name": "Tandoori Paneer Cheese Sandwich",
+      "category": "Sandwich",
+      "price": 130,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-sandwich.webp",
+      "previousSrcSm": "./assets/images/cat-sandwich-sm.webp"
+    },
+    {
+      "id": "dish-47",
+      "name": "VC Special Double Decker's Sandwich",
+      "category": "Sandwich",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-sandwich.webp",
+      "previousSrcSm": "./assets/images/cat-sandwich-sm.webp"
+    },
+    {
+      "id": "dish-48",
+      "name": "Cream of Tomato",
+      "category": "Soup",
+      "price": 115,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-soup.webp",
+      "previousSrcSm": "./assets/images/cat-soup-sm.webp"
+    },
+    {
+      "id": "dish-49",
+      "name": "Manchow",
+      "category": "Soup",
+      "price": 119,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-soup.webp",
+      "previousSrcSm": "./assets/images/cat-soup-sm.webp"
+    },
+    {
+      "id": "dish-50",
+      "name": "Sweet Corn",
+      "category": "Soup",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-soup.webp",
+      "previousSrcSm": "./assets/images/cat-soup-sm.webp"
+    },
+    {
+      "id": "dish-51",
+      "name": "Veg Clear Soup",
+      "category": "Soup",
+      "price": 99,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-soup.webp",
+      "previousSrcSm": "./assets/images/cat-soup-sm.webp"
+    },
+    {
+      "id": "dish-52",
+      "name": "Lemon Coriander Soup",
+      "category": "Soup",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-soup.webp",
+      "previousSrcSm": "./assets/images/cat-soup-sm.webp"
+    },
+    {
+      "id": "dish-53",
+      "name": "Cheese Corn Balls",
+      "category": "Starters",
+      "price": 99,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fries-nachos.webp",
+      "previousSrcSm": "./assets/images/dish-fries-nachos-sm.webp"
+    },
+    {
+      "id": "dish-54",
+      "name": "Hot Cheesy Vegetable Logs",
+      "category": "Starters",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fries-nachos.webp",
+      "previousSrcSm": "./assets/images/dish-fries-nachos-sm.webp"
+    },
+    {
+      "id": "dish-55",
+      "name": "Cheesy French Fries and Wedges",
+      "category": "Starters",
+      "price": 119,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fries-nachos.webp",
+      "previousSrcSm": "./assets/images/dish-fries-nachos-sm.webp"
+    },
+    {
+      "id": "dish-56",
+      "name": "Classic Salted French Fries",
+      "category": "Starters",
+      "price": 105,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fries-nachos.webp",
+      "previousSrcSm": "./assets/images/dish-fries-nachos-sm.webp"
+    },
+    {
+      "id": "dish-57",
+      "name": "Herbed Potato Wedges",
+      "category": "Starters",
+      "price": 99,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fries-nachos.webp",
+      "previousSrcSm": "./assets/images/dish-fries-nachos-sm.webp"
+    },
+    {
+      "id": "dish-58",
+      "name": "Nachos with Cheese",
+      "category": "Starters",
+      "price": 150,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fries-nachos.webp",
+      "previousSrcSm": "./assets/images/dish-fries-nachos-sm.webp"
+    },
+    {
+      "id": "dish-59",
+      "name": "Honey Chilly Potatoes",
+      "category": "Starters",
+      "price": 159,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-manchurian-sizzler.webp",
+      "previousSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp"
+    },
+    {
+      "id": "dish-60",
+      "name": "Barbecue Paneer Satay",
+      "category": "Starters",
+      "price": 179,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-starters.webp",
+      "previousSrcSm": "./assets/images/cat-starters-sm.webp"
+    },
+    {
+      "id": "dish-61",
+      "name": "Indo Chinese Paneer Chilly",
+      "category": "Starters",
+      "price": 169,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-starters.webp",
+      "previousSrcSm": "./assets/images/cat-starters-sm.webp"
+    },
+    {
+      "id": "dish-62",
+      "name": "Parky Parry French Fries",
+      "category": "Starters",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fries-nachos.webp",
+      "previousSrcSm": "./assets/images/dish-fries-nachos-sm.webp"
+    },
+    {
+      "id": "dish-63",
+      "name": "Potato Wedges",
+      "category": "Starters",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fries-nachos.webp",
+      "previousSrcSm": "./assets/images/dish-fries-nachos-sm.webp"
+    },
+    {
+      "id": "dish-64",
+      "name": "Chilly Potatoes",
+      "category": "Starters",
+      "price": 150,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-manchurian-sizzler.webp",
+      "previousSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp"
+    },
+    {
+      "id": "dish-65",
+      "name": "Pav Bhaji",
+      "category": "Pav Bhaji",
+      "price": 79,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pav-bhaji.webp",
+      "previousSrcSm": "./assets/images/cat-pav-bhaji-sm.webp"
+    },
+    {
+      "id": "dish-66",
+      "name": "Paneer Pav Bhaji",
+      "category": "Pav Bhaji",
+      "price": 99,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pav-bhaji.webp",
+      "previousSrcSm": "./assets/images/cat-pav-bhaji-sm.webp"
+    },
+    {
+      "id": "dish-67",
+      "name": "Cheese Pav Bhaji",
+      "category": "Pav Bhaji",
+      "price": 119,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pav-bhaji.webp",
+      "previousSrcSm": "./assets/images/cat-pav-bhaji-sm.webp"
+    },
+    {
+      "id": "dish-68",
+      "name": "Extra Pav",
+      "category": "Pav Bhaji",
+      "price": 20,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-pav-bhaji.webp",
+      "previousSrcSm": "./assets/images/cat-pav-bhaji-sm.webp"
+    },
+    {
+      "id": "dish-69",
+      "name": "Sada Dosa",
+      "category": "Dosa",
+      "price": 50,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-dosa.webp",
+      "previousSrcSm": "./assets/images/cat-dosa-sm.webp"
+    },
+    {
+      "id": "dish-70",
+      "name": "Masala Dosa",
+      "category": "Dosa",
+      "price": 70,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-dosa.webp",
+      "previousSrcSm": "./assets/images/cat-dosa-sm.webp"
+    },
+    {
+      "id": "dish-71",
+      "name": "Paneer Dosa",
+      "category": "Dosa",
+      "price": 90,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-dosa.webp",
+      "previousSrcSm": "./assets/images/cat-dosa-sm.webp"
+    },
+    {
+      "id": "dish-72",
+      "name": "Cheese Dosa",
+      "category": "Dosa",
+      "price": 90,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-dosa.webp",
+      "previousSrcSm": "./assets/images/cat-dosa-sm.webp"
+    },
+    {
+      "id": "dish-73",
+      "name": "Chilli Baby Corn",
+      "category": "Main Course",
+      "price": 200,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-manchurian-sizzler.webp",
+      "previousSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp"
+    },
+    {
+      "id": "dish-74",
+      "name": "Manchurian in Gravy",
+      "category": "Main Course",
+      "price": 150,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-manchurian-sizzler.webp",
+      "previousSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp"
+    },
+    {
+      "id": "dish-75",
+      "name": "Paneer Chilli in Gravy",
+      "category": "Main Course",
+      "price": 180,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-starters.webp",
+      "previousSrcSm": "./assets/images/cat-starters-sm.webp"
+    },
+    {
+      "id": "dish-76",
+      "name": "Hakka Noodles",
+      "category": "Main Course",
+      "price": 99,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-soup-noodles.webp",
+      "previousSrcSm": "./assets/images/cat-soup-noodles-sm.webp"
+    },
+    {
+      "id": "dish-77",
+      "name": "Soupy Noodles",
+      "category": "Main Course",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-soup-noodles.webp",
+      "previousSrcSm": "./assets/images/cat-soup-noodles-sm.webp"
+    },
+    {
+      "id": "dish-78",
+      "name": "Paneer Schezwan Noodles",
+      "category": "Main Course",
+      "price": 149,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-manchurian-sizzler.webp",
+      "previousSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp"
+    },
+    {
+      "id": "dish-79",
+      "name": "Paneer Hakka Noodles",
+      "category": "Main Course",
+      "price": 149,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-soup-noodles.webp",
+      "previousSrcSm": "./assets/images/cat-soup-noodles-sm.webp"
+    },
+    {
+      "id": "dish-80",
+      "name": "Fried Rice",
+      "category": "Main Course",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-rice-biryani.webp",
+      "previousSrcSm": "./assets/images/cat-rice-biryani-sm.webp"
+    },
+    {
+      "id": "dish-81",
+      "name": "Paneer Fried Rice",
+      "category": "Main Course",
+      "price": 139,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-rice-biryani.webp",
+      "previousSrcSm": "./assets/images/cat-rice-biryani-sm.webp"
+    },
+    {
+      "id": "dish-82",
+      "name": "Schezwan Fried Rice",
+      "category": "Main Course",
+      "price": 139,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-rice-biryani.webp",
+      "previousSrcSm": "./assets/images/cat-rice-biryani-sm.webp"
+    },
+    {
+      "id": "dish-83",
+      "name": "Crispy Corn Honey",
+      "category": "Main Course",
+      "price": 200,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-manchurian-sizzler.webp",
+      "previousSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp"
+    },
+    {
+      "id": "dish-84",
+      "name": "Chinese Sizzler",
+      "category": "Wholesome Meals",
+      "price": 300,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-manchurian-sizzler.webp",
+      "previousSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp"
+    },
+    {
+      "id": "dish-85",
+      "name": "A Hot Mess",
+      "category": "Wholesome Meals",
+      "price": 200,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-manchurian-sizzler.webp",
+      "previousSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp"
+    },
+    {
+      "id": "dish-86",
+      "name": "Tangy Pan Fried Noodles",
+      "category": "Wholesome Meals",
+      "price": 150,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-manchurian-sizzler.webp",
+      "previousSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp"
+    },
+    {
+      "id": "dish-87",
+      "name": "Hot Coffee",
+      "category": "Coffee",
+      "price": 40,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-coffee-chai.webp",
+      "previousSrcSm": "./assets/images/cat-coffee-chai-sm.webp"
+    },
+    {
+      "id": "dish-88",
+      "name": "Cold Coffee",
+      "category": "Coffee",
+      "price": 80,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-coffee-chai.webp",
+      "previousSrcSm": "./assets/images/cat-coffee-chai-sm.webp"
+    },
+    {
+      "id": "dish-89",
+      "name": "Cold Coffee with Ice Cream",
+      "category": "Coffee",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-coffee-chai.webp",
+      "previousSrcSm": "./assets/images/cat-coffee-chai-sm.webp"
+    },
+    {
+      "id": "dish-90",
+      "name": "Orio Milk Shake",
+      "category": "Milk Shakes",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-milkshakes.webp",
+      "previousSrcSm": "./assets/images/cat-milkshakes-sm.webp"
+    },
+    {
+      "id": "dish-91",
+      "name": "Kit Kat Milk Shake",
+      "category": "Milk Shakes",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-milkshakes.webp",
+      "previousSrcSm": "./assets/images/cat-milkshakes-sm.webp"
+    },
+    {
+      "id": "dish-92",
+      "name": "Chocolate Milk Shake",
+      "category": "Milk Shakes",
+      "price": 105,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-milkshakes.webp",
+      "previousSrcSm": "./assets/images/cat-milkshakes-sm.webp"
+    },
+    {
+      "id": "dish-93",
+      "name": "Badam Milk Shake",
+      "category": "Milk Shakes",
+      "price": 115,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-shakes.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-shakes-sm.webp"
+    },
+    {
+      "id": "dish-94",
+      "name": "Vanilla Milk Shake",
+      "category": "Milk Shakes",
+      "price": 105,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-shakes.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-shakes-sm.webp"
+    },
+    {
+      "id": "dish-95",
+      "name": "Butter Scotch Milk Shake",
+      "category": "Milk Shakes",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-shakes.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-shakes-sm.webp"
+    },
+    {
+      "id": "dish-96",
+      "name": "Strawberry Milk Shake",
+      "category": "Milk Shakes",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-shakes.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-shakes-sm.webp"
+    },
+    {
+      "id": "dish-97",
+      "name": "Pine Apple Milk Shake",
+      "category": "Milk Shakes",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-shakes.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-shakes-sm.webp"
+    },
+    {
+      "id": "dish-98",
+      "name": "Mango Milk Shake",
+      "category": "Milk Shakes",
+      "price": 90,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-shakes.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-shakes-sm.webp"
+    },
+    {
+      "id": "dish-99",
+      "name": "Banana Milk Shake",
+      "category": "Milk Shakes",
+      "price": 60,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-shakes.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-shakes-sm.webp"
+    },
+    {
+      "id": "dish-100",
+      "name": "Maint Mojito",
+      "category": "Mocktails",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-mocktails.webp",
+      "previousSrcSm": "./assets/images/cat-mocktails-sm.webp"
+    },
+    {
+      "id": "dish-101",
+      "name": "Water Melon",
+      "category": "Mocktails",
+      "price": 90,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-mocktails.webp",
+      "previousSrcSm": "./assets/images/cat-mocktails-sm.webp"
+    },
+    {
+      "id": "dish-102",
+      "name": "Blue Cracko",
+      "category": "Mocktails",
+      "price": 90,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-mocktails.webp",
+      "previousSrcSm": "./assets/images/cat-mocktails-sm.webp"
+    },
+    {
+      "id": "dish-103",
+      "name": "Lemon Ice Tea",
+      "category": "Mocktails",
+      "price": 80,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-mocktails.webp",
+      "previousSrcSm": "./assets/images/cat-mocktails-sm.webp"
+    },
+    {
+      "id": "dish-104",
+      "name": "Lassi 200 ml",
+      "category": "Special Kulhad Lassi",
+      "price": 30,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-kulhad-lassi.webp",
+      "previousSrcSm": "./assets/images/cat-kulhad-lassi-sm.webp"
+    },
+    {
+      "id": "dish-105",
+      "name": "Lassi 250 ml",
+      "category": "Special Kulhad Lassi",
+      "price": 40,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-kulhad-lassi.webp",
+      "previousSrcSm": "./assets/images/cat-kulhad-lassi-sm.webp"
+    },
+    {
+      "id": "dish-106",
+      "name": "Lassi 300 ml",
+      "category": "Special Kulhad Lassi",
+      "price": 50,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-kulhad-lassi.webp",
+      "previousSrcSm": "./assets/images/cat-kulhad-lassi-sm.webp"
+    },
+    {
+      "id": "dish-107",
+      "name": "Carrot Juice",
+      "category": "Juice",
+      "price": 40,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-juice.webp",
+      "previousSrcSm": "./assets/images/cat-juice-sm.webp"
+    },
+    {
+      "id": "dish-108",
+      "name": "Mango Juice",
+      "category": "Juice",
+      "price": 40,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-juice.webp",
+      "previousSrcSm": "./assets/images/cat-juice-sm.webp"
+    },
+    {
+      "id": "dish-109",
+      "name": "Orange Juice",
+      "category": "Juice",
+      "price": 40,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-juice.webp",
+      "previousSrcSm": "./assets/images/cat-juice-sm.webp"
+    },
+    {
+      "id": "dish-110",
+      "name": "Mosambi Juice",
+      "category": "Juice",
+      "price": 40,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-juice.webp",
+      "previousSrcSm": "./assets/images/cat-juice-sm.webp"
+    },
+    {
+      "id": "dish-111",
+      "name": "Mix Juice",
+      "category": "Juice",
+      "price": 40,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-juice.webp",
+      "previousSrcSm": "./assets/images/cat-juice-sm.webp"
+    },
+    {
+      "id": "dish-112",
+      "name": "Pine Apple Cake 500 gm",
+      "category": "Cakes Without Egg",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-cake.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-cake-sm.webp"
+    },
+    {
+      "id": "dish-113",
+      "name": "Pine Apple Cake 1 kg",
+      "category": "Cakes Without Egg",
+      "price": 290,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-cake.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-cake-sm.webp"
+    },
+    {
+      "id": "dish-114",
+      "name": "Strawberry Cake 500 gm",
+      "category": "Cakes Without Egg",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-cake.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-cake-sm.webp"
+    },
+    {
+      "id": "dish-115",
+      "name": "Strawberry Cake 1 kg",
+      "category": "Cakes Without Egg",
+      "price": 290,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-cake.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-cake-sm.webp"
+    },
+    {
+      "id": "dish-116",
+      "name": "Tutti Fruti Cake 500 gm",
+      "category": "Cakes Without Egg",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-cake.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-cake-sm.webp"
+    },
+    {
+      "id": "dish-117",
+      "name": "Black Forest Cake 500 gm",
+      "category": "Cakes Without Egg",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-eggless-cakes.webp",
+      "previousSrcSm": "./assets/images/cat-eggless-cakes-sm.webp"
+    },
+    {
+      "id": "dish-118",
+      "name": "Black Forest Cake 1 kg",
+      "category": "Cakes Without Egg",
+      "price": 290,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-eggless-cakes.webp",
+      "previousSrcSm": "./assets/images/cat-eggless-cakes-sm.webp"
+    },
+    {
+      "id": "dish-119",
+      "name": "Chocolate Cake 500 gm",
+      "category": "Cakes Without Egg",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-eggless-cakes.webp",
+      "previousSrcSm": "./assets/images/cat-eggless-cakes-sm.webp"
+    },
+    {
+      "id": "dish-120",
+      "name": "Chocolate Cake 1 kg",
+      "category": "Cakes Without Egg",
+      "price": 290,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-eggless-cakes.webp",
+      "previousSrcSm": "./assets/images/cat-eggless-cakes-sm.webp"
+    },
+    {
+      "id": "dish-121",
+      "name": "Butter Scotch Cake 500 gm",
+      "category": "Cakes Without Egg",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-fruit-cake.webp",
+      "previousSrcSm": "./assets/images/dish-fruit-cake-sm.webp"
+    },
+    {
+      "id": "dish-122",
+      "name": "Naan Plate (2 naan, paneer sabzi, raita, salad, achar)",
+      "category": "Naan Plate",
+      "price": 80,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-indian-feast.webp",
+      "previousSrcSm": "./assets/images/cat-indian-feast-sm.webp"
+    },
+    {
+      "id": "dish-123",
+      "name": "Butter Naan Plate (2 butter naan, paneer sabzi, raita, salad, achar)",
+      "category": "Naan Plate",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-indian-feast.webp",
+      "previousSrcSm": "./assets/images/cat-indian-feast-sm.webp"
+    },
+    {
+      "id": "dish-124",
+      "name": "Lachha Paratha Plate (2 paratha, paneer sabzi, raita, salad, achar)",
+      "category": "Naan Plate",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-indian-feast.webp",
+      "previousSrcSm": "./assets/images/cat-indian-feast-sm.webp"
+    },
+    {
+      "id": "dish-125",
+      "name": "Regular Thali (2 roti, dal, sabzi, rice, salad, papad)",
+      "category": "Thali",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-thali.webp",
+      "previousSrcSm": "./assets/images/cat-thali-sm.webp"
+    },
+    {
+      "id": "dish-126",
+      "name": "Special Thali (2 roti, paneer sabzi, dal, rice, raita, salad, papad)",
+      "category": "Thali",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-thali.webp",
+      "previousSrcSm": "./assets/images/cat-thali-sm.webp"
+    },
+    {
+      "id": "dish-127",
+      "name": "Deluxe Thali (3 roti, 2 sabzi, dal, rice, raita, salad, papad, sweet)",
+      "category": "Thali",
+      "price": 200,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-thali.webp",
+      "previousSrcSm": "./assets/images/cat-thali-sm.webp"
+    },
+    {
+      "id": "dish-128",
+      "name": "Roasted Papad",
+      "category": "Papad & Sides",
+      "price": 15,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-papad-raita.webp",
+      "previousSrcSm": "./assets/images/dish-papad-raita-sm.webp"
+    },
+    {
+      "id": "dish-129",
+      "name": "Fried Papad",
+      "category": "Papad & Sides",
+      "price": 20,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-papad-raita.webp",
+      "previousSrcSm": "./assets/images/dish-papad-raita-sm.webp"
+    },
+    {
+      "id": "dish-130",
+      "name": "Masala Papad",
+      "category": "Papad & Sides",
+      "price": 40,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-papad-raita.webp",
+      "previousSrcSm": "./assets/images/dish-papad-raita-sm.webp"
+    },
+    {
+      "id": "dish-131",
+      "name": "Chutney (Extra)",
+      "category": "Papad & Sides",
+      "price": 15,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-papad-raita.webp",
+      "previousSrcSm": "./assets/images/dish-papad-raita-sm.webp"
+    },
+    {
+      "id": "dish-132",
+      "name": "Raita",
+      "category": "Papad & Sides",
+      "price": 40,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-papad-raita.webp",
+      "previousSrcSm": "./assets/images/dish-papad-raita-sm.webp"
+    },
+    {
+      "id": "dish-133",
+      "name": "Green Salad",
+      "category": "Papad & Sides",
+      "price": 50,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-papad-raita.webp",
+      "previousSrcSm": "./assets/images/dish-papad-raita-sm.webp"
+    },
+    {
+      "id": "dish-134",
+      "name": "Onion Salad",
+      "category": "Papad & Sides",
+      "price": 30,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-papad-raita.webp",
+      "previousSrcSm": "./assets/images/dish-papad-raita-sm.webp"
+    },
+    {
+      "id": "dish-135",
+      "name": "Pickle",
+      "category": "Papad & Sides",
+      "price": 15,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-papad-raita.webp",
+      "previousSrcSm": "./assets/images/dish-papad-raita-sm.webp"
+    },
+    {
+      "id": "dish-136",
+      "name": "Veg Momos (Steamed)",
+      "category": "Momos",
+      "price": 80,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-momos.webp",
+      "previousSrcSm": "./assets/images/cat-momos-sm.webp"
+    },
+    {
+      "id": "dish-137",
+      "name": "Veg Momos (Fried)",
+      "category": "Momos",
+      "price": 90,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-momos.webp",
+      "previousSrcSm": "./assets/images/cat-momos-sm.webp"
+    },
+    {
+      "id": "dish-138",
+      "name": "Paneer Momos (Steamed)",
+      "category": "Momos",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-momos.webp",
+      "previousSrcSm": "./assets/images/cat-momos-sm.webp"
+    },
+    {
+      "id": "dish-139",
+      "name": "Paneer Momos (Fried)",
+      "category": "Momos",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-momos.webp",
+      "previousSrcSm": "./assets/images/cat-momos-sm.webp"
+    },
+    {
+      "id": "dish-140",
+      "name": "Tandoori Momos",
+      "category": "Momos",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-momos.webp",
+      "previousSrcSm": "./assets/images/cat-momos-sm.webp"
+    },
+    {
+      "id": "dish-141",
+      "name": "Chilli Momos",
+      "category": "Momos",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-momos.webp",
+      "previousSrcSm": "./assets/images/cat-momos-sm.webp"
+    },
+    {
+      "id": "dish-142",
+      "name": "Momos Platter (8 pcs)",
+      "category": "Momos",
+      "price": 150,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-momos.webp",
+      "previousSrcSm": "./assets/images/cat-momos-sm.webp"
+    },
+    {
+      "id": "dish-143",
+      "name": "Chole Bhature",
+      "category": "Indian Food",
+      "price": 70,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-chole-feast.webp",
+      "previousSrcSm": "./assets/images/cat-chole-feast-sm.webp"
+    },
+    {
+      "id": "dish-144",
+      "name": "Chole Kulche",
+      "category": "Indian Food",
+      "price": 60,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-chole-feast.webp",
+      "previousSrcSm": "./assets/images/cat-chole-feast-sm.webp"
+    },
+    {
+      "id": "dish-145",
+      "name": "Rajma Chawal",
+      "category": "Indian Food",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-chole-feast.webp",
+      "previousSrcSm": "./assets/images/cat-chole-feast-sm.webp"
+    },
+    {
+      "id": "dish-146",
+      "name": "Kadhi Chawal",
+      "category": "Indian Food",
+      "price": 90,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-chole-feast.webp",
+      "previousSrcSm": "./assets/images/cat-chole-feast-sm.webp"
+    },
+    {
+      "id": "dish-147",
+      "name": "Dal Makhani",
+      "category": "Indian Food",
+      "price": 140,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-indian-feast.webp",
+      "previousSrcSm": "./assets/images/cat-indian-feast-sm.webp"
+    },
+    {
+      "id": "dish-148",
+      "name": "Dal Tadka",
+      "category": "Indian Food",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-indian-feast.webp",
+      "previousSrcSm": "./assets/images/cat-indian-feast-sm.webp"
+    },
+    {
+      "id": "dish-149",
+      "name": "Shahi Paneer",
+      "category": "Indian Food",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-indian-feast.webp",
+      "previousSrcSm": "./assets/images/cat-indian-feast-sm.webp"
+    },
+    {
+      "id": "dish-150",
+      "name": "Kadai Paneer",
+      "category": "Indian Food",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-main-course.webp",
+      "previousSrcSm": "./assets/images/cat-main-course-sm.webp"
+    },
+    {
+      "id": "dish-151",
+      "name": "Paneer Butter Masala",
+      "category": "Indian Food",
+      "price": 170,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-main-course.webp",
+      "previousSrcSm": "./assets/images/cat-main-course-sm.webp"
+    },
+    {
+      "id": "dish-152",
+      "name": "Matar Paneer",
+      "category": "Indian Food",
+      "price": 150,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-indian-feast.webp",
+      "previousSrcSm": "./assets/images/cat-indian-feast-sm.webp"
+    },
+    {
+      "id": "dish-153",
+      "name": "Palak Paneer",
+      "category": "Indian Food",
+      "price": 150,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-palak-sabzi.webp",
+      "previousSrcSm": "./assets/images/dish-palak-sabzi-sm.webp"
+    },
+    {
+      "id": "dish-154",
+      "name": "Paneer Bhurji",
+      "category": "Indian Food",
+      "price": 150,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-main-course.webp",
+      "previousSrcSm": "./assets/images/cat-main-course-sm.webp"
+    },
+    {
+      "id": "dish-155",
+      "name": "Aloo Jeera",
+      "category": "Indian Food",
+      "price": 100,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-palak-sabzi.webp",
+      "previousSrcSm": "./assets/images/dish-palak-sabzi-sm.webp"
+    },
+    {
+      "id": "dish-156",
+      "name": "Mix Veg",
+      "category": "Indian Food",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-palak-sabzi.webp",
+      "previousSrcSm": "./assets/images/dish-palak-sabzi-sm.webp"
+    },
+    {
+      "id": "dish-157",
+      "name": "Aloo Gobi",
+      "category": "Indian Food",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-palak-sabzi.webp",
+      "previousSrcSm": "./assets/images/dish-palak-sabzi-sm.webp"
+    },
+    {
+      "id": "dish-158",
+      "name": "Bhindi Masala",
+      "category": "Indian Food",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/dish-palak-sabzi.webp",
+      "previousSrcSm": "./assets/images/dish-palak-sabzi-sm.webp"
+    },
+    {
+      "id": "dish-159",
+      "name": "Malai Kofta",
+      "category": "Indian Food",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-main-course.webp",
+      "previousSrcSm": "./assets/images/cat-main-course-sm.webp"
+    },
+    {
+      "id": "dish-160",
+      "name": "Chana Masala",
+      "category": "Indian Food",
+      "price": 120,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-chole-feast.webp",
+      "previousSrcSm": "./assets/images/cat-chole-feast-sm.webp"
+    },
+    {
+      "id": "dish-161",
+      "name": "Tandoori Roti",
+      "category": "Breads",
+      "price": 15,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-breads.webp",
+      "previousSrcSm": "./assets/images/cat-breads-sm.webp"
+    },
+    {
+      "id": "dish-162",
+      "name": "Butter Roti",
+      "category": "Breads",
+      "price": 20,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-breads.webp",
+      "previousSrcSm": "./assets/images/cat-breads-sm.webp"
+    },
+    {
+      "id": "dish-163",
+      "name": "Naan",
+      "category": "Breads",
+      "price": 30,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-breads.webp",
+      "previousSrcSm": "./assets/images/cat-breads-sm.webp"
+    },
+    {
+      "id": "dish-164",
+      "name": "Butter Naan",
+      "category": "Breads",
+      "price": 35,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-breads.webp",
+      "previousSrcSm": "./assets/images/cat-breads-sm.webp"
+    },
+    {
+      "id": "dish-165",
+      "name": "Garlic Naan",
+      "category": "Breads",
+      "price": 40,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-breads.webp",
+      "previousSrcSm": "./assets/images/cat-breads-sm.webp"
+    },
+    {
+      "id": "dish-166",
+      "name": "Lachha Paratha",
+      "category": "Breads",
+      "price": 35,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-breads.webp",
+      "previousSrcSm": "./assets/images/cat-breads-sm.webp"
+    },
+    {
+      "id": "dish-167",
+      "name": "Missi Roti",
+      "category": "Breads",
+      "price": 30,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-breads.webp",
+      "previousSrcSm": "./assets/images/cat-breads-sm.webp"
+    },
+    {
+      "id": "dish-168",
+      "name": "Stuffed Paratha (Aloo/Pyaz)",
+      "category": "Breads",
+      "price": 50,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-breads.webp",
+      "previousSrcSm": "./assets/images/cat-breads-sm.webp"
+    },
+    {
+      "id": "dish-169",
+      "name": "Kulcha",
+      "category": "Breads",
+      "price": 35,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-breads.webp",
+      "previousSrcSm": "./assets/images/cat-breads-sm.webp"
+    },
+    {
+      "id": "dish-170",
+      "name": "Paneer Kulcha",
+      "category": "Breads",
+      "price": 60,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-breads.webp",
+      "previousSrcSm": "./assets/images/cat-breads-sm.webp"
+    },
+    {
+      "id": "dish-171",
+      "name": "Steamed Rice",
+      "category": "Rice & Biryani",
+      "price": 70,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-rice-biryani.webp",
+      "previousSrcSm": "./assets/images/cat-rice-biryani-sm.webp"
+    },
+    {
+      "id": "dish-172",
+      "name": "Jeera Rice",
+      "category": "Rice & Biryani",
+      "price": 50,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-rice-biryani.webp",
+      "previousSrcSm": "./assets/images/cat-rice-biryani-sm.webp"
+    },
+    {
+      "id": "dish-173",
+      "name": "Veg Pulao",
+      "category": "Rice & Biryani",
+      "price": 110,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-rice-biryani.webp",
+      "previousSrcSm": "./assets/images/cat-rice-biryani-sm.webp"
+    },
+    {
+      "id": "dish-174",
+      "name": "Veg Biryani",
+      "category": "Rice & Biryani",
+      "price": 140,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-rice-biryani.webp",
+      "previousSrcSm": "./assets/images/cat-rice-biryani-sm.webp"
+    },
+    {
+      "id": "dish-175",
+      "name": "Paneer Biryani",
+      "category": "Rice & Biryani",
+      "price": 160,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-rice-biryani.webp",
+      "previousSrcSm": "./assets/images/cat-rice-biryani-sm.webp"
+    },
+    {
+      "id": "dish-176",
+      "name": "Masala Chai",
+      "category": "Beverages",
+      "price": 20,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-coffee-chai.webp",
+      "previousSrcSm": "./assets/images/cat-coffee-chai-sm.webp"
+    },
+    {
+      "id": "dish-177",
+      "name": "Lemon Tea",
+      "category": "Beverages",
+      "price": 25,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-coffee-chai.webp",
+      "previousSrcSm": "./assets/images/cat-coffee-chai-sm.webp"
+    },
+    {
+      "id": "dish-178",
+      "name": "Lassi (Sweet/Salted)",
+      "category": "Beverages",
+      "price": 60,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-kulhad-lassi.webp",
+      "previousSrcSm": "./assets/images/cat-kulhad-lassi-sm.webp"
+    },
+    {
+      "id": "dish-179",
+      "name": "Fresh Lime Soda",
+      "category": "Beverages",
+      "price": 50,
+      "priceType": "fixed",
+      "previousSrc": "./assets/images/cat-mocktails.webp",
+      "previousSrcSm": "./assets/images/cat-mocktails-sm.webp"
+    },
+    {
+      "id": "dish-180",
+      "name": "Soft Drinks (MRP)",
+      "category": "Beverages",
+      "price": null,
+      "priceType": "MRP",
+      "previousSrc": "./assets/images/cat-mocktails.webp",
+      "previousSrcSm": "./assets/images/cat-mocktails-sm.webp"
+    },
+    {
+      "id": "dish-181",
+      "name": "Mineral Water (MRP)",
+      "category": "Beverages",
+      "price": null,
+      "priceType": "MRP",
+      "previousSrc": "./assets/images/cat-mocktails.webp",
+      "previousSrcSm": "./assets/images/cat-mocktails-sm.webp"
+    }
+  ]
+}

@@ -333,6 +333,129 @@
         }
       },
       "required": ["taxPercent", "autoFlowDefault", "soundDefault", "updatedAt"]
+    },
+    "MenuCatalogItem": {
+      "title": "MenuCatalogItem",
+      "description": "Owner-controlled non-destructive override record for any of the 181 restaurant dishes, including bilingual copy, pricing, stock flags, tags, and custom Firebase Storage photography.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 120 },
+        "nameHi": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 320 },
+        "descriptionHi": { "type": "string", "maxLength": 320 },
+        "regularPrice": { "type": ["number", "null"] },
+        "price": { "type": ["number", "null"] },
+        "offerPrice": { "type": ["number", "null"] },
+        "priceType": { "type": "string", "enum": ["fixed", "MRP"] },
+        "isActive": { "type": "boolean" },
+        "inStock": { "type": "boolean" },
+        "vegLabel": { "type": "string", "maxLength": 40 },
+        "portionSize": { "type": "string", "maxLength": 60 },
+        "prepMinutes": { "type": "integer" },
+        "isBestseller": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "specialTags": { "type": "array", "items": { "type": "string" } },
+        "imageUrl": { "type": ["string", "null"] },
+        "imageSha256": { "type": ["string", "null"], "pattern": "^([a-fA-F0-9]{64})?$" },
+        "galleryImages": { "type": "array", "items": { "type": "string" } },
+        "updatedByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "priceType", "isActive", "inStock", "updatedByUid", "updatedAt"]
+    },
+    "DailyOffer": {
+      "title": "DailyOffer",
+      "description": "Time-bound promotional deal (Today's Special, Combo, Weekend Special, Festival Offer, etc.) linked to a verified dish.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "offerType": {
+          "type": "string",
+          "enum": [
+            "Today's Special Offer",
+            "Daily Discount Deals",
+            "Dish of the Day",
+            "Combo Offers",
+            "Family Meal Offers",
+            "Limited Time Offers",
+            "Weekend Specials",
+            "Festival Offers"
+          ]
+        },
+        "dishId": { "type": "string" },
+        "dishName": { "type": "string" },
+        "dishNameHi": { "type": "string" },
+        "category": { "type": "string" },
+        "originalPrice": { "type": "number" },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "discountValue": { "type": "number" },
+        "offerPrice": { "type": "number" },
+        "discountPercent": { "type": "integer" },
+        "promoNote": { "type": "string", "maxLength": 180 },
+        "promoNoteHi": { "type": "string", "maxLength": 180 },
+        "imageUrl": { "type": ["string", "null"] },
+        "startAt": { "type": "integer" },
+        "expiresAt": { "type": "integer" },
+        "maxQty": { "type": "integer" },
+        "remainingQty": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "offerType",
+        "dishId",
+        "dishName",
+        "originalPrice",
+        "discountType",
+        "discountValue",
+        "offerPrice",
+        "discountPercent",
+        "startAt",
+        "expiresAt",
+        "maxQty",
+        "remainingQty",
+        "active",
+        "createdByUid",
+        "updatedAt"
+      ]
+    },
+    "MenuBackup": {
+      "title": "MenuBackup",
+      "description": "Versioned snapshot of Owner menu overrides and active offers for safe one-click rollback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string", "maxLength": 120 },
+        "dishCount": { "type": "integer" },
+        "overrideCount": { "type": "integer" },
+        "overridesJson": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdByEmail": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "label", "dishCount", "overrideCount", "overridesJson", "createdByUid", "createdAt", "serverCreatedAt"]
+    },
+    "MenuAuditLog": {
+      "title": "MenuAuditLog",
+      "description": "Immutable Owner action log for price changes, bulk updates, image uploads, offer publishes, and rollbacks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "action": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 240 },
+        "affectedCount": { "type": "integer" },
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "serverCreatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "action", "summary", "affectedCount", "actorUid", "createdAt", "serverCreatedAt"]
     }
   },
   "firestore": {
@@ -367,6 +490,22 @@
     "/settings/{docId}": {
       "schema": { "$ref": "#/entities/PublicConfig" },
       "description": "Non-PII restaurant settings (`publicConfig`) readable publicly and writable strictly by Owner custom claim."
+    },
+    "/menuCatalog/{dishId}": {
+      "schema": { "$ref": "#/entities/MenuCatalogItem" },
+      "description": "Live menu overrides for existing 181 dishes readable publicly and writable strictly by verified Owner custom claim."
+    },
+    "/dailyOffers/{offerId}": {
+      "schema": { "$ref": "#/entities/DailyOffer" },
+      "description": "Promotional Daily Offers readable publicly (clients/server filter expired offers out) and writable strictly by verified Owner custom claim."
+    },
+    "/menuBackups/{backupId}": {
+      "schema": { "$ref": "#/entities/MenuBackup" },
+      "description": "Owner-only versioned menu rollback snapshots."
+    },
+    "/menuAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MenuAuditLog" },
+      "description": "Immutable Owner-only menu and offer change audit log."
     }
   }
 }

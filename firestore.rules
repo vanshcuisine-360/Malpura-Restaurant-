@@ -67,7 +67,7 @@ service cloud.firestore {
     }
 
     function validOrderStatus(s) {
-      return s in ['received', 'preparing', 'ready', 'served', 'completed'];
+      return s in ['received', 'confirmed', 'preparing', 'ready', 'served', 'completed'];
     }
 
     function validPaymentStatus(p) {
@@ -79,11 +79,15 @@ service cloud.firestore {
     }
 
     function validTableStatus(s) {
-      return s in ['available', 'occupied', 'received', 'preparing', 'ready', 'served', 'bill_pending', 'completed'];
+      return s in ['available', 'occupied', 'received', 'confirmed', 'preparing', 'ready', 'served', 'bill_pending', 'completed'];
     }
 
     function validPartyStatus(s) {
       return s in ['new', 'contacted', 'confirmed', 'completed', 'cancelled'];
+    }
+
+    function validWhatsappDeliveryStatus(s) {
+      return s in ['pending', 'generated', 'sent', 'delivered', 'read', 'failed', 'fallback_manual', 'skipped_opt_out'];
     }
 
     // ==================== STATE MACHINE TRANSITION HELPERS ====================
@@ -91,7 +95,8 @@ service cloud.firestore {
     function isValidOrderTransition(oldStatus, newStatus, role) {
       return (
         (role == 'kitchen' && (
-          (oldStatus == 'received' && newStatus == 'preparing')
+          (oldStatus == 'received' && newStatus in ['confirmed', 'preparing'])
+          || (oldStatus == 'confirmed' && newStatus == 'preparing')
           || (oldStatus == 'preparing' && newStatus == 'ready')
         ))
         || (role in ['waiter', 'delivery'] && (
@@ -99,7 +104,8 @@ service cloud.firestore {
           || (oldStatus in ['ready', 'served'] && newStatus == 'completed')
         ))
         || (role in ['owner', 'manager'] && (
-          (oldStatus == 'received' && newStatus in ['preparing', 'ready', 'served', 'completed'])
+          (oldStatus == 'received' && newStatus in ['confirmed', 'preparing', 'ready', 'served', 'completed'])
+          || (oldStatus == 'confirmed' && newStatus in ['preparing', 'ready', 'served', 'completed'])
           || (oldStatus == 'preparing' && newStatus in ['ready', 'served', 'completed'])
           || (oldStatus == 'ready' && newStatus in ['served', 'completed'])
           || (oldStatus == 'served' && newStatus == 'completed')
@@ -193,9 +199,10 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'id', 'clientRequestId', 'customerUid', 'isGuest', 'orderType',
-          'tableNumber', 'tableLabel', 'guest', 'phone', 'address', 'landmark',
-          'notes', 'items', 'units', 'subtotal', 'mrpUnits', 'estimatedMinutes',
-          'status', 'paymentStatus', 'paymentMethod', 'source', 'createdAt', 'updatedAt'
+          'tableNumber', 'tableLabel', 'guest', 'phone', 'whatsappPhone', 'whatsappOptIn',
+          'address', 'landmark', 'notes', 'items', 'units', 'subtotal', 'mrpUnits',
+          'estimatedMinutes', 'status', 'paymentStatus', 'paymentMethod', 'source',
+          'createdAt', 'updatedAt'
         ])
         && data.id == orderId
         && data.clientRequestId is string && data.clientRequestId.size() >= 6 && data.clientRequestId.size() <= 80
@@ -218,6 +225,8 @@ service cloud.firestore {
             && data.get('address', '') is string && data.address.size() >= 3 && data.address.size() <= 300)
         )
         && data.guest is string && data.guest.size() >= 2 && data.guest.size() <= 80
+        && (!('whatsappPhone' in data) || data.whatsappPhone == null || (data.whatsappPhone is string && data.whatsappPhone.size() <= 20))
+        && (!('whatsappOptIn' in data) || data.whatsappOptIn is bool)
         && (data.get('address', null) == null || data.address is string)
         && (data.get('landmark', null) == null || data.landmark is string)
         && (data.get('notes', null) == null || data.notes is string)
@@ -242,10 +251,12 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'id', 'orderId', 'billNumber', 'clientRequestId', 'customerUid', 'isGuest',
-          'orderType', 'tableNumber', 'tableLabel', 'guest', 'phone', 'address', 'landmark',
-          'notes', 'items', 'units', 'subtotal', 'discount', 'taxPercent', 'taxAmount', 'grandTotal',
-          'mrpUnits', 'estimatedMinutes', 'status', 'paymentStatus', 'paymentMethod',
-          'assignedStaffUid', 'source', 'whatsappText', 'tableReleased', 'completedAt',
+          'orderType', 'tableNumber', 'tableLabel', 'guest', 'phone', 'whatsappPhone', 'whatsappOptIn',
+          'address', 'landmark', 'notes', 'items', 'units', 'subtotal', 'discount',
+          'taxPercent', 'taxAmount', 'grandTotal', 'mrpUnits', 'estimatedMinutes',
+          'status', 'paymentStatus', 'paymentMethod', 'assignedStaffUid', 'source',
+          'whatsappText', 'invoiceId', 'invoiceNumber', 'invoiceStatus', 'invoiceUrl',
+          'whatsappStatus', 'gstNumber', 'tableReleased', 'completedAt',
           'paidAt', 'createdAt', 'updatedAt'
         ])
         && data.id == ticketId
@@ -291,11 +302,14 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'billNumber', 'id', 'orderId', 'clientRequestId', 'customerUid', 'isGuest',
-          'orderType', 'tableNumber', 'tableLabel', 'guest', 'phone', 'address', 'landmark',
-          'notes', 'items', 'units', 'subtotal', 'discount', 'taxPercent', 'taxAmount', 'grandTotal',
-          'mrpUnits', 'estimatedMinutes', 'status', 'paymentMethod', 'paymentStatus',
-          'assignedStaffUid', 'source', 'whatsappText', 'tableReleased', 'completedAt',
-          'paidAt', 'createdAt', 'updatedAt'
+          'orderType', 'tableNumber', 'tableLabel', 'guest', 'phone', 'whatsappPhone', 'whatsappOptIn',
+          'address', 'landmark', 'notes', 'items', 'units', 'subtotal', 'discount',
+          'taxPercent', 'taxAmount', 'grandTotal', 'mrpUnits', 'estimatedMinutes',
+          'status', 'paymentMethod', 'paymentStatus', 'assignedStaffUid', 'source',
+          'whatsappText', 'invoiceId', 'invoiceNumber', 'invoiceStatus', 'invoiceUrl',
+          'whatsappRecipient', 'whatsappMessageId', 'whatsappStatus', 'whatsappError',
+          'whatsappSentAt', 'whatsappDeliveredAt', 'whatsappUpdatedAt', 'gstNumber',
+          'tableReleased', 'completedAt', 'paidAt', 'createdAt', 'updatedAt'
         ])
         && data.billNumber == billId
         && data.id is string && data.id != ''
@@ -374,14 +388,204 @@ service cloud.firestore {
     function isValidPublicConfig(data) {
       return data.keys().hasAll(['taxPercent', 'autoFlowDefault', 'soundDefault', 'updatedAt'])
         && data.keys().hasOnly([
-          'taxPercent', 'autoFlowDefault', 'soundDefault', 'promoHeadline', 'promoActive', 'updatedAt'
+          'taxPercent', 'autoFlowDefault', 'soundDefault', 'promoHeadline', 'promoActive',
+          'gstNumber', 'restaurantLegalName', 'whatsappAutoInvoice', 'updatedAt'
         ])
         && data.taxPercent is number && data.taxPercent >= 0 && data.taxPercent <= 28
         && data.autoFlowDefault is bool
         && data.soundDefault is bool
         && (!('promoActive' in data) || data.promoActive is bool)
         && (!('promoHeadline' in data) || (data.promoHeadline is string && data.promoHeadline.size() <= 140))
+        && (!('gstNumber' in data) || (data.gstNumber is string && data.gstNumber.size() <= 20))
+        && (!('restaurantLegalName' in data) || (data.restaurantLegalName is string && data.restaurantLegalName.size() <= 100))
+        && (!('whatsappAutoInvoice' in data) || data.whatsappAutoInvoice is bool)
         && data.updatedAt == request.time;
+    }
+
+    function isValidInvoiceDoc(data, invoiceId) {
+      return isValidId(invoiceId)
+        && !('accessTokenHash' in data)
+        && data.keys().hasAll([
+          'id', 'invoiceNumber', 'billNumber', 'orderId', 'orderType', 'guest',
+          'items', 'subtotal', 'discount', 'taxPercent', 'taxAmount', 'grandTotal',
+          'paymentStatus', 'deliveryStatus', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'invoiceNumber', 'billNumber', 'orderId', 'customerUid', 'isGuest',
+          'orderType', 'tableNumber', 'tableLabel', 'guest', 'phone', 'whatsappPhone',
+          'whatsappOptIn', 'recipientE164', 'gstNumber', 'restaurantLegalName',
+          'items', 'units', 'subtotal', 'discount', 'taxPercent', 'taxAmount', 'grandTotal',
+          'mrpUnits', 'paymentStatus', 'paymentMethod', 'invoiceUrl', 'pdfFileName',
+          'deliveryStatus', 'whatsappStatus', 'whatsappMessageId', 'whatsappError',
+          'whatsappSentAt', 'whatsappDeliveredAt', 'whatsappUpdatedAt', 'manualSendCount',
+          'source', 'generatedByUid', 'completedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.id == invoiceId
+        && data.invoiceNumber is string && data.invoiceNumber.size() >= 4 && data.invoiceNumber.size() <= 60
+        && data.billNumber is string && data.billNumber.size() >= 4 && data.billNumber.size() <= 60
+        && data.orderId is string && data.orderId.size() >= 4 && data.orderId.size() <= 40
+        && validOrderType(data.orderType)
+        && data.guest is string && data.guest.size() >= 2 && data.guest.size() <= 80
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 60
+        && data.subtotal is number && data.subtotal >= 0
+        && data.discount is number && data.discount >= 0
+        && data.taxPercent is number && data.taxPercent >= 0 && data.taxPercent <= 28
+        && data.taxAmount is number && data.taxAmount >= 0
+        && data.grandTotal is number && data.grandTotal >= 0
+        && validPaymentStatus(data.paymentStatus)
+        && validWhatsappDeliveryStatus(data.deliveryStatus)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidWhatsappLog(data, logId) {
+      return isValidId(logId)
+        && data.keys().hasAll(['id', 'invoiceId', 'orderId', 'channel', 'status', 'createdAt'])
+        && data.keys().hasOnly([
+          'id', 'invoiceId', 'invoiceNumber', 'orderId', 'recipientE164', 'channel',
+          'status', 'messageId', 'error', 'triggeredByUid', 'createdAt'
+        ])
+        && data.id == logId
+        && data.invoiceId is string && data.invoiceId.size() >= 4 && data.invoiceId.size() <= 60
+        && data.orderId is string && data.orderId.size() >= 4 && data.orderId.size() <= 40
+        && data.channel in [
+          'whatsapp_cloud_api',
+          'manual_wa_me',
+          'webhook_callback',
+          'coexistence_oauth',
+          'coexistence_inbound',
+          'coexistence_echo'
+        ]
+        && validWhatsappDeliveryStatus(data.status)
+        && data.createdAt == request.time;
+    }
+
+    function validMenuImageUrl(url) {
+      return url is string
+        && url.size() <= 500
+        && (
+          url == ''
+          || url.matches('^\\./assets/[A-Za-z0-9._/\\-]+$')
+          || url.matches('^https://firebasestorage\\.googleapis\\.com/.*')
+        );
+    }
+
+    function isValidMenuCatalogItem(data, dishId) {
+      return isValidId(dishId)
+        && data.keys().hasAll(['id', 'name', 'category', 'priceType', 'isActive', 'inStock', 'updatedByUid', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'name', 'nameHi', 'category', 'description', 'descriptionHi',
+          'regularPrice', 'price', 'offerPrice', 'priceType', 'isActive', 'inStock',
+          'vegLabel', 'portionSize', 'prepMinutes', 'isBestseller', 'isFeatured',
+          'specialTags', 'imageUrl', 'imageSha256', 'galleryImages', 'updatedByUid', 'updatedAt'
+        ])
+        && data.id == dishId
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && (!('nameHi' in data) || (data.nameHi is string && data.nameHi.size() <= 120))
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+        && (!('description' in data) || (data.description is string && data.description.size() <= 320))
+        && (!('descriptionHi' in data) || (data.descriptionHi is string && data.descriptionHi.size() <= 320))
+        && data.priceType in ['fixed', 'MRP']
+        && (!('regularPrice' in data) || data.regularPrice == null || (data.regularPrice is number && data.regularPrice > 0 && data.regularPrice <= 100000))
+        && (!('price' in data) || data.price == null || (data.price is number && data.price > 0 && data.price <= 100000))
+        && (!('offerPrice' in data) || data.offerPrice == null || (data.offerPrice is number && data.offerPrice > 0 && data.offerPrice <= 100000))
+        && data.isActive is bool
+        && data.inStock is bool
+        && (!('vegLabel' in data) || (data.vegLabel is string && data.vegLabel.size() <= 40))
+        && (!('portionSize' in data) || (data.portionSize is string && data.portionSize.size() <= 60))
+        && (!('prepMinutes' in data) || (data.prepMinutes is int && data.prepMinutes >= 1 && data.prepMinutes <= 240))
+        && (!('isBestseller' in data) || data.isBestseller is bool)
+        && (!('isFeatured' in data) || data.isFeatured is bool)
+        && (!('specialTags' in data) || (data.specialTags is list && data.specialTags.size() <= 10))
+        && (!('imageUrl' in data) || data.imageUrl == null || validMenuImageUrl(data.imageUrl))
+        && (!('imageSha256' in data) || data.imageSha256 == null || (data.imageSha256 is string && data.imageSha256.matches('^([a-fA-F0-9]{64})?$')))
+        && (!('galleryImages' in data) || (data.galleryImages is list && data.galleryImages.size() <= 6))
+        && data.updatedByUid == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    function validDailyOfferType(t) {
+      return t in [
+        "Today's Special Offer",
+        'Daily Discount Deals',
+        'Dish of the Day',
+        'Combo Offers',
+        'Family Meal Offers',
+        'Limited Time Offers',
+        'Weekend Specials',
+        'Festival Offers'
+      ];
+    }
+
+    function isValidDailyOffer(data, offerId) {
+      return isValidId(offerId)
+        && data.keys().hasAll([
+          'id', 'offerType', 'dishId', 'dishName', 'originalPrice', 'discountType',
+          'discountValue', 'offerPrice', 'discountPercent', 'startAt', 'expiresAt',
+          'maxQty', 'remainingQty', 'active', 'createdByUid', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'offerType', 'dishId', 'dishName', 'dishNameHi', 'category',
+          'originalPrice', 'discountType', 'discountValue', 'offerPrice', 'discountPercent',
+          'promoNote', 'promoNoteHi', 'imageUrl', 'startAt', 'expiresAt',
+          'maxQty', 'remainingQty', 'active', 'createdByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.id == offerId
+        && validDailyOfferType(data.offerType)
+        && data.dishId is string && data.dishId.size() >= 2 && data.dishId.size() <= 40
+        && data.dishName is string && data.dishName.size() >= 2 && data.dishName.size() <= 120
+        && (!('dishNameHi' in data) || (data.dishNameHi is string && data.dishNameHi.size() <= 120))
+        && (!('category' in data) || (data.category is string && data.category.size() <= 80))
+        && data.originalPrice is number && data.originalPrice > 0 && data.originalPrice <= 100000
+        && data.discountType in ['percent', 'fixed']
+        && data.discountValue is number && data.discountValue > 0 && data.discountValue <= 100000
+        && data.offerPrice is number && data.offerPrice > 0 && data.offerPrice < data.originalPrice
+        && data.discountPercent is int && data.discountPercent >= 1 && data.discountPercent <= 95
+        && (!('promoNote' in data) || (data.promoNote is string && data.promoNote.size() <= 180))
+        && (!('promoNoteHi' in data) || (data.promoNoteHi is string && data.promoNoteHi.size() <= 180))
+        && (!('imageUrl' in data) || data.imageUrl == null || validMenuImageUrl(data.imageUrl))
+        && data.startAt is int && data.startAt > 0
+        && data.expiresAt is int && data.expiresAt > data.startAt
+        && data.maxQty is int && data.maxQty >= 1 && data.maxQty <= 10000
+        && data.remainingQty is int && data.remainingQty >= 0 && data.remainingQty <= data.maxQty
+        && data.active is bool
+        && data.createdByUid == request.auth.uid
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidMenuBackup(data, backupId) {
+      return isValidId(backupId)
+        && data.keys().hasAll([
+          'id', 'label', 'dishCount', 'overrideCount', 'overridesJson',
+          'createdByUid', 'createdAt', 'serverCreatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'label', 'dishCount', 'overrideCount', 'overridesJson',
+          'createdByUid', 'createdByEmail', 'createdAt', 'serverCreatedAt'
+        ])
+        && data.id == backupId
+        && data.label is string && data.label.size() >= 2 && data.label.size() <= 120
+        && data.dishCount is int && data.dishCount >= 1 && data.dishCount <= 500
+        && data.overrideCount is int && data.overrideCount >= 0 && data.overrideCount <= 500
+        && data.overridesJson is string && data.overridesJson.size() >= 2 && data.overridesJson.size() <= 500000
+        && (!('createdByEmail' in data) || (data.createdByEmail is string && data.createdByEmail.size() <= 160))
+        && data.createdByUid == request.auth.uid
+        && data.createdAt is int && data.createdAt > 0
+        && data.serverCreatedAt == request.time;
+    }
+
+    function isValidMenuAuditLog(data, logId) {
+      return isValidId(logId)
+        && data.keys().hasAll(['id', 'action', 'summary', 'affectedCount', 'actorUid', 'createdAt', 'serverCreatedAt'])
+        && data.keys().hasOnly(['id', 'action', 'summary', 'affectedCount', 'actorUid', 'actorEmail', 'createdAt', 'serverCreatedAt'])
+        && data.id == logId
+        && data.action is string && data.action.size() >= 2 && data.action.size() <= 60
+        && data.summary is string && data.summary.size() >= 2 && data.summary.size() <= 240
+        && data.affectedCount is int && data.affectedCount >= 0 && data.affectedCount <= 500
+        && (!('actorEmail' in data) || (data.actorEmail is string && data.actorEmail.size() <= 160))
+        && data.actorUid == request.auth.uid
+        && data.createdAt is int && data.createdAt > 0
+        && data.serverCreatedAt == request.time;
     }
 
     // ==================== COLLECTION SECURITY RULES ====================
@@ -460,7 +664,11 @@ service cloud.firestore {
             && (!('paymentMethod' in request.resource.data) || validPaymentMethod(request.resource.data.paymentMethod))
             && request.resource.data.assignedStaffUid == request.auth.uid)
           || (authRole() in ['owner', 'manager']
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'paymentStatus', 'paymentMethod', 'assignedStaffUid', 'tableNumber', 'tableLabel', 'notes', 'updatedAt'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'status', 'paymentStatus', 'paymentMethod', 'assignedStaffUid', 'tableNumber',
+              'tableLabel', 'notes', 'invoiceId', 'invoiceNumber', 'invoiceStatus',
+              'invoiceUrl', 'whatsappStatus', 'whatsappUpdatedAt', 'updatedAt'
+            ])
             && validPaymentStatus(request.resource.data.paymentStatus)
             && (!('paymentMethod' in request.resource.data) || validPaymentMethod(request.resource.data.paymentMethod))
             && (!('tableNumber' in request.resource.data) || request.resource.data.tableNumber == null || (request.resource.data.tableNumber is int && request.resource.data.tableNumber >= 1 && request.resource.data.tableNumber <= 12))
@@ -508,7 +716,7 @@ service cloud.firestore {
             && request.resource.data.paymentStatus == get(/databases/$(database)/documents/orderRequests/$(ticketId)).data.paymentStatus
             && (!('discount' in request.resource.data) || request.resource.data.discount == 0)
             && (
-              (authRole() == 'kitchen' && request.resource.data.status in ['received', 'preparing', 'ready'])
+              (authRole() == 'kitchen' && request.resource.data.status in ['received', 'confirmed', 'preparing', 'ready'])
               || (authRole() == 'waiter' && request.resource.data.status in ['ready', 'served', 'completed'])
               || (authRole() == 'delivery' && request.resource.data.orderType == 'Home Delivery' && request.resource.data.status in ['ready', 'served', 'completed'])
             )
@@ -556,7 +764,8 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
               'status', 'assignedStaffUid', 'billNumber', 'orderId', 'completedAt', 'tableReleased',
               'paymentStatus', 'paymentMethod', 'discount', 'taxPercent', 'taxAmount', 'grandTotal',
-              'tableNumber', 'tableLabel', 'notes', 'updatedAt'
+              'tableNumber', 'tableLabel', 'notes', 'invoiceId', 'invoiceNumber', 'invoiceStatus',
+              'invoiceUrl', 'whatsappStatus', 'gstNumber', 'updatedAt'
             ]))
         );
 
@@ -569,7 +778,7 @@ service cloud.firestore {
 
       allow create, update: if isValidTableDoc(request.resource.data, tableId) && (
         isStaffRole(['owner', 'manager', 'waiter'])
-        || (isStaffRole(['kitchen']) && request.resource.data.status in ['received', 'preparing', 'ready'])
+        || (isStaffRole(['kitchen']) && request.resource.data.status in ['received', 'confirmed', 'preparing', 'ready'])
       );
 
       allow delete: if isValidId(tableId) && isOwnerOrManager();
@@ -628,16 +837,21 @@ service cloud.firestore {
         && (
           (isStaffRole(['owner', 'manager'])
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'discount', 'taxAmount', 'grandTotal', 'paymentStatus', 'paymentMethod', 'paidAt', 'tableReleased', 'updatedAt'
+              'discount', 'taxAmount', 'grandTotal', 'paymentStatus', 'paymentMethod', 'paidAt',
+              'tableReleased', 'invoiceId', 'invoiceNumber', 'invoiceStatus', 'invoiceUrl',
+              'whatsappRecipient', 'whatsappMessageId', 'whatsappStatus', 'whatsappError',
+              'whatsappUpdatedAt', 'gstNumber', 'updatedAt'
             ]))
           || (isStaffRole(['waiter'])
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'paymentStatus', 'paymentMethod', 'paidAt', 'tableReleased', 'updatedAt'
+              'paymentStatus', 'paymentMethod', 'paidAt', 'tableReleased',
+              'invoiceId', 'invoiceNumber', 'invoiceStatus', 'whatsappStatus', 'whatsappUpdatedAt', 'updatedAt'
             ]))
           || (isStaffRole(['delivery'])
             && resource.data.orderType == 'Home Delivery'
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'paymentStatus', 'paymentMethod', 'paidAt', 'tableReleased', 'updatedAt'
+              'paymentStatus', 'paymentMethod', 'paidAt', 'tableReleased',
+              'invoiceId', 'invoiceNumber', 'invoiceStatus', 'whatsappStatus', 'whatsappUpdatedAt', 'updatedAt'
             ]))
         );
 
@@ -691,6 +905,89 @@ service cloud.firestore {
     match /test/connection {
       allow get: if true;
       allow list, write: if false;
+    }
+
+    // 10. Digital Invoices (/invoices/{invoiceId})
+    match /invoices/{invoiceId} {
+      allow get, list: if isStaffRole(['owner', 'manager', 'waiter'])
+        || (isStaffRole(['delivery']) && resource.data.orderType == 'Home Delivery')
+        || (isPermanentUser() && resource.data.customerUid == request.auth.uid && resource.data.isGuest == false);
+
+      allow create: if isValidInvoiceDoc(request.resource.data, invoiceId)
+        && request.resource.data.createdAt == request.time
+        && (
+          isStaffRole(['owner', 'manager', 'waiter'])
+          || (isStaffRole(['delivery']) && request.resource.data.orderType == 'Home Delivery')
+        );
+
+      allow update: if resource != null
+        && isValidInvoiceDoc(request.resource.data, invoiceId)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.invoiceNumber == resource.data.invoiceNumber
+        && request.resource.data.billNumber == resource.data.billNumber
+        && request.resource.data.orderId == resource.data.orderId
+        && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'deliveryStatus', 'whatsappStatus', 'whatsappMessageId', 'whatsappError',
+          'whatsappSentAt', 'whatsappDeliveredAt', 'whatsappUpdatedAt', 'manualSendCount',
+          'paymentStatus', 'paymentMethod', 'invoiceUrl', 'updatedAt'
+        ])
+        && (
+          isStaffRole(['owner', 'manager', 'waiter'])
+          || (isStaffRole(['delivery']) && resource.data.orderType == 'Home Delivery')
+        );
+
+      allow delete: if isValidId(invoiceId) && isOwner();
+    }
+
+    // 11. WhatsApp Delivery Logs (/whatsappLogs/{logId})
+    match /whatsappLogs/{logId} {
+      allow get, list: if isOwnerOrManager();
+      allow create: if isValidWhatsappLog(request.resource.data, logId)
+        && isStaffRole(['owner', 'manager', 'waiter', 'delivery']);
+      allow update: if false;
+      allow delete: if isValidId(logId) && isOwner();
+    }
+
+    // 12. Server-Only Secrets (/privateSecrets/{docId}) — Meta Business Access Tokens & OAuth CSRF states
+    match /privateSecrets/{docId} {
+      allow read, write: if false;
+    }
+
+    // 13. WhatsApp Coexistence Messages & Business App Echoes (/whatsappMessages/{msgId})
+    match /whatsappMessages/{msgId} {
+      allow get, list: if isOwnerOrManager();
+      allow create, update: if false;
+      allow delete: if isValidId(msgId) && isOwner();
+    }
+
+    // 14. Master Menu Catalog Overrides (/menuCatalog/{dishId}) — Public Read, Owner-Only Write
+    match /menuCatalog/{dishId} {
+      allow get, list: if true;
+      allow create, update: if isOwner() && isValidMenuCatalogItem(request.resource.data, dishId);
+      allow delete: if isValidId(dishId) && isOwner();
+    }
+
+    // 15. Daily Offers (/dailyOffers/{offerId}) — Public Read, Owner-Only Write
+    match /dailyOffers/{offerId} {
+      allow get, list: if true;
+      allow create, update: if isOwner() && isValidDailyOffer(request.resource.data, offerId);
+      allow delete: if isValidId(offerId) && isOwner();
+    }
+
+    // 16. Menu Versioned Backups (/menuBackups/{backupId}) — Strict Owner-Only Snapshot Store
+    match /menuBackups/{backupId} {
+      allow get, list: if isOwner();
+      allow create: if isOwner() && isValidMenuBackup(request.resource.data, backupId);
+      allow update: if false;
+      allow delete: if isValidId(backupId) && isOwner();
+    }
+
+    // 17. Menu Audit Logs (/menuAuditLogs/{logId}) — Immutable Owner-Only Audit Trail
+    match /menuAuditLogs/{logId} {
+      allow get, list: if isOwner();
+      allow create: if isOwner() && isValidMenuAuditLog(request.resource.data, logId);
+      allow update, delete: if false;
     }
   }
 }

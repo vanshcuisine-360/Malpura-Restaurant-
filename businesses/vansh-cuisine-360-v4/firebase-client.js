@@ -31,19 +31,29 @@ import {
   doc,
   setDoc,
   updateDoc,
+  deleteDoc,
   getDoc,
+  getDocs,
   getDocFromServer,
   onSnapshot,
   query,
   where,
   orderBy,
   limit,
+  writeBatch,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import {
   getFunctions,
   httpsCallable
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
+import {
+  getStorage,
+  ref as storageRef,
+  uploadBytes,
+  getDownloadURL,
+  deleteObject
+} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
 
 const FIREBASE_CONFIG = {
   apiKey: 'AIzaSyAHQbR2DByfTBawO_nLBcno4qvZPjjO2QE',
@@ -69,12 +79,14 @@ const OperationType = {
 let app = null;
 let auth = null;
 let db = null;
+let storageClient = null;
 let functionsClient = null;
 let googleProvider = null;
 let initialized = false;
 let initError = null;
 let activeStaffUnsubs = [];
 let activeCustomerUnsubs = [];
+let activePublicUnsubs = [];
 let redirectChecked = false;
 let authListenerBound = false;
 let persistencePromise = Promise.resolve();
@@ -283,6 +295,7 @@ function ensureInitialized() {
     googleProvider.setCustomParameters({ prompt: 'select_account' });
     persistencePromise = setPersistence(auth, browserLocalPersistence).catch(() => {});
     db = getFirestore(app);
+    storageClient = getStorage(app);
     functionsClient = getFunctions(app, 'us-central1');
     initialized = true;
     initError = null;
@@ -316,6 +329,17 @@ function clearCustomerSubscriptions() {
   activeCustomerUnsubs = [];
 }
 
+function clearPublicSubscriptions() {
+  for (const unsub of activePublicUnsubs) {
+    try {
+      if (typeof unsub === 'function') unsub();
+    } catch (_err) {
+      // Ignore cleanup errors
+    }
+  }
+  activePublicUnsubs = [];
+}
+
 function sanitizeOrderPayloadForFirestore(order, uid, { isAnonymous = false } = {}) {
   const hasUid = Boolean(uid);
   const isPermanentCustomer = hasUid && !isAnonymous;
@@ -329,6 +353,8 @@ function sanitizeOrderPayloadForFirestore(order, uid, { isAnonymous = false } = 
     tableLabel: String(order.tableLabel || order.orderType || 'Home Delivery'),
     guest: String(order.guest || 'Guest').slice(0, 80),
     phone: String(order.phone || '').slice(0, 20),
+    whatsappPhone: String(order.whatsappPhone || order.phone || '').slice(0, 20),
+    whatsappOptIn: order.whatsappOptIn !== false,
     address: String(order.address || '').slice(0, 300),
     landmark: String(order.landmark || '').slice(0, 120),
     notes: String(order.notes || '').slice(0, 300),
@@ -708,8 +734,8 @@ const bridge = {
     }
   },
 
-  // Customer-scoped real-time order tracking (strictly permanent user customerUid == auth.currentUser.uid && isGuest == false)
-  subscribeCustomerOrders(onOrders, onError) {
+  // Customer-scoped real-time order & invoice tracking (strictly permanent user customerUid == auth.currentUser.uid && isGuest == false)
+  subscribeCustomerOrders(onOrders, onError, onInvoices = null) {
     clearCustomerSubscriptions();
     const uid = auth?.currentUser?.uid;
     const isAnonymous = Boolean(auth?.currentUser?.isAnonymous);
@@ -735,6 +761,27 @@ const bridge = {
       }
     );
     activeCustomerUnsubs.push(unsub);
+
+    if (typeof onInvoices === 'function') {
+      const invQ = query(
+        collection(db, 'invoices'),
+        where('customerUid', '==', uid),
+        where('isGuest', '==', false),
+        limit(30)
+      );
+      const unsubInv = onSnapshot(
+        invQ,
+        snap => {
+          const invList = snap.docs
+            .map(normalizeDocData)
+            .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+          onInvoices(invList);
+        },
+        () => {}
+      );
+      activeCustomerUnsubs.push(unsubInv);
+    }
+
     return clearCustomerSubscriptions;
   },
 
@@ -815,6 +862,24 @@ const bridge = {
           onError
         )
       );
+
+      const invQuery = role === 'delivery'
+        ? query(collection(db, 'invoices'), where('orderType', '==', 'Home Delivery'), limit(120))
+        : query(collection(db, 'invoices'), orderBy('createdAt', 'desc'), limit(120));
+
+      activeStaffUnsubs.push(
+        onSnapshot(
+          invQuery,
+          snap => {
+            let rows = snap.docs.map(normalizeDocData);
+            if (role === 'delivery') {
+              rows = rows.filter(r => r.orderType === 'Home Delivery').sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+            }
+            if (typeof handlers.onInvoices === 'function') handlers.onInvoices(rows);
+          },
+          () => {}
+        )
+      );
     }
 
     if (['owner', 'manager'].includes(role)) {
@@ -825,6 +890,40 @@ const bridge = {
             if (typeof handlers.onPartyEnquiries === 'function') handlers.onPartyEnquiries(snap.docs.map(normalizeDocData));
           },
           onError
+        )
+      );
+
+      activeStaffUnsubs.push(
+        onSnapshot(
+          query(collection(db, 'whatsappLogs'), orderBy('createdAt', 'desc'), limit(100)),
+          snap => {
+            if (typeof handlers.onWhatsappLogs === 'function') handlers.onWhatsappLogs(snap.docs.map(normalizeDocData));
+          },
+          () => {}
+        )
+      );
+
+      activeStaffUnsubs.push(
+        onSnapshot(
+          doc(db, 'settings', 'whatsappCoexistence'),
+          snap => {
+            if (typeof handlers.onCoexistence === 'function') {
+              handlers.onCoexistence(snap.exists() ? snap.data() : null);
+            }
+          },
+          () => {}
+        )
+      );
+
+      activeStaffUnsubs.push(
+        onSnapshot(
+          query(collection(db, 'whatsappMessages'), orderBy('timestampMs', 'desc'), limit(40)),
+          snap => {
+            if (typeof handlers.onWhatsappMessages === 'function') {
+              handlers.onWhatsappMessages(snap.docs.map(normalizeDocData));
+            }
+          },
+          () => {}
         )
       );
     }
@@ -947,10 +1046,16 @@ const bridge = {
           tableReleased: Boolean(bill.tableReleased),
           updatedAt: serverTimestamp()
         };
+        if (bill.invoiceId) updatePayload.invoiceId = String(bill.invoiceId);
+        if (bill.invoiceNumber) updatePayload.invoiceNumber = String(bill.invoiceNumber);
+        if (bill.invoiceStatus) updatePayload.invoiceStatus = String(bill.invoiceStatus);
+        if (bill.whatsappStatus) updatePayload.whatsappStatus = String(bill.whatsappStatus);
+        if (bill.whatsappUpdatedAt) updatePayload.whatsappUpdatedAt = Number(bill.whatsappUpdatedAt);
         if (['owner', 'manager'].includes(role)) {
           updatePayload.discount = Number(bill.discount || 0);
           updatePayload.taxAmount = Number(bill.taxAmount || 0);
           updatePayload.grandTotal = Number(bill.grandTotal || 0);
+          if (bill.gstNumber !== undefined) updatePayload.gstNumber = String(bill.gstNumber || '');
         }
         await updateDoc(billRef, updatePayload);
       } else {
@@ -1008,6 +1113,9 @@ const bridge = {
           soundDefault: Boolean(settings.soundDefault),
           promoActive: Boolean(settings.promoActive),
           promoHeadline: String(settings.promoHeadline || '').trim().slice(0, 140),
+          gstNumber: String(settings.gstNumber || '').trim().toUpperCase().slice(0, 20),
+          restaurantLegalName: String(settings.restaurantLegalName || 'VANSH CUISINE 360').trim().slice(0, 100),
+          whatsappAutoInvoice: settings.whatsappAutoInvoice !== false,
           updatedAt: serverTimestamp()
         },
         { merge: true }
@@ -1025,6 +1133,563 @@ const bridge = {
     const callable = httpsCallable(functionsClient, 'setStaffRole');
     const res = await callable({ email: String(email || '').trim().toLowerCase(), role: String(role || '').trim().toLowerCase() });
     return res.data;
+  },
+
+  async generateAndSendInvoice(orderId, { forceRetry = false, recipientOverride = '' } = {}) {
+    if (!ensureInitialized() || !functionsClient || !currentAuthState.isStaff) {
+      throw new Error('Verified staff authentication and deployed Cloud Functions are required.');
+    }
+    const callable = httpsCallable(functionsClient, 'generateAndSendInvoice');
+    const res = await callable({
+      orderId: String(orderId || '').trim(),
+      forceRetry: Boolean(forceRetry),
+      recipientOverride: String(recipientOverride || '').trim()
+    });
+    return res.data;
+  },
+
+  async getWhatsAppIntegrationStatus() {
+    if (!ensureInitialized() || !functionsClient || !['owner', 'manager'].includes(currentAuthState.role)) {
+      return { configured: false, reason: 'unavailable' };
+    }
+    const callable = httpsCallable(functionsClient, 'getWhatsAppIntegrationStatus');
+    const res = await callable({});
+    return res.data;
+  },
+
+  async startWhatsAppEmbeddedSignup(returnOrigin = typeof window !== 'undefined' ? window.location.origin : '') {
+    if (!ensureInitialized() || !functionsClient || currentAuthState.role !== 'owner') {
+      throw new Error('Verified Owner account and deployed Cloud Functions are required.');
+    }
+    const callable = httpsCallable(functionsClient, 'startWhatsAppEmbeddedSignup');
+    const res = await callable({ returnOrigin: String(returnOrigin || '').trim() });
+    return res.data;
+  },
+
+  async completeWhatsAppEmbeddedSignup({ code, wabaId = '', phoneNumberId = '' } = {}) {
+    if (!ensureInitialized() || !functionsClient || currentAuthState.role !== 'owner') {
+      throw new Error('Verified Owner account and deployed Cloud Functions are required.');
+    }
+    const callable = httpsCallable(functionsClient, 'completeWhatsAppEmbeddedSignup');
+    const res = await callable({
+      code: String(code || '').trim(),
+      wabaId: String(wabaId || '').trim(),
+      phoneNumberId: String(phoneNumberId || '').trim()
+    });
+    return res.data;
+  },
+
+  async clearWhatsAppCoexistenceBridge() {
+    if (!ensureInitialized() || !functionsClient || currentAuthState.role !== 'owner') {
+      throw new Error('Verified Owner account and deployed Cloud Functions are required.');
+    }
+    const callable = httpsCallable(functionsClient, 'clearWhatsAppCoexistenceBridge');
+    const res = await callable({});
+    return res.data;
+  },
+
+  async syncInvoiceRecord(invoice) {
+    const role = currentAuthState.role;
+    if (!ensureInitialized() || !db || !['owner', 'manager', 'waiter', 'delivery'].includes(role) || !invoice || !invoice.id) {
+      return { synced: false };
+    }
+    const invRef = doc(db, 'invoices', String(invoice.id));
+    try {
+      const existing = await getDoc(invRef);
+      if (existing.exists()) {
+        await updateDoc(invRef, stripUndefinedFields({
+          deliveryStatus: invoice.deliveryStatus || 'fallback_manual',
+          whatsappStatus: invoice.whatsappStatus || invoice.deliveryStatus || 'fallback_manual',
+          whatsappMessageId: invoice.whatsappMessageId || null,
+          whatsappError: invoice.whatsappError || null,
+          whatsappSentAt: invoice.whatsappSentAt || null,
+          whatsappDeliveredAt: invoice.whatsappDeliveredAt || null,
+          whatsappUpdatedAt: Date.now(),
+          manualSendCount: Number(invoice.manualSendCount || existing.data().manualSendCount || 0),
+          paymentStatus: invoice.paymentStatus || existing.data().paymentStatus,
+          paymentMethod: invoice.paymentMethod || existing.data().paymentMethod,
+          invoiceUrl: invoice.invoiceUrl || existing.data().invoiceUrl || null,
+          updatedAt: serverTimestamp()
+        }));
+      } else {
+        const cleanInv = stripUndefinedFields({
+          id: String(invoice.id),
+          invoiceNumber: String(invoice.invoiceNumber || invoice.id),
+          billNumber: String(invoice.billNumber || `BILL-${invoice.orderId}`),
+          orderId: String(invoice.orderId || ''),
+          customerUid: invoice.customerUid || null,
+          isGuest: invoice.isGuest !== false,
+          orderType: String(invoice.orderType || 'Home Delivery'),
+          tableNumber: Number.isInteger(invoice.tableNumber) ? invoice.tableNumber : null,
+          tableLabel: String(invoice.tableLabel || invoice.orderType || 'Home Delivery'),
+          guest: String(invoice.guest || 'Guest').slice(0, 80),
+          phone: String(invoice.phone || ''),
+          whatsappPhone: String(invoice.whatsappPhone || invoice.phone || ''),
+          whatsappOptIn: invoice.whatsappOptIn !== false,
+          recipientE164: String(invoice.recipientE164 || ''),
+          gstNumber: String(invoice.gstNumber || ''),
+          restaurantLegalName: String(invoice.restaurantLegalName || 'VANSH CUISINE 360'),
+          items: Array.isArray(invoice.items) ? invoice.items : [],
+          units: Math.max(1, Number(invoice.units || 1)),
+          subtotal: Math.max(0, Number(invoice.subtotal || 0)),
+          discount: Math.max(0, Number(invoice.discount || 0)),
+          taxPercent: Math.max(0, Number(invoice.taxPercent || 0)),
+          taxAmount: Math.max(0, Number(invoice.taxAmount || 0)),
+          grandTotal: Math.max(0, Number(invoice.grandTotal || 0)),
+          mrpUnits: Math.max(0, Number(invoice.mrpUnits || 0)),
+          paymentStatus: String(invoice.paymentStatus || 'Pending'),
+          paymentMethod: String(invoice.paymentMethod || 'Pending'),
+          invoiceUrl: invoice.invoiceUrl || null,
+          pdfFileName: String(invoice.pdfFileName || `${invoice.invoiceNumber || invoice.id}.pdf`),
+          deliveryStatus: String(invoice.deliveryStatus || 'generated'),
+          whatsappStatus: String(invoice.whatsappStatus || invoice.deliveryStatus || 'generated'),
+          whatsappMessageId: invoice.whatsappMessageId || null,
+          whatsappError: invoice.whatsappError || null,
+          whatsappSentAt: invoice.whatsappSentAt || null,
+          whatsappDeliveredAt: invoice.whatsappDeliveredAt || null,
+          whatsappUpdatedAt: Number(invoice.whatsappUpdatedAt || Date.now()),
+          manualSendCount: Number(invoice.manualSendCount || 0),
+          source: String(invoice.source || 'v4-client-fallback'),
+          generatedByUid: auth?.currentUser?.uid || null,
+          completedAt: Number(invoice.completedAt || Date.now()),
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        await setDoc(invRef, cleanInv);
+      }
+      if (['owner', 'manager'].includes(role) && invoice.orderId) {
+        await updateDoc(doc(db, 'orderRequests', String(invoice.orderId)), {
+          invoiceId: String(invoice.id),
+          invoiceNumber: String(invoice.invoiceNumber || invoice.id),
+          invoiceStatus: String(invoice.deliveryStatus || 'generated'),
+          whatsappStatus: String(invoice.whatsappStatus || invoice.deliveryStatus || 'generated'),
+          whatsappUpdatedAt: Date.now(),
+          updatedAt: serverTimestamp()
+        }).catch(() => {});
+      }
+      return { synced: true };
+    } catch (_err) {
+      return { synced: false };
+    }
+  },
+
+  async logWhatsAppDelivery(entry) {
+    const role = currentAuthState.role;
+    if (!ensureInitialized() || !db || !['owner', 'manager', 'waiter', 'delivery'].includes(role) || !entry) {
+      return { synced: false };
+    }
+    const logId = String(entry.id || `WLOG-${Date.now()}`);
+    try {
+      await setDoc(doc(db, 'whatsappLogs', logId), stripUndefinedFields({
+        id: logId,
+        invoiceId: String(entry.invoiceId || ''),
+        invoiceNumber: String(entry.invoiceNumber || entry.invoiceId || ''),
+        orderId: String(entry.orderId || ''),
+        recipientE164: String(entry.recipientE164 || ''),
+        channel: String(entry.channel || 'manual_wa_me'),
+        status: String(entry.status || 'fallback_manual'),
+        messageId: entry.messageId || null,
+        error: entry.error || null,
+        triggeredByUid: auth?.currentUser?.uid || null,
+        createdAt: serverTimestamp()
+      }));
+      return { synced: true };
+    } catch (_err) {
+      return { synced: false };
+    }
+  },
+
+  subscribePublicMenuAndOffers(handlers = {}) {
+    clearPublicSubscriptions();
+    if (!ensureInitialized() || !db) {
+      return () => {};
+    }
+    const onError = err => {
+      if (typeof handlers.onError === 'function') handlers.onError(err);
+    };
+
+    activePublicUnsubs.push(
+      onSnapshot(
+        collection(db, 'menuCatalog'),
+        snap => {
+          const map = {};
+          snap.docs.forEach(d => {
+            const norm = normalizeDocData(d);
+            map[norm.id] = norm;
+          });
+          if (typeof handlers.onMenuCatalog === 'function') handlers.onMenuCatalog(map);
+        },
+        onError
+      )
+    );
+
+    activePublicUnsubs.push(
+      onSnapshot(
+        collection(db, 'dailyOffers'),
+        snap => {
+          const list = snap.docs
+            .map(normalizeDocData)
+            .sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
+          if (typeof handlers.onDailyOffers === 'function') handlers.onDailyOffers(list);
+        },
+        onError
+      )
+    );
+
+    return clearPublicSubscriptions;
+  },
+
+  subscribeOwnerMenuAdmin(handlers = {}) {
+    if (!ensureInitialized() || !db || !auth?.currentUser || currentAuthState.role !== 'owner' || currentAuthState.isAnonymous) {
+      return () => {};
+    }
+    const onError = err => {
+      if (typeof handlers.onError === 'function') handlers.onError(err);
+    };
+
+    activeStaffUnsubs.push(
+      onSnapshot(
+        query(collection(db, 'menuBackups'), orderBy('createdAt', 'desc'), limit(20)),
+        snap => {
+          const list = snap.docs.map(d => ({
+            ...stripUndefinedFields(d.data() || {}),
+            id: d.id
+          }));
+          if (typeof handlers.onBackups === 'function') handlers.onBackups(list);
+        },
+        onError
+      )
+    );
+
+    activeStaffUnsubs.push(
+      onSnapshot(
+        query(collection(db, 'menuAuditLogs'), orderBy('createdAt', 'desc'), limit(40)),
+        snap => {
+          const list = snap.docs.map(d => ({
+            ...stripUndefinedFields(d.data() || {}),
+            id: d.id
+          }));
+          if (typeof handlers.onAuditLogs === 'function') handlers.onAuditLogs(list);
+        },
+        onError
+      )
+    );
+
+    return () => {};
+  },
+
+  async uploadDishImage(blobOrFile, dishId, slot = 'main') {
+    if (!ensureInitialized() || !storageClient || !auth?.currentUser || currentAuthState.role !== 'owner' || currentAuthState.isAnonymous) {
+      throw new Error('Verified Owner sign-in is required to upload dish photos.');
+    }
+    if (!blobOrFile || blobOrFile.size <= 0) {
+      throw new Error('Select a valid dish image file.');
+    }
+    if (blobOrFile.size > 5 * 1024 * 1024) {
+      throw new Error('Image file must be 5 MB or smaller.');
+    }
+    const safeDishId = String(dishId || 'dish').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 32);
+    const safeSlot = String(slot || 'main').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 16);
+    const mime = String(blobOrFile.type || 'image/webp').toLowerCase();
+    const ext = mime.includes('png') ? 'png' : mime.includes('jpeg') || mime.includes('jpg') ? 'jpg' : mime.includes('avif') ? 'avif' : 'webp';
+    const fileName = `${safeDishId}-${safeSlot}-${Date.now().toString(36)}.${ext}`.slice(0, 120);
+    const refObj = storageRef(storageClient, `public/menu-images/${fileName}`);
+    await uploadBytes(refObj, blobOrFile, {
+      contentType: mime.startsWith('image/') ? mime : 'image/webp',
+      cacheControl: 'public, max-age=31536000'
+    });
+    const url = await getDownloadURL(refObj);
+    return { url, path: `public/menu-images/${fileName}` };
+  },
+
+  async deleteDishImage(url) {
+    if (!ensureInitialized() || !storageClient || !auth?.currentUser || currentAuthState.role !== 'owner' || currentAuthState.isAnonymous) {
+      return { deleted: false };
+    }
+    const text = String(url || '').trim();
+    if (!text.startsWith('https://firebasestorage.googleapis.com/')) {
+      return { deleted: false };
+    }
+    try {
+      const refObj = storageRef(storageClient, text);
+      await deleteObject(refObj);
+      return { deleted: true };
+    } catch (_err) {
+      return { deleted: false };
+    }
+  },
+
+  async appendMenuAuditLog(auditEntry) {
+    if (!ensureInitialized() || !db || !auth?.currentUser || currentAuthState.role !== 'owner' || currentAuthState.isAnonymous || !auditEntry) {
+      return { synced: false };
+    }
+    const logId = String(auditEntry.id || `MLOG-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`);
+    try {
+      await setDoc(
+        doc(db, 'menuAuditLogs', logId),
+        stripUndefinedFields({
+          id: logId,
+          action: String(auditEntry.action || 'menu_update').slice(0, 60),
+          summary: String(auditEntry.summary || 'Menu catalog updated').slice(0, 240),
+          affectedCount: Math.max(0, Math.min(500, Math.round(Number(auditEntry.affectedCount || 0)))),
+          actorUid: auth.currentUser.uid,
+          actorEmail: String(auth.currentUser.email || '').slice(0, 160),
+          createdAt: Number(auditEntry.createdAt || Date.now()),
+          serverCreatedAt: serverTimestamp()
+        })
+      );
+      return { synced: true, id: logId };
+    } catch (_err) {
+      return { synced: false };
+    }
+  },
+
+  async saveDishOverride(dishId, payload, auditEntry = null) {
+    if (!ensureInitialized() || !db || !auth?.currentUser || currentAuthState.role !== 'owner' || currentAuthState.isAnonymous) {
+      throw new Error('Verified Owner sign-in is required to edit menu items.');
+    }
+    const cleanId = String(dishId || '').trim();
+    if (!/^[a-zA-Z0-9_-]{2,40}$/.test(cleanId)) {
+      throw new Error('Invalid dish ID.');
+    }
+    const docPayload = stripUndefinedFields({
+      id: cleanId,
+      name: String(payload.name || '').trim().slice(0, 120),
+      nameHi: String(payload.nameHi || '').trim().slice(0, 120),
+      category: String(payload.category || '').trim().slice(0, 80),
+      description: String(payload.description || '').trim().slice(0, 320),
+      descriptionHi: String(payload.descriptionHi || '').trim().slice(0, 320),
+      regularPrice: payload.regularPrice !== undefined && payload.regularPrice !== null ? Number(payload.regularPrice) : null,
+      price: payload.price !== undefined && payload.price !== null ? Number(payload.price) : null,
+      offerPrice: payload.offerPrice !== undefined && payload.offerPrice !== null ? Number(payload.offerPrice) : null,
+      priceType: payload.priceType === 'MRP' ? 'MRP' : 'fixed',
+      isActive: payload.isActive !== false,
+      inStock: payload.inStock !== false,
+      vegLabel: String(payload.vegLabel || 'Pure Veg').trim().slice(0, 40),
+      portionSize: String(payload.portionSize || '').trim().slice(0, 60),
+      prepMinutes: Number.isFinite(Number(payload.prepMinutes)) ? Math.max(1, Math.min(240, Math.round(Number(payload.prepMinutes)))) : 15,
+      isBestseller: Boolean(payload.isBestseller),
+      isFeatured: Boolean(payload.isFeatured),
+      specialTags: Array.isArray(payload.specialTags) ? payload.specialTags.slice(0, 10).map(t => String(t).slice(0, 40)) : [],
+      imageUrl: payload.imageUrl ? String(payload.imageUrl).trim().slice(0, 500) : '',
+      imageSha256: /^[a-fA-F0-9]{64}$/.test(String(payload.imageSha256 || '').trim()) ? String(payload.imageSha256).trim().toLowerCase() : '',
+      galleryImages: Array.isArray(payload.galleryImages) ? payload.galleryImages.slice(0, 6).map(u => String(u).trim().slice(0, 500)).filter(Boolean) : [],
+      updatedByUid: auth.currentUser.uid,
+      updatedAt: serverTimestamp()
+    });
+
+    try {
+      await setDoc(doc(db, 'menuCatalog', cleanId), docPayload);
+      if (auditEntry) {
+        await this.appendMenuAuditLog(auditEntry);
+      }
+      return { synced: true, id: cleanId };
+    } catch (err) {
+      handleFirestoreError(err, OperationType.WRITE, `menuCatalog/${cleanId}`);
+    }
+  },
+
+  async bulkSaveMenuCatalog(dishOverridesList, backupSnapshot = null, auditEntry = null) {
+    if (!ensureInitialized() || !db || !auth?.currentUser || currentAuthState.role !== 'owner' || currentAuthState.isAnonymous) {
+      throw new Error('Verified Owner sign-in is required for bulk menu updates.');
+    }
+    try {
+      if (backupSnapshot && backupSnapshot.id) {
+        await setDoc(
+          doc(db, 'menuBackups', String(backupSnapshot.id)),
+          stripUndefinedFields({
+            id: String(backupSnapshot.id),
+            label: String(backupSnapshot.label || 'Automatic Backup').slice(0, 120),
+            dishCount: Math.max(1, Math.round(Number(backupSnapshot.dishCount || 181))),
+            overrideCount: Math.max(0, Math.round(Number(backupSnapshot.overrideCount || 0))),
+            overridesJson: String(backupSnapshot.overridesJson || '{}'),
+            createdByUid: auth.currentUser.uid,
+            createdByEmail: String(auth.currentUser.email || '').slice(0, 160),
+            createdAt: Number(backupSnapshot.createdAt || Date.now()),
+            serverCreatedAt: serverTimestamp()
+          })
+        );
+      }
+
+      const items = Array.isArray(dishOverridesList) ? dishOverridesList : [];
+      for (let i = 0; i < items.length; i += 400) {
+        const chunk = items.slice(i, i + 400);
+        const batch = writeBatch(db);
+        for (const entry of chunk) {
+          const cleanId = String(entry.id || '').trim();
+          if (!/^[a-zA-Z0-9_-]{2,40}$/.test(cleanId)) continue;
+          const cleanDoc = stripUndefinedFields({
+            id: cleanId,
+            name: String(entry.name || '').trim().slice(0, 120),
+            nameHi: String(entry.nameHi || '').trim().slice(0, 120),
+            category: String(entry.category || '').trim().slice(0, 80),
+            description: String(entry.description || '').trim().slice(0, 320),
+            descriptionHi: String(entry.descriptionHi || '').trim().slice(0, 320),
+            regularPrice: entry.regularPrice !== undefined && entry.regularPrice !== null ? Number(entry.regularPrice) : null,
+            price: entry.price !== undefined && entry.price !== null ? Number(entry.price) : null,
+            offerPrice: entry.offerPrice !== undefined && entry.offerPrice !== null ? Number(entry.offerPrice) : null,
+            priceType: entry.priceType === 'MRP' ? 'MRP' : 'fixed',
+            isActive: entry.isActive !== false,
+            inStock: entry.inStock !== false,
+            vegLabel: String(entry.vegLabel || 'Pure Veg').trim().slice(0, 40),
+            portionSize: String(entry.portionSize || '').trim().slice(0, 60),
+            prepMinutes: Number.isFinite(Number(entry.prepMinutes)) ? Math.max(1, Math.min(240, Math.round(Number(entry.prepMinutes)))) : 15,
+            isBestseller: Boolean(entry.isBestseller),
+            isFeatured: Boolean(entry.isFeatured),
+            specialTags: Array.isArray(entry.specialTags) ? entry.specialTags.slice(0, 10).map(t => String(t).slice(0, 40)) : [],
+            imageUrl: entry.imageUrl ? String(entry.imageUrl).trim().slice(0, 500) : '',
+            imageSha256: /^[a-fA-F0-9]{64}$/.test(String(entry.imageSha256 || '').trim()) ? String(entry.imageSha256).trim().toLowerCase() : '',
+            galleryImages: Array.isArray(entry.galleryImages) ? entry.galleryImages.slice(0, 6).map(u => String(u).trim().slice(0, 500)).filter(Boolean) : [],
+            updatedByUid: auth.currentUser.uid,
+            updatedAt: serverTimestamp()
+          });
+          batch.set(doc(db, 'menuCatalog', cleanId), cleanDoc);
+        }
+        await batch.commit();
+      }
+
+      if (auditEntry) {
+        await this.appendMenuAuditLog(auditEntry);
+      }
+      return { synced: true, count: items.length };
+    } catch (err) {
+      handleFirestoreError(err, OperationType.WRITE, 'menuCatalog/bulk');
+    }
+  },
+
+  async restoreMenuBackup(targetOverridesMap, auditEntry = null) {
+    if (!ensureInitialized() || !db || !auth?.currentUser || currentAuthState.role !== 'owner' || currentAuthState.isAnonymous) {
+      throw new Error('Verified Owner sign-in is required to restore menu backups.');
+    }
+    try {
+      const existingSnap = await getDocs(collection(db, 'menuCatalog'));
+      const targetMap = targetOverridesMap && typeof targetOverridesMap === 'object' ? targetOverridesMap : {};
+      const ops = [];
+
+      existingSnap.docs.forEach(d => {
+        if (!Object.prototype.hasOwnProperty.call(targetMap, d.id)) {
+          ops.push({ type: 'delete', id: d.id });
+        }
+      });
+
+      Object.entries(targetMap).forEach(([id, entry]) => {
+        if (!entry || typeof entry !== 'object') return;
+        ops.push({ type: 'set', id, entry });
+      });
+
+      for (let i = 0; i < ops.length; i += 400) {
+        const chunk = ops.slice(i, i + 400);
+        const batch = writeBatch(db);
+        for (const op of chunk) {
+          const ref = doc(db, 'menuCatalog', op.id);
+          if (op.type === 'delete') {
+            batch.delete(ref);
+          } else {
+            const entry = op.entry;
+            batch.set(
+              ref,
+              stripUndefinedFields({
+                id: op.id,
+                name: String(entry.name || '').trim().slice(0, 120),
+                nameHi: String(entry.nameHi || '').trim().slice(0, 120),
+                category: String(entry.category || '').trim().slice(0, 80),
+                description: String(entry.description || '').trim().slice(0, 320),
+                descriptionHi: String(entry.descriptionHi || '').trim().slice(0, 320),
+                regularPrice: entry.regularPrice !== undefined && entry.regularPrice !== null ? Number(entry.regularPrice) : null,
+                price: entry.price !== undefined && entry.price !== null ? Number(entry.price) : null,
+                offerPrice: entry.offerPrice !== undefined && entry.offerPrice !== null ? Number(entry.offerPrice) : null,
+                priceType: entry.priceType === 'MRP' ? 'MRP' : 'fixed',
+                isActive: entry.isActive !== false,
+                inStock: entry.inStock !== false,
+                vegLabel: String(entry.vegLabel || 'Pure Veg').trim().slice(0, 40),
+                portionSize: String(entry.portionSize || '').trim().slice(0, 60),
+                prepMinutes: Number.isFinite(Number(entry.prepMinutes)) ? Math.max(1, Math.min(240, Math.round(Number(entry.prepMinutes)))) : 15,
+                isBestseller: Boolean(entry.isBestseller),
+                isFeatured: Boolean(entry.isFeatured),
+                specialTags: Array.isArray(entry.specialTags) ? entry.specialTags.slice(0, 10).map(t => String(t).slice(0, 40)) : [],
+                imageUrl: entry.imageUrl ? String(entry.imageUrl).trim().slice(0, 500) : '',
+                imageSha256: /^[a-fA-F0-9]{64}$/.test(String(entry.imageSha256 || '').trim()) ? String(entry.imageSha256).trim().toLowerCase() : '',
+                galleryImages: Array.isArray(entry.galleryImages) ? entry.galleryImages.slice(0, 6).map(u => String(u).trim().slice(0, 500)).filter(Boolean) : [],
+                updatedByUid: auth.currentUser.uid,
+                updatedAt: serverTimestamp()
+              })
+            );
+          }
+        }
+        await batch.commit();
+      }
+
+      if (auditEntry) {
+        await this.appendMenuAuditLog(auditEntry);
+      }
+      return { synced: true, opsCount: ops.length };
+    } catch (err) {
+      handleFirestoreError(err, OperationType.WRITE, 'menuCatalog/restore');
+    }
+  },
+
+  async saveDailyOffer(offer, auditEntry = null) {
+    if (!ensureInitialized() || !db || !auth?.currentUser || currentAuthState.role !== 'owner' || currentAuthState.isAnonymous) {
+      throw new Error('Verified Owner sign-in is required to manage Daily Offers.');
+    }
+    const cleanId = String(offer?.id || `OFFER-${Date.now()}`).trim();
+    if (!/^[a-zA-Z0-9_-]{4,40}$/.test(cleanId)) {
+      throw new Error('Invalid offer ID.');
+    }
+    const offerRef = doc(db, 'dailyOffers', cleanId);
+    try {
+      const existing = await getDoc(offerRef);
+      const payload = stripUndefinedFields({
+        id: cleanId,
+        offerType: String(offer.offerType || "Today's Special Offer"),
+        dishId: String(offer.dishId || '').trim(),
+        dishName: String(offer.dishName || '').trim().slice(0, 120),
+        dishNameHi: String(offer.dishNameHi || '').trim().slice(0, 120),
+        category: String(offer.category || '').trim().slice(0, 80),
+        originalPrice: Number(offer.originalPrice),
+        discountType: offer.discountType === 'fixed' ? 'fixed' : 'percent',
+        discountValue: Number(offer.discountValue),
+        offerPrice: Number(offer.offerPrice),
+        discountPercent: Math.max(1, Math.min(95, Math.round(Number(offer.discountPercent || 1)))),
+        promoNote: String(offer.promoNote || '').trim().slice(0, 180),
+        promoNoteHi: String(offer.promoNoteHi || '').trim().slice(0, 180),
+        imageUrl: offer.imageUrl ? String(offer.imageUrl).trim().slice(0, 500) : '',
+        startAt: Math.round(Number(offer.startAt)),
+        expiresAt: Math.round(Number(offer.expiresAt)),
+        maxQty: Math.max(1, Math.min(10000, Math.round(Number(offer.maxQty || 1)))),
+        remainingQty: Math.max(0, Math.min(10000, Math.round(Number(offer.remainingQty ?? offer.maxQty ?? 1)))),
+        active: Boolean(offer.active),
+        createdByUid: auth.currentUser.uid,
+        createdAt: existing.exists() ? existing.data().createdAt : serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      await setDoc(offerRef, payload);
+      if (auditEntry) {
+        await this.appendMenuAuditLog(auditEntry);
+      }
+      return { synced: true, id: cleanId };
+    } catch (err) {
+      handleFirestoreError(err, OperationType.WRITE, `dailyOffers/${cleanId}`);
+    }
+  },
+
+  async deleteDailyOffer(offerId, auditEntry = null) {
+    if (!ensureInitialized() || !db || !auth?.currentUser || currentAuthState.role !== 'owner' || currentAuthState.isAnonymous) {
+      throw new Error('Verified Owner sign-in is required to delete Daily Offers.');
+    }
+    const cleanId = String(offerId || '').trim();
+    if (!/^[a-zA-Z0-9_-]{4,40}$/.test(cleanId)) {
+      throw new Error('Invalid offer ID.');
+    }
+    try {
+      await deleteDoc(doc(db, 'dailyOffers', cleanId));
+      if (auditEntry) {
+        await this.appendMenuAuditLog(auditEntry);
+      }
+      return { synced: true, id: cleanId };
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, `dailyOffers/${cleanId}`);
+    }
   }
 };
 

@@ -14,6 +14,73 @@ function cleanString(value, maxLen = 300) {
     .slice(0, maxLen);
 }
 
+function isOfferActiveForServer(offer, nowMs = Date.now()) {
+  if (!offer || typeof offer !== 'object') return false;
+  if (offer.active !== true) return false;
+  const startAt = Number(offer.startAt || 0);
+  const expiresAt = Number(offer.expiresAt || 0);
+  const remaining = offer.remainingQty === undefined || offer.remainingQty === null ? 1 : Number(offer.remainingQty);
+  return startAt > 0 && expiresAt > startAt && nowMs >= startAt && nowMs < expiresAt && remaining > 0;
+}
+
+function mergeMenuWithOverridesAndOffers(baseItems, overridesListOrMap = [], offersList = [], nowMs = Date.now()) {
+  const overrideMap = overridesListOrMap instanceof Map
+    ? overridesListOrMap
+    : new Map(
+        (Array.isArray(overridesListOrMap) ? overridesListOrMap : Object.values(overridesListOrMap || {}))
+          .filter(Boolean)
+          .map(ov => [ov.id, ov])
+      );
+
+  const bestOfferByDish = new Map();
+  for (const offer of Array.isArray(offersList) ? offersList : []) {
+    if (!isOfferActiveForServer(offer, nowMs)) continue;
+    const dishId = cleanString(offer.dishId, 40);
+    if (!dishId) continue;
+    const offerPrice = Number(offer.offerPrice);
+    if (!Number.isFinite(offerPrice) || offerPrice <= 0) continue;
+    const existing = bestOfferByDish.get(dishId);
+    if (!existing || offerPrice < Number(existing.offerPrice)) {
+      bestOfferByDish.set(dishId, offer);
+    }
+  }
+
+  return (Array.isArray(baseItems) ? baseItems : []).map(base => {
+    const ov = overrideMap.get(base.id) || {};
+    const priceType = ov.priceType === 'MRP' || base.priceType === 'MRP' ? (ov.priceType || base.priceType) : 'fixed';
+    const baseSelling = ov.price !== undefined && ov.price !== null
+      ? Number(ov.price)
+      : (base.price !== null && base.price !== undefined ? Number(base.price) : null);
+    const dishOfferPrice = ov.offerPrice !== undefined && ov.offerPrice !== null && Number(ov.offerPrice) > 0
+      ? Number(ov.offerPrice)
+      : null;
+    const activeDaily = bestOfferByDish.get(base.id) || null;
+
+    let effectivePrice = baseSelling;
+    if (priceType === 'fixed' && baseSelling !== null) {
+      if (dishOfferPrice !== null && dishOfferPrice < baseSelling) {
+        effectivePrice = dishOfferPrice;
+      }
+      if (activeDaily && Number(activeDaily.offerPrice) > 0 && Number(activeDaily.offerPrice) < (effectivePrice ?? baseSelling)) {
+        effectivePrice = Number(activeDaily.offerPrice);
+      }
+    } else if (priceType === 'MRP') {
+      effectivePrice = null;
+    }
+
+    return {
+      ...base,
+      name: cleanString(ov.name || base.name, 120) || base.name,
+      category: cleanString(ov.category || base.category, 80) || base.category,
+      priceType,
+      price: effectivePrice,
+      isActive: ov.isActive !== false,
+      inStock: ov.inStock !== false,
+      appliedOfferId: activeDaily ? activeDaily.id : null
+    };
+  });
+}
+
 function validateAndPriceOrder(payload, menuItems, options = {}) {
   if (!payload || typeof payload !== 'object') {
     throw new Error('Order payload is required.');
@@ -21,6 +88,10 @@ function validateAndPriceOrder(payload, menuItems, options = {}) {
   if (!Array.isArray(menuItems) || menuItems.length === 0) {
     throw new Error('Authoritative menu catalog is unavailable.');
   }
+
+  const effectiveCatalog = (options.menuOverrides || options.dailyOffers)
+    ? mergeMenuWithOverridesAndOffers(menuItems, options.menuOverrides || [], options.dailyOffers || [], options.nowMs || Date.now())
+    : menuItems;
 
   const taxPercent = Math.min(28, Math.max(0, Number(options.taxPercent || 0)));
   const uid = options.uid ? String(options.uid) : null;
@@ -34,6 +105,16 @@ function validateAndPriceOrder(payload, menuItems, options = {}) {
   const phone = cleanString(payload.phone, 20);
   if (!/^[6-9]\d{9}$/.test(phone)) {
     throw new Error('A valid 10-digit Indian mobile number starting with 6-9 is required.');
+  }
+
+  const rawWaPhone = cleanString(payload.whatsappPhone, 20);
+  const whatsappOptIn = payload.whatsappOptIn !== false;
+  let whatsappPhone = phone;
+  if (rawWaPhone) {
+    if (!/^[6-9]\d{9}$/.test(rawWaPhone)) {
+      throw new Error('A valid 10-digit Indian WhatsApp mobile number starting with 6-9 is required.');
+    }
+    whatsappPhone = rawWaPhone;
   }
 
   const orderType = cleanString(payload.orderType, 40);
@@ -63,7 +144,7 @@ function validateAndPriceOrder(payload, menuItems, options = {}) {
     throw new Error('Order must contain between 1 and 60 line items.');
   }
 
-  const catalogMap = new Map(menuItems.map(item => [item.id, item]));
+  const catalogMap = new Map(effectiveCatalog.map(item => [item.id, item]));
   const mergedQty = new Map();
 
   for (const entry of rawItems) {
@@ -74,6 +155,9 @@ function validateAndPriceOrder(payload, menuItems, options = {}) {
     const catalogItem = catalogMap.get(id);
     if (!catalogItem) {
       throw new Error(`Unknown menu dish referenced: ${id || '(empty)'}`);
+    }
+    if (catalogItem.isActive === false || catalogItem.inStock === false) {
+      throw new Error(`${catalogItem.name} is currently unavailable.`);
     }
     const qty = Number(entry.qty);
     if (!Number.isInteger(qty) || qty < 1 || qty > 99) {
@@ -138,6 +222,8 @@ function validateAndPriceOrder(payload, menuItems, options = {}) {
     tableLabel: tableNumber ? `Table ${tableNumber}` : orderType,
     guest,
     phone,
+    whatsappPhone,
+    whatsappOptIn,
     address,
     landmark,
     notes,
@@ -199,6 +285,8 @@ function buildMergedStaffClaims(existingClaims, role) {
 module.exports = {
   ALLOWED_ORDER_TYPES,
   STAFF_ROLES,
+  isOfferActiveForServer,
+  mergeMenuWithOverridesAndOffers,
   validateAndPriceOrder,
   validateStaffRoleAssignment,
   buildMergedStaffClaims

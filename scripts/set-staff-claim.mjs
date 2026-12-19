@@ -196,6 +196,8 @@ async function loadFirebaseAdmin() {
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const repoRoot = path.resolve(__dirname, '..');
   const candidateRequires = [
+    createRequire(path.join(process.cwd(), 'package.json')),
+    createRequire(path.join(__dirname, 'package.json')),
     createRequire(path.join(repoRoot, 'package.json')),
     createRequire(path.join(repoRoot, 'functions', 'package.json'))
   ];
