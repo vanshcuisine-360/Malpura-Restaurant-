@@ -5,8 +5,8 @@ Upgraded in-place inside `businesses/vansh-cuisine-360-v4/` for GitHub Pages (`w
 ## Preserved Baseline
 - Exact `menu-data.json` (27 categories, 181 dishes, 178 fixed-price items, 3 MRP items, 6 owner-verification flags) — byte-for-byte identical to V3.
 - Branding, Royal Black & Champagne Gold signature aesthetic, all 5 themes, WhatsApp Ordering & Support (`https://wa.me/919368576483` / `+91 93685 76483`), and Voice / Call helpline (`tel:+918104689152` / `+91 81046 89152`).
-- Responsive HD WebP food & hospitality photography (58 unique verified pure-veg dish WebP pairs plus category fallback assets covering all 27 menu categories and 181 dishes), with lightweight idle + navigation image preloading.
-- Bilingual Hindi/English interface, SEO metadata (`robots.txt`, `sitemap.xml`, `Schema.org Restaurant` JSON-LD), and offline-ready PWA service worker (`service-worker.js`, cache namespace `vansh-cuisine-360-v4-2026-12-19-v4-prod-27`).
+- Responsive HD WebP food & hospitality photography (104 unique verified pure-veg dish WebP pairs plus category fallback assets covering all 27 menu categories and 181 dishes), with lightweight idle + navigation image preloading.
+- Bilingual Hindi/English interface, SEO metadata (`robots.txt`, `sitemap.xml`, `Schema.org Restaurant` JSON-LD), and offline-ready PWA service worker (`service-worker.js`, cache namespace `vansh-cuisine-360-v4-2026-12-19-v4-prod-31`).
 
 ## Production Upgrade Highlights
 1. **Customer Authentication, Password Reset & Guest Checkout**: Customers can register, sign in via Email/Password or Google Sign-In, reset forgotten passwords (`#custForgotPwdBtn`), or order seamlessly as Guests (isolated via Firebase Anonymous Auth when enabled). Authenticated customers see real-time updates for *only* their own orders (`customerUid == request.auth.uid`).

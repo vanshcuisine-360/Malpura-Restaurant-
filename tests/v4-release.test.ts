@@ -1771,9 +1771,9 @@ test('181-dish unique food image audit engine, duplicate prevention, manifest, b
     'dish-151'
   );
 
-  // 5. Verify exact live free-mode progress (58 / 181 unique WebP pairs on disk, 0 duplicate hashes)
+  // 5. Verify exact live free-mode progress (104 / 181 unique WebP pairs on disk, 0 duplicate hashes)
   const readyEntries = Object.values(manifestData.dishes || {}).filter((e: any) => e && e.ready);
-  assert.equal(readyEntries.length, 58);
+  assert.equal(readyEntries.length, 104);
   for (const entry of readyEntries as any[]) {
     const fullDisk = path.join(V4_DIR, 'assets', 'images', 'dishes', entry.filename);
     const smDisk = path.join(V4_DIR, 'assets', 'images', 'dishes', entry.filenameSm);
@@ -1789,8 +1789,8 @@ test('181-dish unique food image audit engine, duplicate prevention, manifest, b
 
     const liveCoverage = core.computeUniqueImageCoverage(items, manifestData, {});
     assert.equal(liveCoverage.total, 181);
-    assert.equal(liveCoverage.uniqueReadyCount, 58);
-    assert.equal(liveCoverage.pendingCount, 123);
+    assert.equal(liveCoverage.uniqueReadyCount, 104);
+    assert.equal(liveCoverage.pendingCount, 77);
 
     const livePbmVis = core.getDishVisual({ id: 'dish-151', name: 'Paneer Butter Masala', category: 'Indian Food' });
     assert.equal(livePbmVis.src, './assets/images/dishes/indian_food_paneer_butter_masala_unique.webp');
@@ -1929,8 +1929,27 @@ test('Owner live-tracking console, actionable permission banner, mobile header w
   assert.match(storageRules, /request\.auth\.token\.role\s*==\s*'owner'/);
   const swSource = fs.readFileSync(path.join(V4_DIR, 'service-worker.js'), 'utf8');
   assert.match(swSource, /const PREFIX = 'vansh-cuisine-360-v4-';/);
-  assert.match(swSource, /2026-12-19-v4-prod-27/);
+  assert.match(swSource, /2026-12-19-v4-prod-31/);
   assert.match(swSource, /vansh-cuisine-360-v3-/);
+  assert.match(v4AppJs, /function\s+generateOrderIdSuffix\(/);
+  assert.match(v4AppJs, /idSuffix:\s*generateOrderIdSuffix\(/);
+  assert.match(v4FirebaseJs, /reason:\s*'requires_cloud_function'/);
+  const menuItems = core.normalizeMenuData(JSON.parse(v4MenuBuf.toString('utf8'))).items;
+  const suffixedOrder = core.createOrderRecord({
+    cartObj: { [menuItems[0].id]: 1 },
+    items: menuItems,
+    customer: {
+      name: 'Collision Safe Guest',
+      phone: '9876543210',
+      orderType: 'Home Delivery',
+      address: 'Malpura Agra'
+    },
+    now: 1700000000000,
+    seq: 1005,
+    idSuffix: 'A7K2'
+  });
+  assert.equal(suffixedOrder.id, 'VC-1005-A7K2');
+  assert.equal(suffixedOrder.clientRequestId, 'REQ-VC-1005-A7K2-1700000000000');
 });
 
 

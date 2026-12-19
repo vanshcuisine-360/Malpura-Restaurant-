@@ -343,34 +343,56 @@ function clearPublicSubscriptions() {
 function sanitizeOrderPayloadForFirestore(order, uid, { isAnonymous = false } = {}) {
   const hasUid = Boolean(uid);
   const isPermanentCustomer = hasUid && !isAnonymous;
+  const rawTable = Number(order.tableNumber);
+  const safeOrderType = String(order.orderType || 'Home Delivery');
+  const tableNumber =
+    safeOrderType === 'Dine-in / Table Service' && Number.isInteger(rawTable) && rawTable >= 1 && rawTable <= 12
+      ? rawTable
+      : null;
+  const cleanGuest = String(order.guest || 'Guest').trim().slice(0, 80);
+  const cleanPhone = String(order.phone || '').trim().slice(0, 20);
+  const cleanWhatsapp = String(order.whatsappPhone || order.phone || '').trim().slice(0, 20);
+  const cleanAddress = safeOrderType === 'Home Delivery' ? String(order.address || '').trim().slice(0, 300) : '';
+  const sanitizedItems = (Array.isArray(order.items) ? order.items : []).slice(0, 60).map(it => {
+    const qty = Math.min(100, Math.max(1, Math.round(Number(it.qty || 1))));
+    const isMrp = it.priceType === 'MRP';
+    const price = isMrp || it.price === null || it.price === undefined ? null : Number(it.price);
+    const lineTotal = isMrp || price === null ? null : Number((price * qty).toFixed(2));
+    return {
+      id: String(it.id || '').trim(),
+      name: String(it.name || '').trim().slice(0, 100),
+      category: String(it.category || '').trim().slice(0, 60),
+      qty,
+      price,
+      priceType: isMrp ? 'MRP' : 'fixed',
+      lineTotal
+    };
+  });
+  const computedUnits = sanitizedItems.reduce((sum, it) => sum + it.qty, 0);
+  const computedSubtotal = sanitizedItems.reduce(
+    (sum, it) => sum + (it.priceType === 'fixed' && it.lineTotal !== null ? it.lineTotal : 0),
+    0
+  );
   return {
-    id: String(order.id),
-    clientRequestId: String(order.clientRequestId || order.id),
+    id: String(order.id).trim(),
+    clientRequestId: String(order.clientRequestId || order.id).trim().slice(0, 80),
     customerUid: hasUid ? String(uid) : null,
     isGuest: !isPermanentCustomer,
-    orderType: String(order.orderType || 'Home Delivery'),
-    tableNumber: Number.isInteger(order.tableNumber) ? order.tableNumber : null,
-    tableLabel: String(order.tableLabel || order.orderType || 'Home Delivery'),
-    guest: String(order.guest || 'Guest').slice(0, 80),
-    phone: String(order.phone || '').slice(0, 20),
-    whatsappPhone: String(order.whatsappPhone || order.phone || '').slice(0, 20),
+    orderType: safeOrderType,
+    tableNumber,
+    tableLabel: String(order.tableLabel || safeOrderType).trim().slice(0, 40),
+    guest: cleanGuest.length >= 2 ? cleanGuest : 'Guest',
+    phone: cleanPhone,
+    whatsappPhone: cleanWhatsapp,
     whatsappOptIn: order.whatsappOptIn !== false,
-    address: String(order.address || '').slice(0, 300),
-    landmark: String(order.landmark || '').slice(0, 120),
-    notes: String(order.notes || '').slice(0, 300),
-    items: (Array.isArray(order.items) ? order.items : []).slice(0, 60).map(it => ({
-      id: String(it.id || ''),
-      name: String(it.name || '').slice(0, 100),
-      category: String(it.category || '').slice(0, 60),
-      qty: Math.max(1, Number(it.qty || 1)),
-      price: it.price === null || it.price === undefined ? null : Number(it.price),
-      priceType: it.priceType === 'MRP' ? 'MRP' : 'fixed',
-      lineTotal: it.lineTotal === null || it.lineTotal === undefined ? null : Number(it.lineTotal)
-    })),
-    units: Math.max(1, Number(order.units || 1)),
-    subtotal: Math.max(0, Number(order.subtotal || 0)),
-    mrpUnits: Math.max(0, Number(order.mrpUnits || 0)),
-    estimatedMinutes: Math.min(120, Math.max(5, Number(order.estimatedMinutes || 15))),
+    address: cleanAddress,
+    landmark: safeOrderType === 'Home Delivery' ? String(order.landmark || '').trim().slice(0, 120) : '',
+    notes: String(order.notes || '').trim().slice(0, 300),
+    items: sanitizedItems,
+    units: Math.min(200, Math.max(1, Math.round(Number(computedUnits || order.units || 1)))),
+    subtotal: Math.max(0, Number(computedSubtotal.toFixed(2))),
+    mrpUnits: Math.min(100, Math.max(0, Math.round(Number(order.mrpUnits || 0)))),
+    estimatedMinutes: Math.min(120, Math.max(5, Math.round(Number(order.estimatedMinutes || 15)))),
     status: 'received',
     paymentStatus: 'Pending',
     paymentMethod: 'Pending',
@@ -699,17 +721,25 @@ const bridge = {
     const isAnonymous = Boolean(auth?.currentUser?.isAnonymous);
     const payload = sanitizeOrderPayloadForFirestore(order, uid, { isAnonymous });
 
-    // For >4 distinct line items, try server-side Cloud Function validation first (overcomes CEL loop caps)
-    if (functionsClient && Array.isArray(payload.items) && payload.items.length > 4) {
-      try {
-        const submitFn = httpsCallable(functionsClient, 'submitOrder');
-        const fnRes = await submitFn(payload);
-        if (fnRes?.data?.ok) {
-          return { synced: true, id: payload.id, customerUid: payload.customerUid, isGuest: payload.isGuest, via: 'cloud-function' };
+    // For >4 distinct line items, route through server-side Cloud Function (firestore.rules caps direct creates at <= 4 items).
+    if (Array.isArray(payload.items) && payload.items.length > 4) {
+      if (functionsClient) {
+        try {
+          const submitFn = httpsCallable(functionsClient, 'submitOrder');
+          const fnRes = await submitFn(payload);
+          if (fnRes?.data?.ok) {
+            return { synced: true, id: payload.id, customerUid: payload.customerUid, isGuest: payload.isGuest, via: 'cloud-function' };
+          }
+        } catch (_fnErr) {
+          // Cloud Function may not be deployed yet on Spark plan; avoid guaranteed rule-rejected direct setDoc.
         }
-      } catch (_fnErr) {
-        // Fall back to direct Firestore write attempt if Cloud Function is not deployed yet
       }
+      return {
+        synced: false,
+        reason: 'requires_cloud_function',
+        id: payload.id,
+        itemCount: payload.items.length
+      };
     }
 
     try {

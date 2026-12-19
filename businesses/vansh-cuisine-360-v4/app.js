@@ -615,7 +615,20 @@ function computeBillBreakdown({ items = [], subtotalOverride = null, discount = 
   };
 }
 
-function createOrderRecord({ cartObj, items, customer = {}, now = Date.now(), seq = 1001, taxPercent = 0 }) {
+function generateOrderIdSuffix(now = Date.now()) {
+  const timePart = Math.abs(Math.floor(Number(now) || Date.now())).toString(36).slice(-2).toUpperCase().padStart(2, '0');
+  let randPart = '';
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    const bytes = new Uint8Array(2);
+    crypto.getRandomValues(bytes);
+    randPart = Array.from(bytes, b => (b % 36).toString(36).toUpperCase()).join('');
+  } else {
+    randPart = Math.random().toString(36).slice(2, 4).toUpperCase().padEnd(2, '0');
+  }
+  return `${timePart}${randPart}`.replace(/[^A-Z0-9]/g, '0').slice(0, 4);
+}
+
+function createOrderRecord({ cartObj, items, customer = {}, now = Date.now(), seq = 1001, taxPercent = 0, idSuffix = '' }) {
   const totals = computeCartTotals(cartObj, items);
   if (!totals.units) {
     throw new Error('Cannot create order from an empty cart');
@@ -632,8 +645,9 @@ function createOrderRecord({ cartObj, items, customer = {}, now = Date.now(), se
     throw new Error('Valid table number (1–12) is required for dine-in orders');
   }
 
-  const orderId = `VC-${seq}`;
-  const clientRequestId = `REQ-${seq}-${now}`;
+  const cleanSuffix = String(idSuffix || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 8);
+  const orderId = cleanSuffix ? `VC-${seq}-${cleanSuffix}` : `VC-${seq}`;
+  const clientRequestId = `REQ-${orderId}-${now}`;
   const orderItems = totals.lines.map(({ item, qty, lineTotal }) => ({
     id: item.id,
     name: item.name,
@@ -6263,13 +6277,15 @@ async function submitOrder(e) {
       instructions: $('instructions').value
     };
 
+    const nowTs = Date.now();
     const order = createOrderRecord({
       cartObj: cart,
       items: menuData.items,
       customer,
-      now: Date.now(),
+      now: nowTs,
       seq: nextOrderSeq(),
-      taxPercent: Number(restaurantSettings.taxPercent || 0)
+      taxPercent: Number(restaurantSettings.taxPercent || 0),
+      idSuffix: generateOrderIdSuffix(nowTs)
     });
 
     lastOrder = order.whatsappText;
@@ -6283,10 +6299,23 @@ async function submitOrder(e) {
     let cloudNote = '';
     if (window.VC360Firebase && window.VC360Firebase.isReady()) {
       try {
-        await window.VC360Firebase.submitOrderRequest(order);
-        cloudNote = ' · Synced to cloud';
-      } catch {
-        cloudNote = ' · Saved locally (awaiting cloud sync)';
+        const syncRes = await window.VC360Firebase.submitOrderRequest(order);
+        if (syncRes && syncRes.synced) {
+          cloudNote = ' · Synced to cloud';
+        } else if (syncRes && syncRes.reason === 'requires_cloud_function') {
+          cloudNote = ' · Saved locally (>4 items — share via WhatsApp or deploy submitOrder Cloud Function)';
+        } else {
+          cloudNote = ' · Saved locally (awaiting cloud sync)';
+        }
+      } catch (syncErr) {
+        const errCode = syncErr && syncErr.code ? String(syncErr.code) : '';
+        cloudNote =
+          errCode === 'permission-denied'
+            ? ' · Saved locally (cloud sync blocked — check Firestore rules deployment)'
+            : ' · Saved locally (awaiting cloud sync)';
+        if (errCode === 'permission-denied' && ownerAuthState && ownerAuthState.isStaff) {
+          showOwnerRulesBanner(syncErr, `orderRequests/${order.id}`);
+        }
       }
     }
 

@@ -852,11 +852,13 @@
       "storagePath": "public/menu-images/dishes/sandwich_tandoori_paneer_sandwich_unique.webp",
       "fallbackSrc": "./assets/images/cat-sandwich.webp",
       "fallbackSrcSm": "./assets/images/cat-sandwich-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "21d656f15e04cab3c3f915409b8e8ebbb5a01ff3623390c2743831a056f7bb20",
+      "dhash": "99a5ce1353521e37",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Tandoori Paneer Sandwich\" (Sandwich), 100% pure vegetarian. Presentation: stacked triangle grilled sandwich layers showing melted cheese, crisp vegetables, and mint chutney dip on black ceramic plate. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Tandoori Paneer Sandwich\" (Sandwich), 100% pure vegetarian. Presentation: stacked triangle grilled sandwich layers showing melted cheese, crisp vegetables, and mint chutney dip on black ceramic plate. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-46": {
       "id": "dish-46",
@@ -869,11 +871,13 @@
       "storagePath": "public/menu-images/dishes/sandwich_tandoori_paneer_cheese_sandwich_unique.webp",
       "fallbackSrc": "./assets/images/cat-sandwich.webp",
       "fallbackSrcSm": "./assets/images/cat-sandwich-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "77b53bee2f0282836613225fee3ec2af3d62baa115bad8e4faa762070c9108bd",
+      "dhash": "a59d9e97bbe3d6f8",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Tandoori Paneer Cheese Sandwich\" (Sandwich), 100% pure vegetarian. Presentation: stacked triangle grilled sandwich layers showing melted cheese, crisp vegetables, and mint chutney dip on black ceramic plate. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Tandoori Paneer Cheese Sandwich\" (Sandwich), 100% pure vegetarian. Presentation: stacked triangle grilled sandwich layers showing melted cheese, crisp vegetables, and mint chutney dip on black ceramic plate. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-47": {
       "id": "dish-47",
@@ -886,11 +890,13 @@
       "storagePath": "public/menu-images/dishes/sandwich_vc_special_double_decker_s_sandwich_unique.webp",
       "fallbackSrc": "./assets/images/cat-sandwich.webp",
       "fallbackSrcSm": "./assets/images/cat-sandwich-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "21c1ae623bcd547cdcee69c5d1c2df0c090bea9f54758d90dd361cfa39553ccb",
+      "dhash": "2c26973d0fb9f3e8",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"VC Special Double Decker's Sandwich\" (Sandwich), 100% pure vegetarian. Presentation: stacked triangle grilled sandwich layers showing melted cheese, crisp vegetables, and mint chutney dip on black ceramic plate. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"VC Special Double Decker's Sandwich\" (Sandwich), 100% pure vegetarian. Presentation: stacked triangle grilled sandwich layers showing melted cheese, crisp vegetables, and mint chutney dip on black ceramic plate. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-48": {
       "id": "dish-48",
@@ -903,11 +909,13 @@
       "storagePath": "public/menu-images/dishes/soup_cream_of_tomato_unique.webp",
       "fallbackSrc": "./assets/images/cat-soup.webp",
       "fallbackSrcSm": "./assets/images/cat-soup-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "8ac22c7dccd98139dfdba8b9cedef453a03773ab1e3b609cedf810115f1b219b",
+      "dhash": "55734b9797c9e9d0",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Cream of Tomato\" (Soup), 100% pure vegetarian. Presentation: steaming hot in a deep dark stoneware soup bowl with natural swirl garnish and soup spoon on the side. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Cream of Tomato\" (Soup), 100% pure vegetarian. Presentation: steaming hot in a deep dark stoneware soup bowl with natural swirl garnish and soup spoon on the side. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-49": {
       "id": "dish-49",
@@ -920,11 +928,13 @@
       "storagePath": "public/menu-images/dishes/soup_manchow_unique.webp",
       "fallbackSrc": "./assets/images/cat-soup.webp",
       "fallbackSrcSm": "./assets/images/cat-soup-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "010d8a7fb2c776cd3729871879a748bc5da8d1e6db08927da00c19c951acf7f9",
+      "dhash": "252e6bd93b7cf1f0",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Manchow\" (Soup), 100% pure vegetarian. Presentation: steaming hot in a deep dark stoneware soup bowl with natural swirl garnish and soup spoon on the side. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Manchow\" (Soup), 100% pure vegetarian. Presentation: steaming hot in a deep dark stoneware soup bowl with natural swirl garnish and soup spoon on the side. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-50": {
       "id": "dish-50",
@@ -937,11 +947,13 @@
       "storagePath": "public/menu-images/dishes/soup_sweet_corn_unique.webp",
       "fallbackSrc": "./assets/images/cat-soup.webp",
       "fallbackSrcSm": "./assets/images/cat-soup-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "4f9a4f5155f7b607d0392a6332bd61662ac6b716dbbed6fe4914ed351647376a",
+      "dhash": "cdbd31cb1eacb06c",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Sweet Corn\" (Soup), 100% pure vegetarian. Presentation: steaming hot in a deep dark stoneware soup bowl with natural swirl garnish and soup spoon on the side. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Sweet Corn\" (Soup), 100% pure vegetarian. Presentation: steaming hot in a deep dark stoneware soup bowl with natural swirl garnish and soup spoon on the side. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-51": {
       "id": "dish-51",
@@ -954,11 +966,13 @@
       "storagePath": "public/menu-images/dishes/soup_veg_clear_soup_unique.webp",
       "fallbackSrc": "./assets/images/cat-soup.webp",
       "fallbackSrcSm": "./assets/images/cat-soup-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "4a5673a874b96fd681874884eef762d063f4ca74b5be531b5d34c68a978bb13f",
+      "dhash": "f3732643d3d77c78",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Veg Clear Soup\" (Soup), 100% pure vegetarian. Presentation: steaming hot in a deep dark stoneware soup bowl with natural swirl garnish and soup spoon on the side. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Veg Clear Soup\" (Soup), 100% pure vegetarian. Presentation: steaming hot in a deep dark stoneware soup bowl with natural swirl garnish and soup spoon on the side. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-52": {
       "id": "dish-52",
@@ -971,11 +985,13 @@
       "storagePath": "public/menu-images/dishes/soup_lemon_coriander_soup_unique.webp",
       "fallbackSrc": "./assets/images/cat-soup.webp",
       "fallbackSrcSm": "./assets/images/cat-soup-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "74cdc5536e51cea4e730267d76cd8dbebd802aa00b36d928eff650cd44957034",
+      "dhash": "f6e63343c796fc7a",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Lemon Coriander Soup\" (Soup), 100% pure vegetarian. Presentation: steaming hot in a deep dark stoneware soup bowl with natural swirl garnish and soup spoon on the side. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Lemon Coriander Soup\" (Soup), 100% pure vegetarian. Presentation: steaming hot in a deep dark stoneware soup bowl with natural swirl garnish and soup spoon on the side. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-53": {
       "id": "dish-53",
@@ -988,11 +1004,13 @@
       "storagePath": "public/menu-images/dishes/starter_cheese_corn_balls_unique.webp",
       "fallbackSrc": "./assets/images/dish-fries-nachos.webp",
       "fallbackSrcSm": "./assets/images/dish-fries-nachos-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "062374c6e17f22abb07eb76db26190031e7afb95274f103663945aaf0d829354",
+      "dhash": "9773581dba8c6c78",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Cheese Corn Balls\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Cheese Corn Balls\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-54": {
       "id": "dish-54",
@@ -1005,11 +1023,13 @@
       "storagePath": "public/menu-images/dishes/starter_hot_cheesy_vegetable_logs_unique.webp",
       "fallbackSrc": "./assets/images/dish-fries-nachos.webp",
       "fallbackSrcSm": "./assets/images/dish-fries-nachos-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "6a0f56e630bda0c86248d797eea5b5b4642b9baa8e55c6cfe840384a258696fb",
+      "dhash": "35b31c98b62ed8f1",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Hot Cheesy Vegetable Logs\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Hot Cheesy Vegetable Logs\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-55": {
       "id": "dish-55",
@@ -1022,11 +1042,13 @@
       "storagePath": "public/menu-images/dishes/starter_cheesy_french_fries_and_wedges_unique.webp",
       "fallbackSrc": "./assets/images/dish-fries-nachos.webp",
       "fallbackSrcSm": "./assets/images/dish-fries-nachos-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "30a6fd0ee0169f7cdd683b9f97f1ab9b073c87d3df2b27cb17bdf74033643047",
+      "dhash": "33969f3e3e0e78b8",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Cheesy French Fries and Wedges\" (Starters), 100% pure vegetarian. Key visual details: crisp golden hand-cut potato fries dusted lightly with seasoning in a dark wire/ceramic basket with ketchup dip. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Cheesy French Fries and Wedges\" (Starters), 100% pure vegetarian. Key visual details: crisp golden hand-cut potato fries dusted lightly with seasoning in a dark wire/ceramic basket with ketchup dip. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-56": {
       "id": "dish-56",
@@ -1039,11 +1061,13 @@
       "storagePath": "public/menu-images/dishes/starter_classic_salted_french_fries_unique.webp",
       "fallbackSrc": "./assets/images/dish-fries-nachos.webp",
       "fallbackSrcSm": "./assets/images/dish-fries-nachos-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "b46f606dd7087003da83390271714f1eba268df1461f1aa76bb707d2a238f506",
+      "dhash": "1ccf0d0d7bb333d3",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Classic Salted French Fries\" (Starters), 100% pure vegetarian. Key visual details: crisp golden hand-cut potato fries dusted lightly with seasoning in a dark wire/ceramic basket with ketchup dip. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Classic Salted French Fries\" (Starters), 100% pure vegetarian. Key visual details: crisp golden hand-cut potato fries dusted lightly with seasoning in a dark wire/ceramic basket with ketchup dip. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-57": {
       "id": "dish-57",
@@ -1056,11 +1080,13 @@
       "storagePath": "public/menu-images/dishes/starter_herbed_potato_wedges_unique.webp",
       "fallbackSrc": "./assets/images/dish-fries-nachos.webp",
       "fallbackSrcSm": "./assets/images/dish-fries-nachos-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "75ddb1ef10d83857ee287cf0e3d5dc3d986c5492cbfff103cbfdf5979bbf606d",
+      "dhash": "d193030e2cbb9ef8",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Herbed Potato Wedges\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Herbed Potato Wedges\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-58": {
       "id": "dish-58",
@@ -1073,11 +1099,13 @@
       "storagePath": "public/menu-images/dishes/starter_nachos_with_cheese_unique.webp",
       "fallbackSrc": "./assets/images/dish-fries-nachos.webp",
       "fallbackSrcSm": "./assets/images/dish-fries-nachos-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "b42440425473301ff77f76a60b76ba532181c9f083a6da5cb49eb29bf7c8de39",
+      "dhash": "0cbc363fa36631ce",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Nachos with Cheese\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Nachos with Cheese\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-59": {
       "id": "dish-59",
@@ -1090,11 +1118,13 @@
       "storagePath": "public/menu-images/dishes/starter_honey_chilly_potatoes_unique.webp",
       "fallbackSrc": "./assets/images/dish-manchurian-sizzler.webp",
       "fallbackSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "be8e93806454fbef6c12b0a95fa0ae8076494e057ff63ccabe3af3980f5559b0",
+      "dhash": "c963629bbbde7c38",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Honey Chilly Potatoes\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Honey Chilly Potatoes\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-60": {
       "id": "dish-60",
@@ -1107,11 +1137,13 @@
       "storagePath": "public/menu-images/dishes/starter_barbecue_paneer_satay_unique.webp",
       "fallbackSrc": "./assets/images/cat-starters.webp",
       "fallbackSrcSm": "./assets/images/cat-starters-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "59f7fae58d942f81056d3b8c0274fb8af4e966cebdeb211ca87f346646d78103",
+      "dhash": "b3295ad60daabcf1",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Barbecue Paneer Satay\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Barbecue Paneer Satay\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-61": {
       "id": "dish-61",
@@ -1124,11 +1156,13 @@
       "storagePath": "public/menu-images/dishes/starter_indo_chinese_paneer_chilly_unique.webp",
       "fallbackSrc": "./assets/images/cat-starters.webp",
       "fallbackSrcSm": "./assets/images/cat-starters-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "5032ff97e4e53bf7d8124e5124e848de311dfce4bb4cb1fc3356fc70c0cd4015",
+      "dhash": "3f2773cf9657ce74",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Indo Chinese Paneer Chilly\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Indo Chinese Paneer Chilly\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-62": {
       "id": "dish-62",
@@ -1141,11 +1175,13 @@
       "storagePath": "public/menu-images/dishes/starter_parky_parry_french_fries_unique.webp",
       "fallbackSrc": "./assets/images/dish-fries-nachos.webp",
       "fallbackSrcSm": "./assets/images/dish-fries-nachos-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "a9a8da88b0c9f05f66ac01e7d35cb8395bb850ea13c4fc721ad22a9c023b1624",
+      "dhash": "98c8ad5dccc6ccdf",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Parky Parry French Fries\" (Starters), 100% pure vegetarian. Key visual details: crisp golden hand-cut potato fries dusted lightly with seasoning in a dark wire/ceramic basket with ketchup dip. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Parky Parry French Fries\" (Starters), 100% pure vegetarian. Key visual details: crisp golden hand-cut potato fries dusted lightly with seasoning in a dark wire/ceramic basket with ketchup dip. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-63": {
       "id": "dish-63",
@@ -1158,11 +1194,13 @@
       "storagePath": "public/menu-images/dishes/starter_potato_wedges_unique.webp",
       "fallbackSrc": "./assets/images/dish-fries-nachos.webp",
       "fallbackSrcSm": "./assets/images/dish-fries-nachos-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "d63d9de643bb59cb933971e7fed9b5c21ece74ea6be2fb57625ec1d39c892ea7",
+      "dhash": "698d290e0dbcb087",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Potato Wedges\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Potato Wedges\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-64": {
       "id": "dish-64",
@@ -1175,11 +1213,13 @@
       "storagePath": "public/menu-images/dishes/starter_chilly_potatoes_unique.webp",
       "fallbackSrc": "./assets/images/dish-manchurian-sizzler.webp",
       "fallbackSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "1a13c2b3957eab757a9cc8b4d5bc1baa2683a6a9eb29d72dcb8af9eeed741a8c",
+      "dhash": "6a63494d3a7ecc71",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Chilly Potatoes\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Chilly Potatoes\" (Starters), 100% pure vegetarian. Presentation: plated appetizingly on a dark matte platter with fresh mint-coriander chutney and red onion rings. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-65": {
       "id": "dish-65",
@@ -1192,11 +1232,13 @@
       "storagePath": "public/menu-images/dishes/pav_bhaji_pav_bhaji_unique.webp",
       "fallbackSrc": "./assets/images/cat-pav-bhaji.webp",
       "fallbackSrcSm": "./assets/images/cat-pav-bhaji-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "fb6292e65df59e83efe6e5d58eb97d3b86e17d6fb2e2aa93ed571b50fe2946ed",
+      "dhash": "9b339d651792c26c",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Pav Bhaji\" (Pav Bhaji), 100% pure vegetarian. Presentation: rich butter-topped spiced bhaji in a hammered copper/dark bowl beside two golden Amul-butter toasted pav buns, chopped onion, and lemon wedge. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Pav Bhaji\" (Pav Bhaji), 100% pure vegetarian. Presentation: rich butter-topped spiced bhaji in a hammered copper/dark bowl beside two golden Amul-butter toasted pav buns, chopped onion, and lemon wedge. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-66": {
       "id": "dish-66",
@@ -1209,11 +1251,13 @@
       "storagePath": "public/menu-images/dishes/pav_bhaji_paneer_pav_bhaji_unique.webp",
       "fallbackSrc": "./assets/images/cat-pav-bhaji.webp",
       "fallbackSrcSm": "./assets/images/cat-pav-bhaji-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "bafd7f778184378174356dd11a5c6788fb22a60feba5643b553354270bdd86cd",
+      "dhash": "bbd27032d79bf061",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Paneer Pav Bhaji\" (Pav Bhaji), 100% pure vegetarian. Presentation: rich butter-topped spiced bhaji in a hammered copper/dark bowl beside two golden Amul-butter toasted pav buns, chopped onion, and lemon wedge. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Paneer Pav Bhaji\" (Pav Bhaji), 100% pure vegetarian. Presentation: rich butter-topped spiced bhaji in a hammered copper/dark bowl beside two golden Amul-butter toasted pav buns, chopped onion, and lemon wedge. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-67": {
       "id": "dish-67",
@@ -1226,11 +1270,13 @@
       "storagePath": "public/menu-images/dishes/pav_bhaji_cheese_pav_bhaji_unique.webp",
       "fallbackSrc": "./assets/images/cat-pav-bhaji.webp",
       "fallbackSrcSm": "./assets/images/cat-pav-bhaji-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "d991d41352fa29485bfa6856560a37fb17065b3b6cd3453ef30384781c4e8817",
+      "dhash": "a5ec853366e6fc7c",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Cheese Pav Bhaji\" (Pav Bhaji), 100% pure vegetarian. Presentation: rich butter-topped spiced bhaji in a hammered copper/dark bowl beside two golden Amul-butter toasted pav buns, chopped onion, and lemon wedge. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Cheese Pav Bhaji\" (Pav Bhaji), 100% pure vegetarian. Presentation: rich butter-topped spiced bhaji in a hammered copper/dark bowl beside two golden Amul-butter toasted pav buns, chopped onion, and lemon wedge. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-68": {
       "id": "dish-68",
@@ -1243,11 +1289,13 @@
       "storagePath": "public/menu-images/dishes/pav_bhaji_extra_pav_unique.webp",
       "fallbackSrc": "./assets/images/cat-pav-bhaji.webp",
       "fallbackSrcSm": "./assets/images/cat-pav-bhaji-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "651ce4a6b938606a20abe74c6492462deeb8eb624e06eb5d6d532eeee8a00849",
+      "dhash": "a3a744cf8bdcfcf9",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Extra Pav\" (Pav Bhaji), 100% pure vegetarian. Presentation: rich butter-topped spiced bhaji in a hammered copper/dark bowl beside two golden Amul-butter toasted pav buns, chopped onion, and lemon wedge. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Extra Pav\" (Pav Bhaji), 100% pure vegetarian. Presentation: rich butter-topped spiced bhaji in a hammered copper/dark bowl beside two golden Amul-butter toasted pav buns, chopped onion, and lemon wedge. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-69": {
       "id": "dish-69",
@@ -1260,11 +1308,13 @@
       "storagePath": "public/menu-images/dishes/dosa_sada_dosa_unique.webp",
       "fallbackSrc": "./assets/images/cat-dosa.webp",
       "fallbackSrcSm": "./assets/images/cat-dosa-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "f0c0bfa28b7e500aecd28f44c6580411f736a29ebdb6ae00c20c462016b086f8",
+      "dhash": "232793c71f944060",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Sada Dosa\" (Dosa), 100% pure vegetarian. Presentation: crisp golden-brown South Indian crepe rolled/folded on a traditional dark platter with steaming sambar bowl and coconut-tomato chutneys. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Sada Dosa\" (Dosa), 100% pure vegetarian. Presentation: crisp golden-brown South Indian crepe rolled/folded on a traditional dark platter with steaming sambar bowl and coconut-tomato chutneys. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-70": {
       "id": "dish-70",
@@ -1277,11 +1327,13 @@
       "storagePath": "public/menu-images/dishes/dosa_masala_dosa_unique.webp",
       "fallbackSrc": "./assets/images/cat-dosa.webp",
       "fallbackSrcSm": "./assets/images/cat-dosa-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "5083e02e4e209783118bc7ab8a5f499e7ea5da861d2a9577bd81f13e156bc9bb",
+      "dhash": "5b32a30406165ac8",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Masala Dosa\" (Dosa), 100% pure vegetarian. Presentation: crisp golden-brown South Indian crepe rolled/folded on a traditional dark platter with steaming sambar bowl and coconut-tomato chutneys. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Masala Dosa\" (Dosa), 100% pure vegetarian. Presentation: crisp golden-brown South Indian crepe rolled/folded on a traditional dark platter with steaming sambar bowl and coconut-tomato chutneys. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-71": {
       "id": "dish-71",
@@ -1294,11 +1346,13 @@
       "storagePath": "public/menu-images/dishes/dosa_paneer_dosa_unique.webp",
       "fallbackSrc": "./assets/images/cat-dosa.webp",
       "fallbackSrcSm": "./assets/images/cat-dosa-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "894d8ddfd93804720cad441684a6c6660ab6f878ad0945da1e7ce99e4da09306",
+      "dhash": "341f39284e9ed972",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Paneer Dosa\" (Dosa), 100% pure vegetarian. Presentation: crisp golden-brown South Indian crepe rolled/folded on a traditional dark platter with steaming sambar bowl and coconut-tomato chutneys. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Paneer Dosa\" (Dosa), 100% pure vegetarian. Presentation: crisp golden-brown South Indian crepe rolled/folded on a traditional dark platter with steaming sambar bowl and coconut-tomato chutneys. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-72": {
       "id": "dish-72",
@@ -1311,11 +1365,13 @@
       "storagePath": "public/menu-images/dishes/dosa_cheese_dosa_unique.webp",
       "fallbackSrc": "./assets/images/cat-dosa.webp",
       "fallbackSrcSm": "./assets/images/cat-dosa-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "8174b7a531b4154b93e1645b716e9590650932a40e13cbfb3461da3bfe5f6e7e",
+      "dhash": "495a164f1e272c03",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Cheese Dosa\" (Dosa), 100% pure vegetarian. Presentation: crisp golden-brown South Indian crepe rolled/folded on a traditional dark platter with steaming sambar bowl and coconut-tomato chutneys. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Cheese Dosa\" (Dosa), 100% pure vegetarian. Presentation: crisp golden-brown South Indian crepe rolled/folded on a traditional dark platter with steaming sambar bowl and coconut-tomato chutneys. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-73": {
       "id": "dish-73",
@@ -1328,11 +1384,13 @@
       "storagePath": "public/menu-images/dishes/main_course_chilli_baby_corn_unique.webp",
       "fallbackSrc": "./assets/images/dish-manchurian-sizzler.webp",
       "fallbackSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "93778fc4e8e078934093c94b0972391074039ac2e1785d24508b8d62e1d93983",
+      "dhash": "956d4707969e7c39",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Chilli Baby Corn\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Chilli Baby Corn\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-74": {
       "id": "dish-74",
@@ -1345,11 +1403,13 @@
       "storagePath": "public/menu-images/dishes/main_course_manchurian_in_gravy_unique.webp",
       "fallbackSrc": "./assets/images/dish-manchurian-sizzler.webp",
       "fallbackSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "08c6c872eadca8ec54bf34f8e17edcafe01bbd379386e60869ffc84bd6261e39",
+      "dhash": "5d498b498e8f5edc",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Manchurian in Gravy\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Manchurian in Gravy\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-75": {
       "id": "dish-75",
@@ -1362,11 +1422,13 @@
       "storagePath": "public/menu-images/dishes/main_course_paneer_chilli_in_gravy_unique.webp",
       "fallbackSrc": "./assets/images/cat-starters.webp",
       "fallbackSrcSm": "./assets/images/cat-starters-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "820c7eddf90a3cac8fab932374414ff2cf4560a85d286192370bf44ac6e77de4",
+      "dhash": "0d33130d1d9d99e1",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Paneer Chilli in Gravy\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Paneer Chilli in Gravy\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-76": {
       "id": "dish-76",
@@ -1379,11 +1441,13 @@
       "storagePath": "public/menu-images/dishes/main_course_hakka_noodles_unique.webp",
       "fallbackSrc": "./assets/images/cat-soup-noodles.webp",
       "fallbackSrcSm": "./assets/images/cat-soup-noodles-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "5c7d7eca593c0ff78978daa00260f1abfc77b8c485badd162cf2d3decde0d1b2",
+      "dhash": "3464cc0c1fcd791b",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Hakka Noodles\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Hakka Noodles\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-77": {
       "id": "dish-77",
@@ -1396,11 +1460,13 @@
       "storagePath": "public/menu-images/dishes/main_course_soupy_noodles_unique.webp",
       "fallbackSrc": "./assets/images/cat-soup-noodles.webp",
       "fallbackSrcSm": "./assets/images/cat-soup-noodles-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "726dcb4ce95d346436dbdd0ff8a7c314b21923c843c9af4dcbc25501aea53108",
+      "dhash": "160e951896972561",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Soupy Noodles\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Soupy Noodles\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-78": {
       "id": "dish-78",
@@ -1413,11 +1479,13 @@
       "storagePath": "public/menu-images/dishes/main_course_paneer_schezwan_noodles_unique.webp",
       "fallbackSrc": "./assets/images/dish-manchurian-sizzler.webp",
       "fallbackSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "4e6dc3c81a92e4aca522db3adc5d721001b1aeb0ea3219707b4a0285e40f1ca6",
+      "dhash": "5679c91b336e7034",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Paneer Schezwan Noodles\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Paneer Schezwan Noodles\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-79": {
       "id": "dish-79",
@@ -1430,11 +1498,13 @@
       "storagePath": "public/menu-images/dishes/main_course_paneer_hakka_noodles_unique.webp",
       "fallbackSrc": "./assets/images/cat-soup-noodles.webp",
       "fallbackSrcSm": "./assets/images/cat-soup-noodles-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "9c3d7ea8dfd1d9352f3ba68a4372b9eff23b53ff068e300746913fc831473043",
+      "dhash": "21926666868490c0",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Paneer Hakka Noodles\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Paneer Hakka Noodles\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-80": {
       "id": "dish-80",
@@ -1447,11 +1517,13 @@
       "storagePath": "public/menu-images/dishes/main_course_fried_rice_unique.webp",
       "fallbackSrc": "./assets/images/cat-rice-biryani.webp",
       "fallbackSrcSm": "./assets/images/cat-rice-biryani-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "5281f7c97c9fa17c3a6770b674c128c345313bb71ac9df5d27a26acb49a8597b",
+      "dhash": "2323390d4604d180",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Fried Rice\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Fried Rice\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-81": {
       "id": "dish-81",
@@ -1464,11 +1536,13 @@
       "storagePath": "public/menu-images/dishes/main_course_paneer_fried_rice_unique.webp",
       "fallbackSrc": "./assets/images/cat-rice-biryani.webp",
       "fallbackSrcSm": "./assets/images/cat-rice-biryani-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "c02eeadea88f6b955f3dc2211c6222224aecd669b802b774386d85b9eb4ae33b",
+      "dhash": "97b1d0042688e0a4",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Paneer Fried Rice\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Paneer Fried Rice\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-82": {
       "id": "dish-82",
@@ -1500,11 +1574,13 @@
       "storagePath": "public/menu-images/dishes/main_course_crispy_corn_honey_unique.webp",
       "fallbackSrc": "./assets/images/dish-manchurian-sizzler.webp",
       "fallbackSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "1781c75ff173a9593f35a905dfa14518baa6cb93ceeafe7e929327a6059102ee",
+      "dhash": "4c0e4fc616c4f839",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Crispy Corn Honey\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Crispy Corn Honey\" (Main Course), 100% pure vegetarian. Presentation: served in a dark ceramic wok bowl garnished with spring onions, toasted sesame, and natural glossy Indo-Chinese sauce. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-84": {
       "id": "dish-84",
@@ -1517,11 +1593,13 @@
       "storagePath": "public/menu-images/dishes/wholesome_meal_chinese_sizzler_unique.webp",
       "fallbackSrc": "./assets/images/dish-manchurian-sizzler.webp",
       "fallbackSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "e1db21d84ca7728e12635c5cb875f970f6eec0e850c0e1292c2f38426d8d011a",
+      "dhash": "87e7a7038c946438",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Chinese Sizzler\" (Wholesome Meals), 100% pure vegetarian. Presentation: dramatic sizzling cast-iron platter or bowl with gentle steam rising and crisp roasted aromatics. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Chinese Sizzler\" (Wholesome Meals), 100% pure vegetarian. Presentation: dramatic sizzling cast-iron platter or bowl with gentle steam rising and crisp roasted aromatics. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-85": {
       "id": "dish-85",
@@ -1534,11 +1612,13 @@
       "storagePath": "public/menu-images/dishes/wholesome_meal_a_hot_mess_unique.webp",
       "fallbackSrc": "./assets/images/dish-manchurian-sizzler.webp",
       "fallbackSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "a644f5ed6613b501454a01244e67a86acb3f016ed7a9d0590a0a14350944c897",
+      "dhash": "ad9c1ecf8f6678fb",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"A Hot Mess\" (Wholesome Meals), 100% pure vegetarian. Presentation: dramatic sizzling cast-iron platter or bowl with gentle steam rising and crisp roasted aromatics. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"A Hot Mess\" (Wholesome Meals), 100% pure vegetarian. Presentation: dramatic sizzling cast-iron platter or bowl with gentle steam rising and crisp roasted aromatics. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-86": {
       "id": "dish-86",
@@ -1551,11 +1631,13 @@
       "storagePath": "public/menu-images/dishes/wholesome_meal_tangy_pan_fried_noodles_unique.webp",
       "fallbackSrc": "./assets/images/dish-manchurian-sizzler.webp",
       "fallbackSrcSm": "./assets/images/dish-manchurian-sizzler-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "79a707bddd3a180084ffe53aa212c93e57733ca0348b13d2612cd6c95dceef7a",
+      "dhash": "1e29a999b99eccb0",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Tangy Pan Fried Noodles\" (Wholesome Meals), 100% pure vegetarian. Presentation: dramatic sizzling cast-iron platter or bowl with gentle steam rising and crisp roasted aromatics. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Tangy Pan Fried Noodles\" (Wholesome Meals), 100% pure vegetarian. Presentation: dramatic sizzling cast-iron platter or bowl with gentle steam rising and crisp roasted aromatics. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_2_41",
+      "generatedAt": "2026-12-19T14:49:26.176Z"
     },
     "dish-87": {
       "id": "dish-87",
@@ -1568,11 +1650,13 @@
       "storagePath": "public/menu-images/dishes/coffee_hot_coffee_unique.webp",
       "fallbackSrc": "./assets/images/cat-coffee-chai.webp",
       "fallbackSrcSm": "./assets/images/cat-coffee-chai-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "9c16cf29df4d5924c6dc9b4b7bc3e6eab3aa3339c0014c91d8b54b0832b0c713",
+      "dhash": "3b2b744d99397266",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Hot Coffee\" (Coffee), 100% pure vegetarian. Presentation: served in an artisanal mug or tall glass with rich coffee crema/foam, cocoa dust, and roasted coffee bean accents on a dark cafe counter. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Hot Coffee\" (Coffee), 100% pure vegetarian. Presentation: served in an artisanal mug or tall glass with rich coffee crema/foam, cocoa dust, and roasted coffee bean accents on a dark cafe counter. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_3_4",
+      "generatedAt": "2026-12-19T15:09:59.267Z"
     },
     "dish-88": {
       "id": "dish-88",
@@ -1585,11 +1669,13 @@
       "storagePath": "public/menu-images/dishes/coffee_cold_coffee_unique.webp",
       "fallbackSrc": "./assets/images/cat-coffee-chai.webp",
       "fallbackSrcSm": "./assets/images/cat-coffee-chai-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "030054192dd8722dad03991ff5d74f9da22af073a900ad1f5d65eacb7906b64a",
+      "dhash": "4d5b5959cbefeffb",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Cold Coffee\" (Coffee), 100% pure vegetarian. Presentation: served in an artisanal mug or tall glass with rich coffee crema/foam, cocoa dust, and roasted coffee bean accents on a dark cafe counter. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Cold Coffee\" (Coffee), 100% pure vegetarian. Presentation: served in an artisanal mug or tall glass with rich coffee crema/foam, cocoa dust, and roasted coffee bean accents on a dark cafe counter. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_coffee_complete",
+      "generatedAt": "2026-12-19T15:13:15.047Z"
     },
     "dish-89": {
       "id": "dish-89",
@@ -1602,11 +1688,13 @@
       "storagePath": "public/menu-images/dishes/coffee_cold_coffee_with_ice_cream_unique.webp",
       "fallbackSrc": "./assets/images/cat-coffee-chai.webp",
       "fallbackSrcSm": "./assets/images/cat-coffee-chai-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "cbfb2441fef7a7146cbab9b1913527e7c661ef774362ca68bb0f508d8d000cb0",
+      "dhash": "754e4c593bf19d9b",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Cold Coffee with Ice Cream\" (Coffee), 100% pure vegetarian. Presentation: served in an artisanal mug or tall glass with rich coffee crema/foam, cocoa dust, and roasted coffee bean accents on a dark cafe counter. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Cold Coffee with Ice Cream\" (Coffee), 100% pure vegetarian. Presentation: served in an artisanal mug or tall glass with rich coffee crema/foam, cocoa dust, and roasted coffee bean accents on a dark cafe counter. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_3_4",
+      "generatedAt": "2026-12-19T15:09:59.267Z"
     },
     "dish-90": {
       "id": "dish-90",
@@ -1619,11 +1707,13 @@
       "storagePath": "public/menu-images/dishes/milkshake_orio_milk_shake_unique.webp",
       "fallbackSrc": "./assets/images/cat-milkshakes.webp",
       "fallbackSrcSm": "./assets/images/cat-milkshakes-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "a346eea51ca457e73e6cde67caca3bc8cffc4e85bf7cbf2dfccd2258eb67751b",
+      "dhash": "294d1e1ed9d91b3c",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Orio Milk Shake\" (Milk Shakes), 100% pure vegetarian. Presentation: poured thick in a chilled tall clear mason/crystal glass with authentic flavor garnish, whipped cream swirl, and zero alcohol. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Orio Milk Shake\" (Milk Shakes), 100% pure vegetarian. Presentation: poured thick in a chilled tall clear mason/crystal glass with authentic flavor garnish, whipped cream swirl, and zero alcohol. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_3_4",
+      "generatedAt": "2026-12-19T15:09:59.267Z"
     },
     "dish-91": {
       "id": "dish-91",
@@ -1636,11 +1726,13 @@
       "storagePath": "public/menu-images/dishes/milkshake_kit_kat_milk_shake_unique.webp",
       "fallbackSrc": "./assets/images/cat-milkshakes.webp",
       "fallbackSrcSm": "./assets/images/cat-milkshakes-sm.webp",
-      "ready": false,
-      "sha256": null,
-      "dhash": null,
+      "ready": true,
+      "sha256": "6ef0b2710c0b6ce89b8f343c508c72e376d15445d41ce97bb8504b696f3ae28b",
+      "dhash": "62e38e0c4e5a5ddd",
       "storageUrl": null,
-      "prompt": "Professional commercial restaurant food photograph of \"Kit Kat Milk Shake\" (Milk Shakes), 100% pure vegetarian. Presentation: poured thick in a chilled tall clear mason/crystal glass with authentic flavor garnish, whipped cream swirl, and zero alcohol. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg."
+      "prompt": "Professional commercial restaurant food photograph of \"Kit Kat Milk Shake\" (Milk Shakes), 100% pure vegetarian. Presentation: poured thick in a chilled tall clear mason/crystal glass with authentic flavor garnish, whipped cream swirl, and zero alcohol. Environment: VANSH CUISINE 360 luxury dark slate and warm wood tabletop, subtle ambient candlelight bokeh in deep background, warm cinematic studio rim lighting, sharp realistic food textures and natural garnishing. Strict rule: NO text, NO labels, NO menus, NO watermarks, NO logos, NO human hands/faces blocking the dish, NO meat/egg.",
+      "source": "free_builtin_ai_studio_batch_3_4",
+      "generatedAt": "2026-12-19T15:09:59.267Z"
     },
     "dish-92": {
       "id": "dish-92",
@@ -3200,5 +3292,5 @@
     }
   },
   "mode": "free_hybrid_batch_and_owner_upload",
-  "updatedAt": "2026-12-19T12:19:51.478Z"
+  "updatedAt": "2026-12-19T15:13:15.047Z"
 }
